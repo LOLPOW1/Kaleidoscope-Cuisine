@@ -4,7 +4,7 @@ An immersive culinary addon for **Kaleidoscope Cookery** (Minecraft **1.21.1**, 
 
 - **CurseForge:** *Soon*
 - **Modrinth:** *Maybe one day..*
-- **Required Dependency:** [Kaleidoscope Cookery](https://curseforge.com)
+- **Required Dependency:** [Kaleidoscope Cookery](https://www.curseforge.com/minecraft/mc-mods/kaleidoscope-cookery)
 - **Recommended:** [JEI (Just Enough Items)](https://curseforge.com)
 
 ---
