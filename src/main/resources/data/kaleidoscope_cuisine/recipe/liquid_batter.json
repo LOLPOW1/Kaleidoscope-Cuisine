@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "food",
+  "ingredients": [
+    {
+      "tag": "kaleidoscope_cuisine:eggs"
+    },
+    {
+      "tag": "kaleidoscope_cuisine:eggs"
+    },
+    {
+      "tag": "kaleidoscope_cuisine:flour"
+    },
+    {
+      "tag": "kaleidoscope_cuisine:sugars"
+    }
+  ],
+  "result": {
+    "id": "kaleidoscope_cuisine:liquid_batter",
+    "count": 2
+  }
+}

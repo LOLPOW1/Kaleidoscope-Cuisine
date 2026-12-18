@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "kaleidoscope_cuisine:canned_jar"
+    },
+    "title": {
+      "translate": "advancements.kaleidoscope_cuisine.winter_stock.title"
+    },
+    "description": {
+      "translate": "advancements.kaleidoscope_cuisine.winter_stock.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "parent": "kaleidoscope_cuisine:root"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "food",
+  "pattern": [
+    "W",
+    "W"
+  ],
+  "key": {
+    "W": {
+      "item": "kaleidoscope_cuisine:waffle"
+    }
+  },
+  "result": {
+    "id": "kaleidoscope_cuisine:waffle_cone",
+    "count": 1
+  }
+}

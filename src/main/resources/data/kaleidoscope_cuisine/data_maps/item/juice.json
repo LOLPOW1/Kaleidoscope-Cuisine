@@ -1,0 +1,69 @@
+{
+  "values": {
+    "minecraft:apple": {
+      "color": 14174778,
+      "nutrition": 3,
+      "saturation": 0.3
+    },
+    "minecraft:sweet_berries": {
+      "color": 11546687,
+      "nutrition": 2,
+      "saturation": 0.2
+    },
+    "minecraft:melon_slice": {
+      "color": 15029338,
+      "nutrition": 2,
+      "saturation": 0.2,
+      "units": 1
+    },
+    "minecraft:carrot": {
+      "color": 15762459,
+      "nutrition": 3,
+      "saturation": 0.4
+    },
+    "minecraft:beetroot": {
+      "color": 9313082,
+      "nutrition": 2,
+      "saturation": 0.3
+    },
+    "minecraft:glow_berries": {
+      "color": 15246138,
+      "nutrition": 2,
+      "saturation": 0.2,
+      "effects": [
+        {
+          "id": "minecraft:glowing",
+          "duration": 200
+        }
+      ]
+    },
+    "minecraft:beef": {
+      "color": 8010542,
+      "nutrition": 0,
+      "saturation": 0.0,
+      "effects": [
+        {
+          "id": "minecraft:nausea",
+          "duration": 200
+        },
+        {
+          "id": "minecraft:hunger",
+          "duration": 200
+        }
+      ]
+    },
+    "minecraft:pufferfish": {
+      "color": 14207082,
+      "nutrition": 0,
+      "saturation": 0.0,
+      "lethal": true,
+      "effects": [
+        {
+          "id": "minecraft:instant_damage",
+          "duration": 1,
+          "amplifier": 20
+        }
+      ]
+    }
+  }
+}

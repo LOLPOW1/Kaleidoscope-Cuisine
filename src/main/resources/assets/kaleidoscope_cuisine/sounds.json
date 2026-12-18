@@ -1,0 +1,47 @@
+{
+  "spicemill.grind": {
+    "sounds": [
+      {
+        "name": "kaleidoscope_cuisine:spicemill_molt",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.kaleidoscope_cuisine.spicemill.grind"
+  },
+  "spicemill.shake": {
+    "sounds": [
+      {
+        "name": "kaleidoscope_cuisine:spicemill_shake",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.kaleidoscope_cuisine.spicemill.shake"
+  },
+  "port_grill.open": {
+    "sounds": [
+      {
+        "name": "kaleidoscope_cuisine:wafflepress_open",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.kaleidoscope_cuisine.port_grill.open"
+  },
+  "port_grill.close": {
+    "sounds": [
+      {
+        "name": "kaleidoscope_cuisine:wafflepress_close",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.kaleidoscope_cuisine.port_grill.close"
+  },
+  "breeze.work": {
+    "sounds": [
+      {
+        "name": "kaleidoscope_cuisine:breeze_work",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.kaleidoscope_cuisine.breeze.work"
+  }
+}

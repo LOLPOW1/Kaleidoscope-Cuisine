@@ -1,0 +1,82 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.78'
+    id 'idea'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+repositories {
+    mavenLocal()
+    maven {
+        name = 'CurseMaven'
+        url = 'https://cursemaven.com'
+        content {
+            includeGroup 'curse.maven'
+        }
+    }
+    maven {
+        name = 'BlameJared'
+        url = 'https://maven.blamejared.com/'
+        content {
+            includeGroup 'mezz.jei'
+        }
+    }
+}
+
+neoForge {
+    version = project.neo_version
+
+    runs {
+        client {
+            client()
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+        server {
+            server()
+            programArgument '--nogui'
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+        configureEach {
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+            logLevel = org.slf4j.event.Level.DEBUG
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+dependencies {
+    // Kaleidoscope Cookery нужен и для компиляции (миксины), и для запуска в dev-среде.
+    // Если игра пожалуется на недостающие моды (например, Kiwi) — добавьте их так же через curse.maven.
+    implementation "curse.maven:${kc_project_slug}:${kc_file_id}"
+
+    // JEI: только API для компиляции плагина (необязательная зависимость мода) и полный JEI для запуска в dev-среде.
+    // Версию JEI для 1.21.1 при необходимости поменяйте здесь.
+    def jeiVersion = '19.21.0.247'
+    compileOnly "mezz.jei:jei-1.21.1-common-api:${jeiVersion}"
+    compileOnly "mezz.jei:jei-1.21.1-neoforge-api:${jeiVersion}"
+    runtimeOnly "mezz.jei:jei-1.21.1-neoforge:${jeiVersion}"
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+idea {
+    module {
+        downloadSources = true
+        downloadJavadoc = true
+    }
+}

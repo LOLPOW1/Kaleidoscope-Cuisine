@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "level=0": {
+      "model": "kaleidoscope_cuisine:block/covered_cauldron"
+    },
+    "level=1": {
+      "model": "kaleidoscope_cuisine:block/covered_cauldron"
+    },
+    "level=2": {
+      "model": "kaleidoscope_cuisine:block/covered_cauldron"
+    },
+    "level=3": {
+      "model": "kaleidoscope_cuisine:block/covered_cauldron"
+    }
+  }
+}

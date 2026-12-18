@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "ingredient": {
+    "item": "kaleidoscope_cuisine:sweet_paprika"
+  },
+  "result": {
+    "id": "kaleidoscope_cuisine:smoked_paprika"
+  },
+  "experience": 0.1,
+  "cookingtime": 100
+}

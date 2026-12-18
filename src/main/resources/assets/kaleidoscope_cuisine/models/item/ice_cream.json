@@ -1,0 +1,21 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "kaleidoscope_cuisine:item/ice_cream_cone",
+    "layer1": "kaleidoscope_cuisine:item/ice_cream_scoop"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 2
+      },
+      "model": "kaleidoscope_cuisine:item/ice_cream_2"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3
+      },
+      "model": "kaleidoscope_cuisine:item/ice_cream_3"
+    }
+  ]
+}

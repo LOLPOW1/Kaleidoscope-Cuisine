@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "kaleidoscope_cuisine:item/waffle",
+    "layer1": "kaleidoscope_cuisine:item/waffle_jam"
+  }
+}

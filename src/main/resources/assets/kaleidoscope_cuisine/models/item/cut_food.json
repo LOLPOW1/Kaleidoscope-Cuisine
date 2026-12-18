@@ -1,0 +1,44 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "kaleidoscope_cuisine:item/cut/chunks"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "kaleidoscope_cuisine:cut_form": 0
+      },
+      "model": "kaleidoscope_cuisine:item/cut_food_chunks"
+    },
+    {
+      "predicate": {
+        "kaleidoscope_cuisine:cut_form": 1
+      },
+      "model": "kaleidoscope_cuisine:item/cut_food_strips"
+    },
+    {
+      "predicate": {
+        "kaleidoscope_cuisine:cut_form": 2
+      },
+      "model": "kaleidoscope_cuisine:item/cut_food_slices"
+    },
+    {
+      "predicate": {
+        "kaleidoscope_cuisine:cut_form": 3
+      },
+      "model": "kaleidoscope_cuisine:item/cut_food_julienne"
+    },
+    {
+      "predicate": {
+        "kaleidoscope_cuisine:cut_form": 4
+      },
+      "model": "kaleidoscope_cuisine:item/cut_food_diced"
+    },
+    {
+      "predicate": {
+        "kaleidoscope_cuisine:cut_form": 5
+      },
+      "model": "kaleidoscope_cuisine:item/cut_food_minced"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "type": "kaleidoscope_cookery:millstone",
+  "ingredient": {
+    "item": "kaleidoscope_cuisine:dried_berries"
+  },
+  "result": {
+    "id": "kaleidoscope_cuisine:black_pepper"
+  }
+}

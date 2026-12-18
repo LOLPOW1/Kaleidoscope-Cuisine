@@ -1,0 +1,529 @@
+{
+  "modifiers": [
+    {
+      "keywords": ["chicken", "poultry"],
+      "effects": [
+        { "effect": "minecraft:strength", "duration": 340, "amplifier": 0 },
+        { "effect": "minecraft:saturation", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["beef", "steak", "veal"],
+      "effects": [
+        { "effect": "minecraft:strength", "duration": 400, "amplifier": 0 },
+        { "effect": "minecraft:saturation", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["pork", "bacon", "ham", "chorizo"],
+      "effects": [
+        { "effect": "minecraft:strength", "duration": 360, "amplifier": 0 },
+        { "effect": "kaleidoscope_cuisine:cozy_hearth", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["lamb", "mutton"],
+      "effects": [
+        { "effect": "minecraft:strength", "duration": 360, "amplifier": 0 },
+        { "effect": "minecraft:resistance", "duration": 160, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["venison", "quail", "game_meat"],
+      "effects": [
+        { "effect": "minecraft:luck", "duration": 380, "amplifier": 0 },
+        { "effect": "minecraft:speed", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["duck", "goose"],
+      "effects": [
+        { "effect": "minecraft:saturation", "duration": 360, "amplifier": 0 },
+        { "effect": "kaleidoscope_cuisine:cozy_hearth", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["turkey"],
+      "effects": [
+        { "effect": "minecraft:saturation", "duration": 340, "amplifier": 0 },
+        { "effect": "minecraft:strength", "duration": 160, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["rabbit"],
+      "effects": [
+        { "effect": "minecraft:luck", "duration": 360, "amplifier": 0 },
+        { "effect": "minecraft:jump_boost", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["trout"],
+      "effects": [
+        { "effect": "minecraft:water_breathing", "duration": 340, "amplifier": 0 },
+        { "effect": "minecraft:dolphins_grace", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["lobster"],
+      "effects": [
+        { "effect": "minecraft:absorption", "duration": 360, "amplifier": 0 },
+        { "effect": "minecraft:water_breathing", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["salmon"],
+      "effects": [
+        { "effect": "minecraft:water_breathing", "duration": 360, "amplifier": 0 },
+        { "effect": "minecraft:saturation", "duration": 160, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["shrimp", "prawn", "crayfish"],
+      "effects": [
+        { "effect": "minecraft:speed", "duration": 340, "amplifier": 0 },
+        { "effect": "minecraft:dolphins_grace", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["crab"],
+      "effects": [
+        { "effect": "minecraft:resistance", "duration": 360, "amplifier": 0 },
+        { "effect": "minecraft:water_breathing", "duration": 160, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["mussel", "oyster", "clam", "scallop"],
+      "effects": [
+        { "effect": "minecraft:water_breathing", "duration": 380, "amplifier": 0 },
+        { "effect": "minecraft:absorption", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["squid", "calamari", "octopus"],
+      "effects": [
+        { "effect": "minecraft:dolphins_grace", "duration": 340, "amplifier": 0 },
+        { "effect": "minecraft:night_vision", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["cod", "haddock", "pollock"],
+      "effects": [
+        { "effect": "minecraft:water_breathing", "duration": 340, "amplifier": 0 },
+        { "effect": "minecraft:saturation", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["tuna"],
+      "effects": [
+        { "effect": "minecraft:strength", "duration": 380, "amplifier": 0 },
+        { "effect": "minecraft:water_breathing", "duration": 160, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["potato"],
+      "effects": [
+        { "effect": "kaleidoscope_cuisine:cozy_hearth", "duration": 360, "amplifier": 0 },
+        { "effect": "minecraft:saturation", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["carrot"],
+      "effects": [
+        { "effect": "minecraft:night_vision", "duration": 400, "amplifier": 0 },
+        { "effect": "minecraft:jump_boost", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["onion", "shallot", "scallion", "leek"],
+      "effects": [
+        { "effect": "kaleidoscope_cuisine:spicy_heat", "duration": 340, "amplifier": 0 },
+        { "effect": "minecraft:strength", "duration": 160, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["garlic"],
+      "effects": [
+        { "effect": "kaleidoscope_cuisine:spicy_heat", "duration": 360, "amplifier": 0 },
+        { "effect": "minecraft:resistance", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["tomato"],
+      "effects": [
+        { "effect": "minecraft:regeneration", "duration": 340, "amplifier": 0 },
+        { "effect": "minecraft:saturation", "duration": 160, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["cucumber", "pickle"],
+      "effects": [
+        { "effect": "kaleidoscope_cuisine:refreshment", "duration": 340, "amplifier": 0 },
+        { "effect": "minecraft:speed", "duration": 160, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["cabbage", "lettuce", "kale", "chard", "bok_choy"],
+      "effects": [
+        { "effect": "kaleidoscope_cuisine:refreshment", "duration": 340, "amplifier": 0 },
+        { "effect": "minecraft:resistance", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["broccoli", "cauliflower", "brussels_sprout"],
+      "effects": [
+        { "effect": "minecraft:resistance", "duration": 340, "amplifier": 0 },
+        { "effect": "minecraft:regeneration", "duration": 160, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["spinach", "arugula", "watercress"],
+      "effects": [
+        { "effect": "minecraft:regeneration", "duration": 340, "amplifier": 0 },
+        { "effect": "minecraft:night_vision", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["pumpkin"],
+      "effects": [
+        { "effect": "kaleidoscope_cuisine:cozy_hearth", "duration": 340, "amplifier": 0 },
+        { "effect": "minecraft:absorption", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["zucchini", "courgette"],
+      "effects": [
+        { "effect": "kaleidoscope_cuisine:refreshment", "duration": 340, "amplifier": 0 },
+        { "effect": "minecraft:saturation", "duration": 160, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["eggplant", "aubergine"],
+      "effects": [
+        { "effect": "minecraft:absorption", "duration": 340, "amplifier": 0 },
+        { "effect": "minecraft:regeneration", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["bell_pepper", "bellpepper", "capsicum"],
+      "effects": [
+        { "effect": "kaleidoscope_cuisine:spicy_heat", "duration": 340, "amplifier": 0 },
+        { "effect": "minecraft:speed", "duration": 160, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["chili", "chilli", "jalapeno", "habanero", "cayenne", "sriracha"],
+      "effects": [
+        { "effect": "kaleidoscope_cuisine:spicy_heat", "duration": 360, "amplifier": 0 },
+        { "effect": "minecraft:fire_resistance", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["corn", "maize"],
+      "effects": [
+        { "effect": "minecraft:saturation", "duration": 340, "amplifier": 0 },
+        { "effect": "minecraft:haste", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["peas", "green_peas", "lentil", "chickpea", "kidney_bean", "black_bean", "navy_bean", "pinto_bean", "soybean", "tofu"],
+      "effects": [
+        { "effect": "minecraft:jump_boost", "duration": 360, "amplifier": 0 },
+        { "effect": "minecraft:saturation", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["mushroom", "fungus", "truffle", "shiitake", "portobello"],
+      "effects": [
+        { "effect": "minecraft:night_vision", "duration": 340, "amplifier": 0 },
+        { "effect": "minecraft:regeneration", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["coconut"],
+      "effects": [
+        { "effect": "kaleidoscope_cuisine:refreshment", "duration": 360, "amplifier": 0 },
+        { "effect": "minecraft:saturation", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["apple"],
+      "effects": [
+        { "effect": "minecraft:regeneration", "duration": 340, "amplifier": 0 },
+        { "effect": "kaleidoscope_cuisine:cozy_hearth", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["pear"],
+      "effects": [
+        { "effect": "kaleidoscope_cuisine:refreshment", "duration": 340, "amplifier": 0 },
+        { "effect": "minecraft:regeneration", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["peach", "apricot", "plum", "nectarine"],
+      "effects": [
+        { "effect": "minecraft:luck", "duration": 340, "amplifier": 0 },
+        { "effect": "minecraft:regeneration", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["cherry"],
+      "effects": [
+        { "effect": "minecraft:luck", "duration": 360, "amplifier": 0 },
+        { "effect": "minecraft:speed", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["grape"],
+      "effects": [
+        { "effect": "minecraft:luck", "duration": 340, "amplifier": 0 },
+        { "effect": "minecraft:regeneration", "duration": 160, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["orange", "lemon", "lime", "grapefruit", "citrus", "mandarin", "tangerine"],
+      "effects": [
+        { "effect": "kaleidoscope_cuisine:refreshment", "duration": 360, "amplifier": 0 },
+        { "effect": "minecraft:speed", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["banana"],
+      "effects": [
+        { "effect": "minecraft:jump_boost", "duration": 360, "amplifier": 0 },
+        { "effect": "minecraft:saturation", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["mango", "pineapple", "papaya", "guava", "dragonfruit", "passionfruit"],
+      "effects": [
+        { "effect": "minecraft:luck", "duration": 340, "amplifier": 0 },
+        { "effect": "kaleidoscope_cuisine:refreshment", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["watermelon", "melon_slice", "cantaloupe", "honeydew"],
+      "effects": [
+        { "effect": "kaleidoscope_cuisine:refreshment", "duration": 360, "amplifier": 0 },
+        { "effect": "minecraft:water_breathing", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["kiwi"],
+      "effects": [
+        { "effect": "kaleidoscope_cuisine:refreshment", "duration": 340, "amplifier": 0 },
+        { "effect": "minecraft:slow_falling", "duration": 160, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["pomegranate"],
+      "effects": [
+        { "effect": "minecraft:luck", "duration": 360, "amplifier": 0 },
+        { "effect": "minecraft:regeneration", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["fig", "date", "raisin", "dried_fruit"],
+      "effects": [
+        { "effect": "kaleidoscope_cuisine:cozy_hearth", "duration": 360, "amplifier": 0 },
+        { "effect": "minecraft:saturation", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["avocado"],
+      "effects": [
+        { "effect": "minecraft:saturation", "duration": 360, "amplifier": 0 },
+        { "effect": "minecraft:regeneration", "duration": 160, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["strawberry"],
+      "effects": [
+        { "effect": "minecraft:regeneration", "duration": 340, "amplifier": 0 },
+        { "effect": "minecraft:speed", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["raspberry", "blackberry"],
+      "effects": [
+        { "effect": "kaleidoscope_cuisine:refreshment", "duration": 340, "amplifier": 0 },
+        { "effect": "minecraft:luck", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["blueberry"],
+      "effects": [
+        { "effect": "minecraft:night_vision", "duration": 340, "amplifier": 0 },
+        { "effect": "kaleidoscope_cuisine:refreshment", "duration": 160, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["cranberry", "lingonberry"],
+      "effects": [
+        { "effect": "kaleidoscope_cuisine:refreshment", "duration": 360, "amplifier": 0 },
+        { "effect": "minecraft:resistance", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["elderberry"],
+      "effects": [
+        { "effect": "minecraft:regeneration", "duration": 340, "amplifier": 0 },
+        { "effect": "minecraft:luck", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["currant", "gooseberry"],
+      "effects": [
+        { "effect": "kaleidoscope_cuisine:refreshment", "duration": 340, "amplifier": 0 },
+        { "effect": "minecraft:haste", "duration": 160, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["walnut", "pecan"],
+      "effects": [
+        { "effect": "minecraft:strength", "duration": 340, "amplifier": 0 },
+        { "effect": "minecraft:saturation", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["almond"],
+      "effects": [
+        { "effect": "minecraft:absorption", "duration": 340, "amplifier": 0 },
+        { "effect": "minecraft:saturation", "duration": 160, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["hazelnut", "filbert"],
+      "effects": [
+        { "effect": "kaleidoscope_cuisine:cozy_hearth", "duration": 340, "amplifier": 0 },
+        { "effect": "minecraft:strength", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["pistachio", "peanut"],
+      "effects": [
+        { "effect": "minecraft:haste", "duration": 340, "amplifier": 0 },
+        { "effect": "minecraft:saturation", "duration": 160, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["cashew"],
+      "effects": [
+        { "effect": "minecraft:absorption", "duration": 340, "amplifier": 0 },
+        { "effect": "kaleidoscope_cuisine:cozy_hearth", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["sesame", "sunflower_seed", "pumpkin_seed", "flaxseed", "chia"],
+      "effects": [
+        { "effect": "minecraft:haste", "duration": 340, "amplifier": 0 },
+        { "effect": "minecraft:saturation", "duration": 160, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["basil"],
+      "effects": [
+        { "effect": "kaleidoscope_cuisine:refreshment", "duration": 340, "amplifier": 0 },
+        { "effect": "minecraft:regeneration", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["rosemary"],
+      "effects": [
+        { "effect": "minecraft:resistance", "duration": 340, "amplifier": 0 },
+        { "effect": "kaleidoscope_cuisine:cozy_hearth", "duration": 160, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["thyme"],
+      "effects": [
+        { "effect": "minecraft:resistance", "duration": 340, "amplifier": 0 },
+        { "effect": "minecraft:regeneration", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["mint", "peppermint", "spearmint"],
+      "effects": [
+        { "effect": "kaleidoscope_cuisine:refreshment", "duration": 360, "amplifier": 0 },
+        { "effect": "minecraft:speed", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["cinnamon", "nutmeg", "clove", "allspice", "cardamom"],
+      "effects": [
+        { "effect": "kaleidoscope_cuisine:cozy_hearth", "duration": 360, "amplifier": 0 },
+        { "effect": "minecraft:speed", "duration": 160, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["vanilla"],
+      "effects": [
+        { "effect": "kaleidoscope_cuisine:cozy_hearth", "duration": 340, "amplifier": 0 },
+        { "effect": "minecraft:luck", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["ginger"],
+      "effects": [
+        { "effect": "kaleidoscope_cuisine:spicy_heat", "duration": 360, "amplifier": 0 },
+        { "effect": "minecraft:haste", "duration": 160, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["saffron", "turmeric"],
+      "effects": [
+        { "effect": "minecraft:luck", "duration": 360, "amplifier": 0 },
+        { "effect": "minecraft:regeneration", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["black_pepper", "peppercorn"],
+      "effects": [
+        { "effect": "kaleidoscope_cuisine:spicy_heat", "duration": 340, "amplifier": 0 },
+        { "effect": "minecraft:strength", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["milk", "cheese", "butter", "cream", "yogurt"],
+      "effects": [
+        { "effect": "minecraft:absorption", "duration": 340, "amplifier": 0 },
+        { "effect": "kaleidoscope_cuisine:cozy_hearth", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["fried_egg", "boiled_egg", "raw_egg", "cooked_egg", "scrambled_egg", "chicken_egg", "duck_egg", "quail_egg", "egg_yolk", "egg_white"],
+      "effects": [
+        { "effect": "minecraft:saturation", "duration": 340, "amplifier": 0 },
+        { "effect": "minecraft:regeneration", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["honey", "honeycomb"],
+      "effects": [
+        { "effect": "kaleidoscope_cuisine:cozy_hearth", "duration": 360, "amplifier": 0 },
+        { "effect": "minecraft:regeneration", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["coffee", "espresso", "latte", "cappuccino"],
+      "effects": [
+        { "effect": "minecraft:speed", "duration": 360, "amplifier": 0 },
+        { "effect": "minecraft:haste", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["chocolate", "cocoa", "cacao"],
+      "effects": [
+        { "effect": "kaleidoscope_cuisine:cozy_hearth", "duration": 340, "amplifier": 0 },
+        { "effect": "minecraft:luck", "duration": 180, "amplifier": 0 }
+      ]
+    },
+    {
+      "keywords": ["bread", "flour", "rice", "oats", "barley", "grain", "pasta", "noodle", "dough"],
+      "effects": [
+        { "effect": "minecraft:saturation", "duration": 340, "amplifier": 0 },
+        { "effect": "minecraft:haste", "duration": 180, "amplifier": 0 }
+      ]
+    }
+  ]
+}

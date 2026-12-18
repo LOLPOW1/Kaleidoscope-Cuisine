@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "ingredient": {
+    "item": "minecraft:jungle_log"
+  },
+  "result": {
+    "id": "kaleidoscope_cuisine:cinnamon_stick"
+  },
+  "experience": 0.1,
+  "cookingtime": 100
+}

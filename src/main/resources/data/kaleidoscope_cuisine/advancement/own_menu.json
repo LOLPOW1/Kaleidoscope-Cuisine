@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "kaleidoscope_cuisine:dish"
+    },
+    "title": {
+      "translate": "advancements.kaleidoscope_cuisine.own_menu.title"
+    },
+    "description": {
+      "translate": "advancements.kaleidoscope_cuisine.own_menu.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "parent": "kaleidoscope_cuisine:root"
+}

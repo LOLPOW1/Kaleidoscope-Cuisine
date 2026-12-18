@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "kaleidoscope_cuisine:salt",
+    "kaleidoscope_cuisine:black_pepper",
+    "kaleidoscope_cuisine:sweet_paprika",
+    "kaleidoscope_cuisine:smoked_paprika",
+    "kaleidoscope_cuisine:ground_chili",
+    "kaleidoscope_cuisine:khmeli_suneli",
+    "kaleidoscope_cuisine:cinnamon",
+    {
+      "id": "#c:spices",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "items": [
+    "minecraft:golden_carrot"
+  ],
+  "raw_color": "#F2B21F",
+  "cooked_color": "#C57F0D",
+  "mastery": 5.0,
+  "priority": 10,
+  "effects": [
+    {
+      "id": "minecraft:night_vision",
+      "duration": 600,
+      "amplifier": 0
+    }
+  ]
+}

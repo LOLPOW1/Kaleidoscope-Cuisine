@@ -1,0 +1,24 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.example.kaleidoscopecuisine.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "AbstractCauldronBlockMixin",
+    "BaseBlockEntityMixin",
+    "ChoppingBoardBlockEntityMixin",
+    "PistonBaseBlockMixin",
+    "PotBlockEntityMixin",
+    "PotBlockMixin",
+    "StockpotBlockEntityMixin"
+  ],
+  "client": [
+    "client.PotBlockEntityRenderMixin",
+    "client.ChoppingBoardRenderMixin",
+    "client.StockpotBlockEntityRenderMixin",
+    "client.HumanoidModelMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

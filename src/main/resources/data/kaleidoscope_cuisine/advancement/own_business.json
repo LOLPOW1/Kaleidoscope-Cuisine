@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "kaleidoscope_cuisine:commissioner_table"
+    },
+    "title": {
+      "translate": "advancements.kaleidoscope_cuisine.own_business.title"
+    },
+    "description": {
+      "translate": "advancements.kaleidoscope_cuisine.own_business.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "parent": "kaleidoscope_cuisine:own_menu"
+}

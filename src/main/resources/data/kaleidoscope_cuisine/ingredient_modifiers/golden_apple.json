@@ -1,0 +1,16 @@
+{
+  "items": [
+    "minecraft:golden_apple"
+  ],
+  "raw_color": "#F0C93A",
+  "cooked_color": "#C2901C",
+  "mastery": 8.0,
+  "priority": 10,
+  "effects": [
+    {
+      "id": "minecraft:regeneration",
+      "duration": 200,
+      "amplifier": 1
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "kaleidoscope_cuisine:juicer",
+    "kaleidoscope_cuisine:covered_cauldron",
+    "kaleidoscope_cuisine:port_grill",
+    "kaleidoscope_cuisine:covered_wok"
+  ]
+}

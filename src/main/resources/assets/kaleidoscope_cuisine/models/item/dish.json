@@ -1,0 +1,176 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "kaleidoscope_cookery:item/oil_splashed_fish"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 1
+      },
+      "model": "kaleidoscope_cuisine:item/dish_1"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2
+      },
+      "model": "kaleidoscope_cuisine:item/dish_2"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3
+      },
+      "model": "kaleidoscope_cuisine:item/dish_3"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4
+      },
+      "model": "kaleidoscope_cuisine:item/dish_4"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 5
+      },
+      "model": "kaleidoscope_cuisine:item/dish_5"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 6
+      },
+      "model": "kaleidoscope_cuisine:item/dish_6"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 7
+      },
+      "model": "kaleidoscope_cuisine:item/dish_7"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 8
+      },
+      "model": "kaleidoscope_cuisine:item/dish_8"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 9
+      },
+      "model": "kaleidoscope_cuisine:item/dish_9"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 10
+      },
+      "model": "kaleidoscope_cuisine:item/dish_10"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 11
+      },
+      "model": "kaleidoscope_cuisine:item/dish_11"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 12
+      },
+      "model": "kaleidoscope_cuisine:item/dish_12"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 13
+      },
+      "model": "kaleidoscope_cuisine:item/dish_13"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 14
+      },
+      "model": "kaleidoscope_cuisine:item/dish_14"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 15
+      },
+      "model": "kaleidoscope_cuisine:item/dish_15"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 16
+      },
+      "model": "kaleidoscope_cuisine:item/dish_16"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 17
+      },
+      "model": "kaleidoscope_cuisine:item/dish_17"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 18
+      },
+      "model": "kaleidoscope_cuisine:item/dish_18"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 19
+      },
+      "model": "kaleidoscope_cuisine:item/dish_19"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 20
+      },
+      "model": "kaleidoscope_cuisine:item/dish_20"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 21
+      },
+      "model": "kaleidoscope_cuisine:item/dish_21"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 22
+      },
+      "model": "kaleidoscope_cuisine:item/dish_22"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 23
+      },
+      "model": "kaleidoscope_cuisine:item/dish_23"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 24
+      },
+      "model": "kaleidoscope_cuisine:item/dish_24"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 25
+      },
+      "model": "kaleidoscope_cuisine:item/dish_25"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 26
+      },
+      "model": "kaleidoscope_cuisine:item/dish_26"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 27
+      },
+      "model": "kaleidoscope_cuisine:item/dish_27"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 28
+      },
+      "model": "kaleidoscope_cuisine:item/dish_28"
+    }
+  ]
+}

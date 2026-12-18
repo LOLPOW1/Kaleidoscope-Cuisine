@@ -1,0 +1,18 @@
+{
+  "values": {
+    "minecraft:honey_bottle": {
+      "color": 15246138,
+      "layers": 1,
+      "heat": 0.7,
+      "nutrition": 2,
+      "saturation": 0.4
+    },
+    "minecraft:milk_bucket": {
+      "color": 15921906,
+      "layers": 3,
+      "heat": 0.6,
+      "nutrition": 1,
+      "saturation": 0.2
+    }
+  }
+}
