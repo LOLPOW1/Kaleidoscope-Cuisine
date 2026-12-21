@@ -6,3 +6,5 @@ run/
 *.ipr
 *.iws
 out/
+.vscode/
+.vscode\
