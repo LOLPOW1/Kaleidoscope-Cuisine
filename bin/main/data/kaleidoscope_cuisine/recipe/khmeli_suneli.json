@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "minecraft:leaves"
+    },
+    {
+      "item": "minecraft:dried_kelp"
+    },
+    {
+      "item": "kaleidoscope_cuisine:salt"
+    },
+    {
+      "item": "kaleidoscope_cuisine:black_pepper"
+    }
+  ],
+  "result": {
+    "id": "kaleidoscope_cuisine:khmeli_suneli",
+    "count": 1
+  }
+}

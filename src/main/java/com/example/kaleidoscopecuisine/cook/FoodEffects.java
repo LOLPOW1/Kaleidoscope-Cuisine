@@ -90,10 +90,12 @@ public final class FoodEffects {
 
     // ------------------------------------------------------------ ступени мастерства: допуск и потолок длительности
 
-    /** Потолок длительности любого невредного эффекта блюда: Обычное 6 с, Хорошее и Отличное 10 с, Шедевр 14 с. */
+    /**
+     * Потолок длительности любого невредного эффекта блюда: Обычное 6 с, Хорошее и Отличное 10 с, Шедевр 14 с. Ступень ограничивает
+     * длительность, а эффекты мода (kaleidoscope_cuisine:*) выдаются только «Отличному» и «Шедевру»; эффекты ингредиентов, жидкостей
+     * и специй остальных пространств имён получают блюда любого качества, в том числе «Обычного».
+     */
     private static final int[] TIER_MAX_TICKS = {120, 200, 200, 280};
-    /** Своё пространство имён: эффекты мода (ingredient_modifiers, «Уют», «Свежесть», «Острота») идут только от «Отлично». */
-    private static final String MOD_NAMESPACE = "kaleidoscope_cuisine";
     /** Потолок сладостей и напитков «Бриза» (варенье, вафля с вареньем, мороженое, фруктовый лёд, слаш, смузи, газировка, коктейль): 10 секунд. */
     public static final int SWEET_MAX_TICKS = 200;
     /** Потолок милкшейка: 15 секунд. */
@@ -114,16 +116,6 @@ public final class FoodEffects {
         return effect.getEffect().value().getCategory() == MobEffectCategory.HARMFUL;
     }
 
-    /** Эффект мода kaleidoscope_cuisine: выдаётся только блюдам «Отличное» и «Шедевр». */
-    public static boolean isModEffect(MobEffectInstance effect) {
-        return effect.getEffect().unwrapKey().map(key -> key.location().getNamespace().equals(MOD_NAMESPACE)).orElse(false);
-    }
-
-    /** Допускаются ли эффекты мода для ступени: только «Отличное» и «Шедевр». */
-    public static boolean allowsModEffects(Technique tier) {
-        return tier.ordinal() >= Technique.EXCELLENT.ordinal();
-    }
-
     /** Эффект с потолком длительности ступени; вредные остаются без изменений. */
     public static MobEffectInstance cappedFor(Technique tier, MobEffectInstance effect) {
         int max = maxTicksFor(tier);
@@ -134,9 +126,41 @@ public final class FoodEffects {
                 effect.isVisible(), effect.showIcon());
     }
 
+    /** Пространство имён эффектов самого мода (kaleidoscope_cuisine:refreshment, spicy_heat, cozy_hearth...). */
+    private static final String MOD_NAMESPACE = "kaleidoscope_cuisine";
+
+    /** Эффект мода kaleidoscope_cuisine: выдаётся только блюдам «Отличное» и «Шедевр». */
+    public static boolean isModEffect(MobEffectInstance effect) {
+        ResourceLocation id = BuiltInRegistries.MOB_EFFECT.getKey(effect.getEffect().value());
+        return id != null && MOD_NAMESPACE.equals(id.getNamespace());
+    }
+
+    /** Эффекты мода допускаются только у «Отличного» и «Шедевра»; блюдо без мастерства (по рецепту Kaleidoscope) их не ограничивает. */
+    public static boolean allowsModEffects(@Nullable Technique tier) {
+        return tier == null || tier.ordinal() >= Technique.EXCELLENT.ordinal();
+    }
+
     /**
-     * Эффекты еды блюда для FoodProperties: все срабатывают всегда (вероятность 1), длительность ограничена ступенью, а
-     * эффекты мода у «Обычного» и «Хорошего» блюда убираются.
+     * Убирает эффекты мода, если ступень блюда их не допускает. Все остальные эффекты (эффекты жидкостей, специй, ванильные
+     * эффекты ingredient_modifiers и самой еды) остаются у любой ступени, в том числе у «Обычного» и «Хорошего»: ступень
+     * ограничивает только их длительность (cappedFor).
+     */
+    public static List<MobEffectInstance> allowedFor(@Nullable Technique tier, List<MobEffectInstance> effects) {
+        if (allowsModEffects(tier)) {
+            return effects;
+        }
+        List<MobEffectInstance> result = new ArrayList<>();
+        for (MobEffectInstance effect : effects) {
+            if (!isModEffect(effect)) {
+                result.add(effect);
+            }
+        }
+        return result;
+    }
+
+    /**
+     * Эффекты еды блюда для FoodProperties: все срабатывают всегда (вероятность 1), длительность ограничена ступенью
+     * (Обычное 6 с, Хорошее и Отличное 10 с, Шедевр 14 с), а эффекты мода у «Обычного» и «Хорошего» блюда убираются.
      */
     public static List<FoodProperties.PossibleEffect> forTier(List<FoodProperties.PossibleEffect> effects, Technique tier) {
         return forTier(effects, tier, maxTicksFor(tier), false);
@@ -180,7 +204,7 @@ public final class FoodEffects {
 
     /**
      * Накладывает эффекты добавки блюда (жидкости, специи, соусы, «Тепло») на того, кто ест, всегда (без бросков кубика).
-     * У блюд с мастерством: эффекты мода только от «Отличного», потолок длительности по ступени. durationFactor меньше 1
+     * У блюд с мастерством потолок длительности зависит от ступени, а эффекты мода только от «Отличного». durationFactor меньше 1
      * (укус поставленного блюда, {@link #BITE_DURATION_FACTOR}) укорачивает невредные эффекты; tickCeiling больше потолка ступени поднимает его (0 = без исключения). У предметов без мастерства
      * (вафли, продукты «Бриза») эффекты применяются как раньше.
      */
@@ -191,7 +215,7 @@ public final class FoodEffects {
             MobEffectInstance applied = effect;
             if (tier != null) {
                 if (isModEffect(effect) && !allowsModEffects(tier)) {
-                    continue;
+                    continue; // эффекты мода только от «Отличного»
                 }
                 applied = cappedFor(tier, effect);
                 if (tickCeiling > maxTicksFor(tier) && !isHarmful(effect)) {

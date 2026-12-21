@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "kaleidoscope_cuisine:item/soda_liquid",
+    "layer1": "kaleidoscope_cuisine:item/soda_bottle"
+  }
+}

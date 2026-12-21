@@ -1,12 +1,13 @@
 modLoader="javafml"
 loaderVersion="[4,)"
-license="CC-BY-NC-SA-4.0"
+license="MIT"
 
 [[mods]]
 logoFile="icon.png"
 modId="kaleidoscope_cuisine"
-version="0.1.0"
+version="0.1.1"
 displayName="Kaleidoscope Cuisine"
+displayURL="https://www.curseforge.com/minecraft/mc-mods/kaleidoscope-cuisine"
 description='''Addon for Kaleidoscope Cookery: knife cuts, cooking technique, named dishes and juices.'''
 authors="LOLPOW"
 

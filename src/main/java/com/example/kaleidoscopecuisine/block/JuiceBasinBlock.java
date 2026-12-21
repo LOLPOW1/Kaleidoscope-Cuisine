@@ -37,7 +37,7 @@ import org.jetbrains.annotations.Nullable;
  * Таз (модель juice_bowl): здесь давится сок и вытапливается жир, «Бриз» этим больше не занимается. Ингредиенты кладутся
  * по одному (до 3 слоёв) и давятся тремя способами: прыжки на таз (по 2 на слой: прыжок в тазе и приземление на край, см. BasinEvents и fallOn), булава (ПКМ или удар) и
  * поршень, выдвигающийся в таз (PistonBaseBlockMixin). Мясо в воде над огнём даёт жир, одна вода даёт соль. Сок и жир
- * разливаются стеклянными бутылками. Сам таз поршнем не двигается: у блока есть BlockEntity и реакция BLOCK.
+ * разливаются стеклянными бутылками, а пустая деревянная миска сливает весь сок из таза. Сам таз поршнем не двигается: у блока есть BlockEntity и реакция BLOCK.
  */
 public class JuiceBasinBlock extends BaseEntityBlock {
     public static final MapCodec<JuiceBasinBlock> CODEC = simpleCodec(JuiceBasinBlock::new);
@@ -131,6 +131,8 @@ public class JuiceBasinBlock extends BaseEntityBlock {
             handled = true;
         } else if (stack.is(Items.GLASS_BOTTLE)) {
             handled = basin.fillBottle(player, stack);
+        } else if (stack.is(Items.BOWL)) {
+            handled = basin.drainJuice(); // пустая миска сливает весь сок в никуда (предмет не выдаётся)
         } else if (stack.is(Items.WATER_BUCKET) || stack.is(Items.POTION)) {
             handled = basin.addWater(player, stack);
         } else {

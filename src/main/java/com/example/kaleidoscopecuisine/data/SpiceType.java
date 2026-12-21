@@ -8,7 +8,7 @@ import net.minecraft.world.effect.MobEffects;
 import java.util.List;
 
 /**
- * Семь специй Спецмола и их вклад в блюдо. Голод считается иконками (1 голод = 2 очка еды), насыщение прибавляется
+ * Специи Спецмола (шесть своих предметов и ванильный сахар) и их вклад в блюдо. Голод считается иконками (1 голод = 2 очка еды), насыщение прибавляется
  * к насыщению игрока напрямую. Бонусы небольшие: специя оттеняет вкус, но не заменяет еду.
  */
 public enum SpiceType {
@@ -19,7 +19,12 @@ public enum SpiceType {
     GROUND_CHILI("ground_chili", 0xB3180F, 0.0F, 0.0F,
             List.of(effect(MobEffects.DIG_SPEED, 30, 0), effect(MobEffects.MOVEMENT_SPEED, 15, 0))),
     KHMELI_SUNELI("khmeli_suneli", 0x8A7A2E, 0.0F, 1.5F, List.of(effect(MobEffects.REGENERATION, 8, 0))),
-    CINNAMON("cinnamon", 0xA9622B, 1.0F, 0.0F, List.of(effect(MobEffects.ABSORPTION, 30, 0)));
+    CINNAMON("cinnamon", 0xA9622B, 1.0F, 0.0F, List.of(effect(MobEffects.ABSORPTION, 30, 0))),
+    /**
+     * Сахар (ванильный minecraft:sugar, своего предмета у этой специи нет): +0.5 голода (1 очко еды) и +2.0 насыщения. Прощает до двух
+     * сгоревших ингредиентов, если в блюде меньше 5 ингредиентов (см. Seasoning#burnForgiveness).
+     */
+    SUGAR("sugar", 0xFFFFFF, 0.5F, 2.0F, List.of());
 
     private final String id;
     private final int color;
@@ -37,6 +42,11 @@ public enum SpiceType {
 
     private static MobEffectInstance effect(Holder<MobEffect> effect, int seconds, int amplifier) {
         return new MobEffectInstance(effect, seconds * 20, amplifier);
+    }
+
+    /** Есть ли у специи собственный зарегистрированный предмет мода (у сахара нет: это ванильный minecraft:sugar). */
+    public boolean hasOwnItem() {
+        return this != SUGAR;
     }
 
     /** Имя предмета (salt, black_pepper...). */

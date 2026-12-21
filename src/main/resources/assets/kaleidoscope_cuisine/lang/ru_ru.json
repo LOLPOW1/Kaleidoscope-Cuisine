@@ -15,6 +15,7 @@
   "technique.kaleidoscope_cuisine.good": "Хорошее",
   "technique.kaleidoscope_cuisine.excellent": "Отличное",
   "technique.kaleidoscope_cuisine.masterpiece": "Шедевр",
+  "tooltip.kaleidoscope_cuisine.commissioner_buys": "Комиссар скупает такие блюда уже на начальном уровне",
   "tooltip.kaleidoscope_cuisine.quality.superb": "Шедевр",
   "tooltip.kaleidoscope_cuisine.quality.excellent": "Отличное",
   "tooltip.kaleidoscope_cuisine.quality.standard": "Хорошее",
@@ -193,7 +194,7 @@
   "subtitles.kaleidoscope_cuisine.port_grill.open": "Вафлепечь открывается",
   "subtitles.kaleidoscope_cuisine.port_grill.close": "Вафлепечь закрывается",
   "subtitles.kaleidoscope_cuisine.breeze.work": "Разливной автомат работает",
-  "jei.kaleidoscope_cuisine.info.spicemill.1": "Спецмол хранит только специи. Курсор со Спецмолом + двойной ПКМ по готовому блюду приправляет его; ПКМ Спецмолом по поставленному блюду делает то же. На блюдо ложится не больше 2 специй, и одну и ту же специю повторно добавить нельзя. Спецмол можно поставить блоком: специи сохраняются. Молотая корица удваивает длительность всех эффектов блюда.",
+  "jei.kaleidoscope_cuisine.info.spicemill.1": "Спецмол хранит только специи. Курсор со Спецмолом + двойной ПКМ по готовому блюду приправляет его; ПКМ Спецмолом по поставленному блюду делает то же. На блюдо ложится не больше 2 специй, и одну и ту же специю повторно добавить нельзя. Спецмол можно поставить блоком: специи сохраняются. Молотая корица удваивает длительность всех эффектов блюда. Сахар тоже считается специей (+0,5 голода и +2 насыщения); если в блюде меньше 5 ингредиентов, он прощает до двух сгоревших.",
   "block.kaleidoscope_cuisine.covered_wok": "Покрытый вок",
   "item.kaleidoscope_cuisine.soda": "Газировка «Бриз»",
   "block.kaleidoscope_cuisine.port_grill": "Порт-Гриль",
@@ -351,7 +352,5 @@
   "message.kaleidoscope_cuisine.herbs.sweet": "Зелень не кладут в сладкое блюдо",
   "message.kaleidoscope_cuisine.herbs.already": "В этом блюде уже есть зелень",
   "jei.kaleidoscope_cuisine.info.seasoning.1": "Пока блюдо готовится в воке, горшке или котле, Shift + ПКМ бутылкой соуса или Спецмолом приправляет его: правила те же (до 2 соусов и 2 разных специй). Обычный ПКМ бутылкой соуса работает как раньше. Простое блюдо без специй, соусов и другого кулинарного усилия остаётся «Обычным», поэтому приправляйте во время готовки.",
-  "effect.kaleidoscope_cuisine.turtle_form": "Форма черепахи",
-  "message.kaleidoscope_cuisine.commissioner.sold": "Комиссар купил блюдо за %s изумрудов",
-  "message.kaleidoscope_cuisine.commissioner.only_masterwork": "Комиссар покупает только блюда-шедевры"
+  "effect.kaleidoscope_cuisine.turtle_form": "Форма черепахи"
 }

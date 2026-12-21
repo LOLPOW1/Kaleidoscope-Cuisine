@@ -64,6 +64,36 @@
           "amplifier": 20
         }
       ]
+    },
+    "minecraft:ink_sac": {
+      "color": "#1A1A24",
+      "nutrition": 1,
+      "saturation": 0.3,
+      "effects": [
+        {
+          "id": "minecraft:water_breathing",
+          "duration": 600
+        },
+        {
+          "id": "minecraft:night_vision",
+          "duration": 400
+        }
+      ]
+    },
+    "minecraft:glow_ink_sac": {
+      "color": "#2CE6C8",
+      "nutrition": 1,
+      "saturation": 0.3,
+      "effects": [
+        {
+          "id": "minecraft:glowing",
+          "duration": 600
+        },
+        {
+          "id": "minecraft:night_vision",
+          "duration": 400
+        }
+      ]
     }
   }
 }

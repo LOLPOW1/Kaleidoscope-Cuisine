@@ -1,0 +1,82 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:egg",
+    "minecraft:sugar",
+    "minecraft:glow_ink_sac",
+    "minecraft:ink_sac",
+    {
+      "id": "#c:foods",
+      "required": false
+    },
+    {
+      "id": "#minecraft:meat",
+      "required": false
+    },
+    {
+      "id": "#c:vegetables",
+      "required": false
+    },
+    {
+      "id": "#c:crops",
+      "required": false
+    },
+    {
+      "id": "#c:fruits",
+      "required": false
+    },
+    {
+      "id": "#c:eggs",
+      "required": false
+    },
+    {
+      "id": "#c:mushrooms",
+      "required": false
+    },
+    {
+      "id": "#c:foods/raw_meat",
+      "required": false
+    },
+    {
+      "id": "#c:raw_meats",
+      "required": false
+    },
+    {
+      "id": "#c:raw_meat",
+      "required": false
+    },
+    {
+      "id": "#c:foods/vegetable",
+      "required": false
+    },
+    {
+      "id": "#c:foods/fruit",
+      "required": false
+    },
+    {
+      "id": "#c:foods/cooked_meat",
+      "required": false
+    },
+    {
+      "id": "#c:foods/raw_fish",
+      "required": false
+    },
+    {
+      "id": "#c:foods/cooked_fish",
+      "required": false
+    },
+    {
+      "id": "#c:foods/berry",
+      "required": false
+    },
+    {
+      "id": "#c:foods/edible_when_placed",
+      "required": false
+    },
+    "#kaleidoscope_cuisine:choppable",
+    "#kaleidoscope_cuisine:flour",
+    "kaleidoscope_cuisine:dried_berries",
+    "kaleidoscope_cuisine:cinnamon_stick",
+    "#kaleidoscope_cuisine:stuffy_ingredients"
+  ]
+}

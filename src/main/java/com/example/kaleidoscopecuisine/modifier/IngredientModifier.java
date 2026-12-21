@@ -24,12 +24,15 @@ import java.util.Optional;
  * 3. keywords: слова в пути id предмета, без учёта регистра, только для еды, напитков и ингредиентов   "chicken"
  * </pre>
  * Поля остальных свойств: raw_color и cooked_color (строка #RRGGBB или число), effects (фиксированные, без случайности),
- * mastery (бонус к мастерству, 0..100), priority (у кого выше, тот первым задаёт цвет). Эффект записывается как
+ * mastery (бонус к мастерству, 0..100), priority (у кого выше, тот первым задаёт цвет), elegant (необязательный флаг, по умолчанию
+ * false: изысканный деликатес считается редким ингредиентом в усилии повара; работает на всех трёх ступенях: items, tags, keywords).
+ * Эффект записывается как
  * {"effect": "minecraft:regeneration", "duration": 200, "amplifier": 1} (допустим и ключ "id").
  * Для предметов без описания всё определяется автоматически: цвет по текстуре (клиент), питательность и эффекты из FoodProperties.
  */
 public record IngredientModifier(List<String> items, List<String> tags, List<String> keywords, Optional<Integer> rawColor,
-                                 Optional<Integer> cookedColor, List<MobEffectInstance> effects, float mastery, int priority) {
+                                 Optional<Integer> cookedColor, List<MobEffectInstance> effects, float mastery, int priority,
+                                 boolean elegant) {
 
     /** Цвет числом или строкой «#RRGGBB» / «0xRRGGBB». */
     public static final Codec<Integer> COLOR_CODEC = Codec.withAlternative(Codec.INT,
@@ -69,7 +72,8 @@ public record IngredientModifier(List<String> items, List<String> tags, List<Str
             COLOR_CODEC.optionalFieldOf("cooked_color").forGetter(IngredientModifier::cookedColor),
             EFFECT_CODEC.listOf().optionalFieldOf("effects", List.of()).forGetter(IngredientModifier::effects),
             Codec.FLOAT.optionalFieldOf("mastery", 0.0F).forGetter(IngredientModifier::mastery),
-            Codec.INT.optionalFieldOf("priority", 0).forGetter(IngredientModifier::priority)
+            Codec.INT.optionalFieldOf("priority", 0).forGetter(IngredientModifier::priority),
+            Codec.BOOL.optionalFieldOf("elegant", false).forGetter(IngredientModifier::elegant)
     ).apply(i, IngredientModifier::new));
 
     /** Файл может быть одним описанием или объектом {"modifiers": [ ... ]}. */
@@ -89,6 +93,7 @@ public record IngredientModifier(List<String> items, List<String> tags, List<Str
                 MobEffectInstance.STREAM_CODEC.apply(ByteBufCodecs.list()).encode(buf, modifier.effects());
                 buf.writeFloat(modifier.mastery());
                 ByteBufCodecs.VAR_INT.encode(buf, modifier.priority());
+                buf.writeBoolean(modifier.elegant());
             },
             buf -> new IngredientModifier(
                     ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list()).decode(buf),
@@ -98,7 +103,8 @@ public record IngredientModifier(List<String> items, List<String> tags, List<Str
                     ByteBufCodecs.optional(ByteBufCodecs.INT).decode(buf),
                     MobEffectInstance.STREAM_CODEC.apply(ByteBufCodecs.list()).decode(buf),
                     buf.readFloat(),
-                    ByteBufCodecs.VAR_INT.decode(buf)));
+                    ByteBufCodecs.VAR_INT.decode(buf),
+                    buf.readBoolean()));
 
     private static DataResult<Integer> parseColor(String text) {
         String hex = text.trim().replace("#", "").replace("0x", "").replace("0X", "");

@@ -15,6 +15,7 @@
   "technique.kaleidoscope_cuisine.good": "Good",
   "technique.kaleidoscope_cuisine.excellent": "Excellent",
   "technique.kaleidoscope_cuisine.masterpiece": "Masterwork",
+  "tooltip.kaleidoscope_cuisine.commissioner_buys": "Commissioners buy dishes like this from the novice level",
   "tooltip.kaleidoscope_cuisine.quality.superb": "Masterwork",
   "tooltip.kaleidoscope_cuisine.quality.excellent": "Excellent",
   "tooltip.kaleidoscope_cuisine.quality.standard": "Good",
@@ -193,7 +194,7 @@
   "subtitles.kaleidoscope_cuisine.port_grill.open": "Wafflepress opens",
   "subtitles.kaleidoscope_cuisine.port_grill.close": "Wafflepress closes",
   "subtitles.kaleidoscope_cuisine.breeze.work": "Dispenser works",
-  "jei.kaleidoscope_cuisine.info.spicemill.1": "The Spicemill holds only spices. Hold it on the cursor and double right-click a finished dish to season it; right-clicking a placed dish with it does the same. A dish takes at most 2 spices, and the same spice cannot be added twice. The Spicemill can be placed as a block and keeps its spices. Ground cinnamon doubles the duration of every effect on the dish.",
+  "jei.kaleidoscope_cuisine.info.spicemill.1": "The Spicemill holds only spices. Hold it on the cursor and double right-click a finished dish to season it; right-clicking a placed dish with it does the same. A dish takes at most 2 spices, and the same spice cannot be added twice. The Spicemill can be placed as a block and keeps its spices. Ground cinnamon doubles the duration of every effect on the dish. Sugar also counts as a spice (+0.5 hunger and +2 saturation); in a dish with fewer than 5 ingredients it forgives up to two burnt ones.",
   "block.kaleidoscope_cuisine.covered_wok": "Covered Wok",
   "item.kaleidoscope_cuisine.soda": "\"Breeze\" Soda",
   "block.kaleidoscope_cuisine.port_grill": "Port-Grill",
@@ -351,7 +352,5 @@
   "message.kaleidoscope_cuisine.herbs.sweet": "Herbs do not belong in a sweet dish",
   "message.kaleidoscope_cuisine.herbs.already": "This dish already has herbs",
   "jei.kaleidoscope_cuisine.info.seasoning.1": "While a dish is cooking in the wok, pot or cauldron, Shift + right-click it with a sauce bottle or a Spicemill to season it: the same rules apply (up to 2 sauces and 2 different spices). A plain right-click with a sauce bottle works as before. A simple dish without spices, sauces or other culinary effort stays Common, so season while cooking.",
-  "effect.kaleidoscope_cuisine.turtle_form": "Turtle Form",
-  "message.kaleidoscope_cuisine.commissioner.sold": "The commissioner bought the dish for %s emeralds",
-  "message.kaleidoscope_cuisine.commissioner.only_masterwork": "The commissioner only buys Masterwork dishes"
+  "effect.kaleidoscope_cuisine.turtle_form": "Turtle Form"
 }

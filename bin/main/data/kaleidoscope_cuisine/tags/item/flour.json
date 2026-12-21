@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:flour",
+      "required": false
+    },
+    {
+      "id": "#c:flours",
+      "required": false
+    },
+    {
+      "id": "#c:flours/wheat",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:flour",
+      "required": false
+    }
+  ]
+}

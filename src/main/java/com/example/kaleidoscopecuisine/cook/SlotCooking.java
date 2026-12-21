@@ -67,11 +67,17 @@ public final class SlotCooking {
         return false;
     }
 
-    /** Состояние защиты для сохранения: остаток тиков по слотам, отрицательное значение = слот томился, защита кончилась. */
+    /** Метка «слот томился» в сохранённом состоянии защиты (к остатку тиков щита прибавляется это число). */
+    private static final int SIMMERED_FLAG = 100_000;
+
+    /**
+     * Состояние защиты для сохранения: остаток тиков щита по слотам (после «готово» или томления); слот, который томился,
+     * помечен прибавкой SIMMERED_FLAG, поэтому обычный щит не делает слот «томлёным» после перезагрузки.
+     */
     public int[] graceState() {
         int[] out = new int[MAX_SLOTS];
         for (int i = 0; i < MAX_SLOTS; i++) {
-            out[i] = this.graceLeft[i] > 0 ? this.graceLeft[i] : (this.simmered[i] ? -1 : 0);
+            out[i] = Math.max(0, this.graceLeft[i]) + (this.simmered[i] ? SIMMERED_FLAG : 0);
         }
         return out;
     }
@@ -79,12 +85,32 @@ public final class SlotCooking {
     public void loadGraceState(int[] state) {
         for (int i = 0; i < MAX_SLOTS; i++) {
             int value = i < state.length ? state[i] : 0;
-            this.graceLeft[i] = Math.max(0, value);
-            this.simmered[i] = value != 0;
+            if (value < 0) { // старый формат: -1 = слот томился, защита кончилась
+                this.graceLeft[i] = 0;
+                this.simmered[i] = true;
+            } else {
+                this.graceLeft[i] = value % SIMMERED_FLAG;
+                this.simmered[i] = value >= SIMMERED_FLAG;
+            }
         }
     }
 
     /** Есть ли слот, приготовленный не меньше чем наполовину (до «готово»): такие ингредиенты достать нельзя. */
+    /** Все занятые слоты дошли ровно до идеальной готовности: нет сырых (ниже «готово») и нет пережаренных (выше идеала). */
+    public boolean allIdeal(List<ItemStack> inputs) {
+        boolean any = false;
+        for (int i = 0; i < Math.min(inputs.size(), MAX_SLOTS); i++) {
+            if (inputs.get(i).isEmpty()) {
+                continue;
+            }
+            any = true;
+            if (this.progress[i] < CookingModel.PERFECT_MIN || this.progress[i] > CookingModel.PERFECT_MAX) {
+                return false;
+            }
+        }
+        return any;
+    }
+
     public boolean halfCooked(List<ItemStack> inputs) {
         for (int i = 0; i < Math.min(inputs.size(), MAX_SLOTS); i++) {
             if (!inputs.get(i).isEmpty() && this.progress[i] >= CookingModel.HALF_COOKED) {
@@ -123,6 +149,19 @@ public final class SlotCooking {
      * Мгновенного перескока на «сгорело» нет: игрок видит, почему нужно переворачивать.
      */
     public void advance(List<ItemStack> inputs, float perTick, int meatBurnGraceTicks, boolean simmering, boolean unstirred) {
+        this.advance(inputs, perTick, meatBurnGraceTicks, simmering, unstirred, 0);
+    }
+
+    /**
+     * Полный вариант. minDoneTicks: пол времени до «готово» для каждого ингредиента (томление в котле: 640 тиков при любой
+     * нарезке и типе продукта), 0 = без пола.
+     * <p>
+     * Щит после «готово»: когда ингредиент впервые доходит до 90, он замирает на ровно 90 на {@link CookingModel#BURN_SHIELD_TICKS}
+     * (55) тиков и только потом начинает идти к пережарке. Дальше скорость ограничена справедливым темпом
+     * ({@link CookingModel#MAX_BURN_RATE}: путь 90 -> 140 не короче 10 секунд), поэтому мелкая нарезка не сгорает за доли секунды.
+     */
+    public void advance(List<ItemStack> inputs, float perTick, int meatBurnGraceTicks, boolean simmering, boolean unstirred,
+                        int minDoneTicks) {
         float span = CookingModel.BURN_AT - CookingModel.PERFECT_MAX;
         for (int i = 0; i < Math.min(inputs.size(), MAX_SLOTS); i++) {
             ItemStack stack = inputs.get(i);
@@ -133,23 +172,33 @@ public final class SlotCooking {
                 this.graceLeft[i]--; // идёт защита: готовность держится на месте
                 continue;
             }
-            float rate = perTick * speed(stack);
-            boolean scorching = unstirred && this.progress[i] >= CookingModel.PERFECT_MIN && this.progress[i] < CookingModel.HALF_BURN;
-            if (scorching) {
-                rate *= CookingModel.UNSTIRRED_BOOST;
+            // после «готово» (90) скорость задаёт форма нарезки: у цельного продукта своя, у нарезки время до сгорания короче на шаг
+            float rate = cookRate(stack, perTick, minDoneTicks);
+            boolean pastDone = this.progress[i] >= CookingModel.PERFECT_MIN;
+            if (pastDone) {
+                rate = Math.min(rate, CookingModel.MAX_BURN_RATE); // справедливый темп после «готово» для любой нарезки
             }
-            if (this.progress[i] >= CookingModel.PERFECT_MAX && stack.has(ModComponents.CUT_FORM.get())) {
-                rate *= CookingModel.CUT_OVERCOOK_RATE; // нарезка подгорает чуть медленнее: фарш, кубики и ломтики не сгорают мгновенно
+            boolean scorching = unstirred && pastDone && this.progress[i] < CookingModel.HALF_BURN;
+            if (scorching) {
+                // нарезка подгорает быстрее, цельный продукт держит обычную скорость, но и у нарезки подгорание не мгновенное
+                float boosted = rate * (cutOf(stack) == null ? CookingModel.UNSTIRRED_BOOST_WHOLE : CookingModel.UNSTIRRED_BOOST);
+                rate = Math.min(boosted, Math.max(rate, CookingModel.MAX_SCORCH_RATE));
             }
             if (meatBurnGraceTicks > 0 && this.progress[i] >= CookingModel.PERFECT_MAX
                     && IngredientRules.categoryOf(stack) == IngredientCategory.MEAT && rate > 0.0F) {
                 rate *= span / (span + meatBurnGraceTicks * rate); // зона пережарки растягивается ровно на grace тиков
             }
-            float next = Math.min(PROGRESS_CAP, Math.max(0.0F, this.progress[i] + rate));
+            float before = this.progress[i];
+            float next = Math.min(PROGRESS_CAP, Math.max(0.0F, before + rate));
             this.progress[i] = scorching ? Math.min(next, CookingModel.HALF_BURN) : next; // ускорение не перепрыгивает полусгоревшее состояние
+            if (before < CookingModel.PERFECT_MIN && this.progress[i] >= CookingModel.PERFECT_MIN) {
+                // ингредиент впервые дошёл до «готово»: встаёт ровно на 90 под щитом (не краснеет и не горит 55 тиков)
+                this.progress[i] = CookingModel.PERFECT_MIN;
+                this.graceLeft[i] = CookingModel.BURN_SHIELD_TICKS;
+            }
             if (simmering && !this.simmered[i] && this.progress[i] >= CookingModel.PERFECT_MIN) {
                 this.simmered[i] = true;
-                this.graceLeft[i] = SIMMER_GRACE_TICKS;
+                this.graceLeft[i] = Math.max(this.graceLeft[i], SIMMER_GRACE_TICKS);
             }
         }
     }
@@ -177,6 +226,78 @@ public final class SlotCooking {
     /** Сколько слотов сгорело. */
     public int burned(List<ItemStack> inputs) {
         return count(inputs, CookingModel.BURN_AT, true);
+    }
+
+    /** Сколько слотов сгорело, не считая первых forgiven (сахар прощает до двух подгоревших ингредиентов). */
+    public int burned(List<ItemStack> inputs, int forgiven) {
+        return Math.max(0, this.burned(inputs) - Math.max(0, forgiven));
+    }
+
+    /**
+     * Средняя готовность без прощённых сгоревших слотов: до forgiven самых сгоревших слотов не учитываются, чтобы они не тянули
+     * блюдо в «пережарено» и «сгорело». Если простить нечего, это обычное среднее.
+     */
+    public float averageForgiving(List<ItemStack> inputs, int forgiven) {
+        if (forgiven <= 0) {
+            return this.average(inputs);
+        }
+        boolean[] skip = new boolean[MAX_SLOTS];
+        int left = forgiven;
+        while (left > 0) {
+            int worst = -1;
+            for (int i = 0; i < Math.min(inputs.size(), MAX_SLOTS); i++) {
+                if (!skip[i] && !inputs.get(i).isEmpty() && this.progress[i] >= CookingModel.BURN_AT
+                        && (worst < 0 || this.progress[i] > this.progress[worst])) {
+                    worst = i;
+                }
+            }
+            if (worst < 0) {
+                break;
+            }
+            skip[worst] = true;
+            left--;
+        }
+        float sum = 0.0F;
+        int n = 0;
+        for (int i = 0; i < Math.min(inputs.size(), MAX_SLOTS); i++) {
+            if (!inputs.get(i).isEmpty() && !skip[i]) {
+                sum += this.progress[i];
+                n++;
+            }
+        }
+        return n == 0 ? this.average(inputs) : sum / n;
+    }
+
+    /** Доля занятых слотов, которые дошли до «готово» в томлении (SimmeringLogic): 0..1. */
+    public float simmeredShare(List<ItemStack> inputs) {
+        int total = 0;
+        int simmeredCount = 0;
+        for (int i = 0; i < Math.min(inputs.size(), MAX_SLOTS); i++) {
+            if (inputs.get(i).isEmpty()) {
+                continue;
+            }
+            total++;
+            if (this.simmered[i]) {
+                simmeredCount++;
+            }
+        }
+        return total == 0 ? 0.0F : (float) simmeredCount / total;
+    }
+
+    /** Доля занятых слотов, дошедших до идеала (90..110): 0..1. */
+    public float idealShare(List<ItemStack> inputs) {
+        int total = 0;
+        int ideal = 0;
+        for (int i = 0; i < Math.min(inputs.size(), MAX_SLOTS); i++) {
+            if (inputs.get(i).isEmpty()) {
+                continue;
+            }
+            total++;
+            if (this.progress[i] >= CookingModel.PERFECT_MIN && this.progress[i] <= CookingModel.PERFECT_MAX) {
+                ideal++;
+            }
+        }
+        return total == 0 ? 0.0F : (float) ideal / total;
     }
 
     /** Сколько слотов прогрелось выше заданной готовности (своя граница пережарки у походного котла). */
@@ -228,12 +349,42 @@ public final class SlotCooking {
 
     /** Множитель скорости нагрева продукта: форма нарезки на тип продукта. */
     public static float speed(ItemStack stack) {
-        CutForm cut = stack.get(ModComponents.CUT_FORM.get());
-        float cutFactor = (cut != null || IngredientRules.isChoppable(stack)) ? CookingModel.cutRate(cut) : 1.0F;
-        return cutFactor * typeFactor(IngredientRules.categoryOf(stack));
+        // скорость ЦЕЛОГО исходного продукта: категория (мясо, овощ...) берётся по исходному продукту (categoryOf сам разрешает cut_food)
+        return CookingModel.wholeRate(stack) * typeFactor(IngredientRules.categoryOf(stack));
     }
 
     /** Мясо и рыба готовятся дольше, овощи, фрукты и грибы быстрее. */
+    /**
+     * Скорость роста готовности слота за тик на всём пути (0 -> 90 «готово» и дальше). У целого продукта это обычная скорость.
+     * У нарезки время до «готово» считается от времени ЦЕЛОГО того же продукта в тех же условиях (масло, крышка и огонь уже
+     * входят в perTick): chunks доходит до 90 за 80% этого времени, а каждая следующая форма (strips, slices, julienne, diced,
+     * minced) на ровно {@link CookingModel#CUT_STEP_TICKS} тиков (2.5 секунды) быстрее предыдущей. Темп одинаков на всём пути
+     * готовности, поэтому более мелкая нарезка и подгорает пропорционально раньше. Один и тот же расчёт в вoке, горшке и котле.
+     */
+    private static float cookRate(ItemStack stack, float perTick, int minDoneTicks) {
+        float wholeSpeed = speed(stack);
+        if (perTick <= 0.0F || wholeSpeed <= 0.0F) {
+            return perTick * wholeSpeed;
+        }
+        CutForm cut = cutOf(stack);
+        float ticks = CookingModel.PERFECT_MIN / (perTick * wholeSpeed); // цельный продукт: обычная скорость, формулы нарезки его не касаются
+        if (cut != null) {
+            float coarsest = ticks * CookingModel.COARSEST_CUT_TIME_FRACTION; // chunks: 80% времени целого
+            // каждая форма мельче на 50 тиков; если базовая готовка очень быстрая, шаг равномерно сжимается так, чтобы minced
+            // дошёл ровно до MIN_COOK_TICKS, а все формы остались различимыми (а не слиплись в одно значение)
+            float step = Math.min(CookingModel.CUT_STEP_TICKS,
+                    Math.max(0.0F, (coarsest - CookingModel.MIN_COOK_TICKS) / CookingModel.CUT_STEPS));
+            ticks = coarsest - step * cut.ordinal();
+        }
+        // овощи и фрукты (и вся их нарезка) готовятся на 40 тиков дольше, мясо (и его нарезка) на 40 тиков быстрее
+        ticks += CookingModel.doneOffsetTicks(IngredientRules.categoryOf(stack));
+        ticks = Math.max(CookingModel.MIN_COOK_TICKS, ticks);
+        if (minDoneTicks > ticks) {
+            ticks = minDoneTicks; // пол времени (томление в котле: не быстрее 32 секунд при любой нарезке)
+        }
+        return CookingModel.PERFECT_MIN / ticks;
+    }
+
     private static float typeFactor(IngredientCategory category) {
         return switch (category) {
             case MEAT -> 0.8F;
@@ -324,14 +475,24 @@ public final class SlotCooking {
      * питательности так жёстко.
      */
     public Penalty servingPenalty(List<ItemStack> inputs, boolean fat) {
-        int burned = this.burned(inputs);
+        return this.servingPenalty(inputs, fat, 0);
+    }
+
+    /** То же, но без forgiven сгоревших ингредиентов (сахар: до 2 при составе меньше 5 ингредиентов). */
+    public Penalty servingPenalty(List<ItemStack> inputs, boolean fat, int forgiven) {
+        int burned = this.burned(inputs, forgiven);
         // сгоревший слот всегда выше порога готовности, поэтому сгоревшие и недоготовленные не пересекаются
         return penalty(spoilage(burned, this.undercooked(inputs), filled(inputs), fat));
     }
 
     /** Штраф во время готовки: только сгоревшие слоты (недоготовленное ещё готовится). fat = были масло или жир. */
     public Penalty penaltyFor(List<ItemStack> inputs, boolean fat) {
-        return penalty(spoilage(this.burned(inputs), filled(inputs), fat));
+        return this.penaltyFor(inputs, fat, 0);
+    }
+
+    /** То же без forgiven прощённых сгоревших ингредиентов. */
+    public Penalty penaltyFor(List<ItemStack> inputs, boolean fat, int forgiven) {
+        return penalty(spoilage(this.burned(inputs, forgiven), filled(inputs), fat));
     }
 
     @Nullable

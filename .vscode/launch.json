@@ -1,0 +1,49 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "request": "launch",
+      "name": "Client",
+      "presentation": {
+        "group": "Mod Development - kaleidoscope-cuisine",
+        "order": 0
+      },
+      "projectName": "kaleidoscope-cuisine",
+      "mainClass": "net.neoforged.devlaunch.Main",
+      "args": [
+        "@C:\\Users\\orkah\\Downloads\\kaleidoscope_cuisine_0.8.0\\kaleidoscope_cuisine\\Kaleidoscope-Cuisine\\build\\moddev\\clientRunProgramArgs.txt"
+      ],
+      "vmArgs": [
+        "@C:\\Users\\orkah\\Downloads\\kaleidoscope_cuisine_0.8.0\\kaleidoscope_cuisine\\Kaleidoscope-Cuisine\\build\\moddev\\clientRunVmArgs.txt",
+        "-Dfml.modFolders\u003dkaleidoscope_cuisine%%C:\\Users\\orkah\\Downloads\\kaleidoscope_cuisine_0.8.0\\kaleidoscope_cuisine\\Kaleidoscope-Cuisine\\bin\\main"
+      ],
+      "cwd": "${workspaceFolder}\\run",
+      "env": {},
+      "console": "internalConsole",
+      "shortenCommandLine": "none"
+    },
+    {
+      "type": "java",
+      "request": "launch",
+      "name": "Server",
+      "presentation": {
+        "group": "Mod Development - kaleidoscope-cuisine",
+        "order": 1
+      },
+      "projectName": "kaleidoscope-cuisine",
+      "mainClass": "net.neoforged.devlaunch.Main",
+      "args": [
+        "@C:\\Users\\orkah\\Downloads\\kaleidoscope_cuisine_0.8.0\\kaleidoscope_cuisine\\Kaleidoscope-Cuisine\\build\\moddev\\serverRunProgramArgs.txt"
+      ],
+      "vmArgs": [
+        "@C:\\Users\\orkah\\Downloads\\kaleidoscope_cuisine_0.8.0\\kaleidoscope_cuisine\\Kaleidoscope-Cuisine\\build\\moddev\\serverRunVmArgs.txt",
+        "-Dfml.modFolders\u003dkaleidoscope_cuisine%%C:\\Users\\orkah\\Downloads\\kaleidoscope_cuisine_0.8.0\\kaleidoscope_cuisine\\Kaleidoscope-Cuisine\\bin\\main"
+      ],
+      "cwd": "${workspaceFolder}\\run",
+      "env": {},
+      "console": "internalConsole",
+      "shortenCommandLine": "none"
+    }
+  ]
+}

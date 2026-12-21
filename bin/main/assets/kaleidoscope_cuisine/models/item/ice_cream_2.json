@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "kaleidoscope_cuisine:item/ice_cream_cone",
+    "layer1": "kaleidoscope_cuisine:item/ice_cream_scoop_low",
+    "layer2": "kaleidoscope_cuisine:item/ice_cream_scoop_mid"
+  }
+}

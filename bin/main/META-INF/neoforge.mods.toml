@@ -1,0 +1,36 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+logoFile="icon.png"
+modId="kaleidoscope_cuisine"
+version="0.1.0"
+displayName="Kaleidoscope Cuisine"
+displayURL="https://www.curseforge.com/minecraft/mc-mods/kaleidoscope-cuisine"
+description='''Addon for Kaleidoscope Cookery: knife cuts, cooking technique, named dishes and juices.'''
+authors="LOLPOW"
+
+[[mixins]]
+config="kaleidoscope_cuisine.mixins.json"
+
+[[dependencies.kaleidoscope_cuisine]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.0,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.kaleidoscope_cuisine]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.kaleidoscope_cuisine]]
+modId="kaleidoscope_cookery"
+type="required"
+versionRange="[1.6.0,)"
+ordering="AFTER"
+side="BOTH"

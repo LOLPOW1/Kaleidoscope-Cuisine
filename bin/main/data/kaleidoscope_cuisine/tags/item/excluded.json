@@ -1,0 +1,49 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:wheat",
+    "minecraft:nether_wart",
+    {
+      "id": "#c:crops/wheat",
+      "required": false
+    },
+    {
+      "id": "#c:crops/nether_wart",
+      "required": false
+    },
+    {
+      "id": "#c:crops/rice",
+      "required": false
+    },
+    {
+      "id": "#c:grains",
+      "required": false
+    },
+    "minecraft:cooked_beef",
+    "minecraft:cooked_porkchop",
+    "minecraft:cooked_chicken",
+    "minecraft:cooked_mutton",
+    "minecraft:cooked_rabbit",
+    "minecraft:rotten_flesh",
+    {
+      "id": "#c:foods/cooked_meat",
+      "required": false
+    },
+    {
+      "id": "#c:foods/cooked_beef",
+      "required": false
+    },
+    {
+      "id": "#c:foods/cooked_pork",
+      "required": false
+    },
+    {
+      "id": "#c:foods/cooked_chicken",
+      "required": false
+    },
+    {
+      "id": "#c:foods/cooked_mutton",
+      "required": false
+    }
+  ]
+}

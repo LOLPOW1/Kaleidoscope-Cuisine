@@ -1,11 +1,14 @@
 package com.example.kaleidoscopecuisine.cook;
 
 import com.example.kaleidoscopecuisine.data.LiquidFlavor;
+import com.example.kaleidoscopecuisine.data.Technique;
 import com.example.kaleidoscopecuisine.init.ModComponents;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.tag.TagMod;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.item.ItemStack;
+
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -40,8 +43,21 @@ public final class AdditiveBudget {
         return effects.isEmpty() ? List.of() : List.of(new MobEffectInstance(effects.get(0)));
     }
 
+    /**
+     * Первый эффект добавки, который ступень блюда допускает: у «Обычного» и «Хорошего» блюда эффекты мода пропускаются, и добавка
+     * (сок, соус, специя) отдаёт первый обычный эффект, а не теряет единственный слот на эффект мода, который всё равно не сработал бы.
+     */
+    public static List<MobEffectInstance> primary(List<MobEffectInstance> effects, @Nullable Technique tier) {
+        return primary(FoodEffects.allowedFor(tier, effects));
+    }
+
     /** Жидкости вока по порядку налива; питательность и насыщение идут всегда, эффект только в пределах бюджета. */
     public static LiquidTotals ofLiquids(List<LiquidEntry> liquids) {
+        return ofLiquids(liquids, null);
+    }
+
+    /** То же с учётом ступени блюда: эффекты мода допускаются только у «Отличного» и «Шедевра», остальные жидкостные эффекты у любой. */
+    public static LiquidTotals ofLiquids(List<LiquidEntry> liquids, @Nullable Technique tier) {
         int nutrition = 0;
         float saturation = 0.0F;
         float extra = 0.0F;
@@ -57,14 +73,14 @@ public final class AdditiveBudget {
             saturation += liquid.data().saturation();
             List<MobEffectInstance> own = liquid.data().effects();
             if (isBase(entry)) {
-                effects.addAll(primary(own));
+                effects.addAll(primary(own, tier));
                 continue;
             }
             points += own.isEmpty() ? LIQUID_PLAIN : LIQUID_WITH_EFFECT;
             boolean mixed = liquid.data().sources().size() >= 2; // смешанная жидкость из таза: оба выбранных эффекта
             hasMixed |= mixed;
             if (points <= MAX_POINTS) {
-                effects.addAll(mixed ? own : primary(own));
+                effects.addAll(mixed ? FoodEffects.allowedFor(tier, own) : primary(own, tier));
             } else {
                 extra += OVERFLOW_SATURATION;
             }
@@ -100,7 +116,7 @@ public final class AdditiveBudget {
         int points = (old == null ? 0 : old.additivePoints()) + cost;
         float extra = (old == null ? 0.0F : old.extraSaturation()) + extraSaturation;
         if (points <= MAX_POINTS) {
-            effects.addAll(primary(additiveEffects));
+            effects.addAll(primary(additiveEffects, dish.get(ModComponents.TECHNIQUE.get())));
         } else {
             extra += OVERFLOW_SATURATION;
         }
@@ -108,6 +124,7 @@ public final class AdditiveBudget {
                 (old == null ? 0 : old.nutrition()) + nutrition,
                 (old == null ? 0.0F : old.saturation()) + saturation,
                 old == null ? -1 : old.nutritionCap(), extra, points, old == null ? 0 : old.maxTicksOverride()));
+        DishCaps.enforce(dish); // питательность и насыщение вместе с добавкой не выше потолка ступени
     }
 
     private AdditiveBudget() {}

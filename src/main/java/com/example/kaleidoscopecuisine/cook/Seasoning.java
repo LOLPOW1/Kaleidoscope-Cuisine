@@ -5,7 +5,6 @@ import com.example.kaleidoscopecuisine.data.SpiceType;
 import com.example.kaleidoscopecuisine.init.ModComponents;
 import com.example.kaleidoscopecuisine.item.SauceBottleItem;
 import com.example.kaleidoscopecuisine.item.SpiceHelper;
-import com.example.kaleidoscopecuisine.item.SpiceItem;
 import com.example.kaleidoscopecuisine.util.SafeNbt;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -32,7 +31,12 @@ import java.util.List;
  */
 public final class Seasoning {
     public static final int HERB_STEEP_TICKS = 40;
+    /** Свежая зелень для усилия повара: добавлена вовремя и настаивалась не дольше 3 секунд (60 тиков) до конца готовки. */
+    public static final int HERB_FRESH_MAX_TICKS = 60;
     public static final int HERB_WILT_PENALTY = 2;
+    /** Сахар: прощает до 2 сгоревших ингредиентов, если ингредиентов меньше 5. */
+    public static final int SUGAR_FORGIVEN_BURNS = 2;
+    public static final int SUGAR_MAX_INGREDIENTS_EXCLUSIVE = 5;
     public static final float HERB_SATURATION = 2.0F;
     public static final int HERB_NUTRITION = 1;
 
@@ -57,8 +61,53 @@ public final class Seasoning {
         return !this.entries.isEmpty() || (this.herbs && !this.herbsEarly);
     }
 
+    /** Сколько специй добавлено (для скрытого усилия повара). */
+    public int spices() {
+        return this.count(false);
+    }
+
+    /** Есть ли соус, чей id содержит эту часть пути (vegetable_sauce, beurre_monte, demi_glace). */
+    public boolean hasSauce(String pathPart) {
+        for (Entry entry : this.entries) {
+            if (entry.sauce() && entry.id().getPath().contains(pathPart)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public boolean hasHerbs() {
         return this.herbs;
+    }
+
+    /** Сахар в приправах этой готовки (минеральный minecraft:sugar через Спецмол). */
+    public boolean hasSugar() {
+        for (Entry entry : this.entries) {
+            if (!entry.sauce() && SpiceHelper.typeOf(entry.id()) == SpiceType.SUGAR) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Сахар прощает подгоревшее: если в блюде меньше {@link #SUGAR_MAX_INGREDIENTS_EXCLUSIVE} ингредиентов, до
+     * {@link #SUGAR_FORGIVEN_BURNS} сгоревших не дают штрафа усилию, не портят блюдо и не тянут его в «сгорело».
+     * Возвращает, сколько сгоревших ингредиентов нужно не учитывать (0, если сахара нет или состав большой).
+     */
+    public int burnForgiveness(int ingredientCount) {
+        return this.hasSugar() && ingredientCount < SUGAR_MAX_INGREDIENTS_EXCLUSIVE ? SUGAR_FORGIVEN_BURNS : 0;
+    }
+
+    /**
+     * Свежая рубленая зелень: добавлена не слишком рано (не увяла) и к моменту now (конец готовки) настаивалась не дольше
+     * {@link #HERB_FRESH_MAX_TICKS} тиков. Даёт +2.0 к скрытому усилию повара (Effort).
+     */
+    public boolean hasFreshHerbs(long now) {
+        if (!this.herbs || this.herbsEarly || now < this.herbsTime) {
+            return false;
+        }
+        return now - this.herbsTime <= HERB_FRESH_MAX_TICKS;
     }
 
     @Nullable
@@ -99,7 +148,7 @@ public final class Seasoning {
             return "message.kaleidoscope_cuisine.spice.limit";
         }
         for (Entry entry : this.entries) {
-            if (!entry.sauce() && SafeNbt.itemExists(entry.id()) && BuiltInRegistries.ITEM.get(entry.id()) instanceof SpiceItem spice && spice.getType() == type) {
+            if (!entry.sauce() && SafeNbt.itemExists(entry.id()) && SpiceHelper.typeOf(entry.id()) == type) {
                 return "message.kaleidoscope_cuisine.spice.duplicate";
             }
         }
@@ -137,8 +186,8 @@ public final class Seasoning {
                 List<ResourceLocation> sauces = new ArrayList<>(SauceBottleItem.saucesOf(dish));
                 sauces.add(entry.id());
                 dish.set(ModComponents.SAUCED.get(), List.copyOf(sauces));
-            } else if (!entry.sauce() && SafeNbt.itemExists(entry.id()) && BuiltInRegistries.ITEM.get(entry.id()) instanceof SpiceItem spice) {
-                SpiceHelper.apply(dish, spice.getType(), entry.id());
+            } else if (!entry.sauce() && SafeNbt.itemExists(entry.id()) && SpiceHelper.typeOf(entry.id()) != null) {
+                SpiceHelper.apply(dish, SpiceHelper.typeOf(entry.id()), entry.id());
             }
         }
         if (this.herbs) {

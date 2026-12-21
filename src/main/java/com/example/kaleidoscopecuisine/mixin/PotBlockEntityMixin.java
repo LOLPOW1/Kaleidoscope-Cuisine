@@ -1,14 +1,18 @@
 package com.example.kaleidoscopecuisine.mixin;
 
 import com.example.kaleidoscopecuisine.advancement.ModAdvancements;
+import com.example.kaleidoscopecuisine.cook.MixedLiquid;
 import com.example.kaleidoscopecuisine.cook.AdditiveBudget;
 import com.example.kaleidoscopecuisine.cook.ChefSkill;
 import com.example.kaleidoscopecuisine.cook.DrinkDetector;
 import com.example.kaleidoscopecuisine.item.SauceFactory;
 import net.minecraft.core.registries.BuiltInRegistries;
+import com.example.kaleidoscopecuisine.cook.DishCaps;
 import com.example.kaleidoscopecuisine.cook.CookMethod;
 import com.example.kaleidoscopecuisine.cook.CookScoring;
+import com.example.kaleidoscopecuisine.cook.Effort;
 import com.example.kaleidoscopecuisine.cook.CookingModel;
+import com.example.kaleidoscopecuisine.cook.SimmeringLogic;
 import com.example.kaleidoscopecuisine.cook.SlotCooking;
 import com.example.kaleidoscopecuisine.cook.CustomDish;
 import com.example.kaleidoscopecuisine.cook.DishTraits;
@@ -134,8 +138,6 @@ public abstract class PotBlockEntityMixin implements PotData, SeasoningVessel {
     @Unique private int kcuisine$simmerTicks;
     /** Томление в воке: 2 минуты и ещё 20 секунд. */
     @Unique private static final int SIMMER_TARGET_TICKS = 2400 + 20 * 20;
-    /** Под крышкой греется вдвое медленнее: порог подгорания отодвигается. */
-    @Unique private static final float SIMMER_HEAT_RATE = 0.5F;
     /** Раз в столько тиков под крышкой выкипает один слой воды (на 4 слоя как раз около 2 минут). */
     @Unique private static final int SIMMER_EVAPORATION_TICKS = 700;
     /** Томление даёт до +30% насыщения и +10% питательности. */
@@ -234,10 +236,52 @@ public abstract class PotBlockEntityMixin implements PotData, SeasoningVessel {
     }
 
     /** Налить жидкость (один предмет = его число слоёв) как ингредиент: до начала готовки и во время неё. */
+    /**
+     * Пустая стеклянная бутылка забирает из вока последний слой сока (или смешанной жидкости) обратно в бутылку с тем же
+     * вкусом, цветом и эффектами. Соус в воке (бутылкой его зачерпывают при готовности), вода, масло и жир не затрагиваются:
+     * если подходящего слоя нет, возвращается false, и клик обрабатывается как обычно.
+     */
+    @Unique
+    private boolean kcuisine$scoopJuice(Level level, Player player, ItemStack bottle) {
+        if (this.kcuisine$sauce || this.kcuisine$beurre) {
+            return false;
+        }
+        List<LiquidEntry> list = this.kcuisine$liquids();
+        int index = -1;
+        for (int i = list.size() - 1; i >= 0; i--) {
+            LiquidEntry entry = list.get(i);
+            boolean mixed = entry.custom() != null && entry.custom().sources().size() >= 2;
+            if (entry.kind() == LiquidKind.JUICE || mixed) {
+                index = i;
+                break;
+            }
+        }
+        if (index < 0) {
+            return false;
+        }
+        LiquidEntry entry = list.remove(index);
+        ItemStack filled;
+        if (entry.custom() != null && entry.custom().sources().size() >= 2) {
+            filled = MixedLiquid.fromData(entry.custom(), entry.color()).toBottle();
+        } else {
+            filled = JuiceHelper.makeBottle(entry.key(), JuiceHelper.dataFor(entry.key()));
+        }
+        if (!player.getAbilities().instabuild) {
+            bottle.shrink(1);
+        }
+        ItemHandlerHelper.giveItemToPlayer(player, filled);
+        level.playSound(null, this.kcuisine$self().getBlockPos(), SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 1.0F, 1.0F);
+        this.kcuisine$self().refresh();
+        return true;
+    }
+
     @Override
     public boolean kcuisine$pourLiquid(Level level, Player player, ItemStack stack) {
         if (!CuisineConfig.WOK_ENABLED.get() || (this.status != IPot.PUT_INGREDIENT && this.status != IPot.COOKING)) {
             return false;
+        }
+        if (stack.is(Items.GLASS_BOTTLE)) {
+            return this.kcuisine$scoopJuice(level, player, stack); // пустая бутылка забирает слой сока обратно
         }
         Liquid liquid = Liquid.fromStack(stack);
         if (liquid == null) {
@@ -332,7 +376,7 @@ public abstract class PotBlockEntityMixin implements PotData, SeasoningVessel {
     @Unique
     private void kcuisine$autoStart(Level level) {
         boolean deep = this.kcuisine$deepFrying();
-        boolean simmer = this.kcuisine$hasLid() && this.kcuisine$hasWaterLiquid();
+        boolean simmer = SimmeringLogic.wokSimmers(SimmeringLogic.liquidLayers(this.kcuisine$liquids()), this.kcuisine$hasLid());
         if (!(deep || simmer || CuisineConfig.INSTANT_COOK_START.get()) || !this.kcuisine$self().hasHeatSource(level)) {
             return;
         }
@@ -520,12 +564,13 @@ public abstract class PotBlockEntityMixin implements PotData, SeasoningVessel {
         // каждое помешивание немного замедляет нагрев (не ниже 60%)
         float stirSlow = deep ? 1.0F : Math.max(0.6F, 1.0F - 0.05F * this.kcuisine$stirs());
 
-        // под крышкой с водой блюдо томится: греется медленнее, вода выкипает, помешивать не нужно
-        boolean simmering = this.kcuisine$hasLid() && this.kcuisine$hasWaterLiquid();
+        // томление (SimmeringLogic): ровно один слой жидкости и крышка; греется в 2.5 раза медленнее обычной готовки с жидкостью,
+        // вода выкипает, помешивать не нужно. Как только условия нарушены (крышку сняли, слой долили или выкипел), готовка обычная
+        boolean simmering = SimmeringLogic.wokSimmers(SimmeringLogic.liquidLayers(this.kcuisine$liquids()), this.kcuisine$hasLid());
         if (simmering) {
             this.kcuisine$simmer(level);
         }
-        float lidRate = simmering ? SIMMER_HEAT_RATE : 1.0F;
+        float lidRate = simmering ? SimmeringLogic.SPEED_FACTOR : 1.0F;
         // каждый ингредиент греется со своей скоростью (нарезка, тип продукта), общая стадия — среднее по слотам
         // слот, дошедший под крышкой до «готово», получает 5 секунд защиты (держится на месте, и под крышкой, и после её снятия)
         // без масла и меньше минимума помешиваний еда не прожаривается с обеих сторон: после «готово» она быстро подгорает до
@@ -538,7 +583,7 @@ public abstract class PotBlockEntityMixin implements PotData, SeasoningVessel {
         this.kcuisine$progress = this.kcuisine$slots.average(this.inputs);
 
         // всё блюдо пропало, когда доля порченого перевалила за 70%: отдельный сгоревший слот лишь снижает питательность
-        if (this.kcuisine$slots.penaltyFor(this.inputs, oil || this.kcuisine$fatLayers() > 0).ruined()) {
+        if (this.kcuisine$slots.penaltyFor(this.inputs, oil || this.kcuisine$fatLayers() > 0, this.kcuisine$burnForgiveness()).ruined()) {
             this.kcuisine$burn(level);
             return;
         }
@@ -729,6 +774,12 @@ public abstract class PotBlockEntityMixin implements PotData, SeasoningVessel {
         }
     }
 
+    /** Сколько сгоревших ингредиентов прощает сахар из приправ этой готовки (до 2, если ингредиентов меньше 5), иначе 0. */
+    @Unique
+    private int kcuisine$burnForgiveness() {
+        return this.kcuisine$seasoning.burnForgiveness(SlotCooking.filled(this.inputs));
+    }
+
     /** Блюдо по рецепту без тары переходит в своё блюдо в миске; готовность, жидкости и ингредиенты остаются как есть. */
     @Unique
     private void kcuisine$convertRecipeToCustom() {
@@ -750,25 +801,19 @@ public abstract class PotBlockEntityMixin implements PotData, SeasoningVessel {
         }
         boolean oil = this.kcuisine$hasOil();
         // порча по сгоревшим ингредиентам: минус голод, потолок, яд или полная порча (уголь)
-        SlotCooking.Penalty penalty = this.kcuisine$slots.servingPenalty(this.inputs, oil || this.kcuisine$fatLayers() > 0);
+        int forgiven = this.kcuisine$burnForgiveness(); // сахар прощает до 2 сгоревших ингредиентов при составе меньше 5
+        SlotCooking.Penalty penalty = this.kcuisine$slots.servingPenalty(this.inputs, oil || this.kcuisine$fatLayers() > 0, forgiven);
         charred |= penalty.ruined();
-        float technique = CookScoring.technique(filled, this.kcuisine$progress, this.kcuisine$scorch, oil);
-        for (ItemStack ingredient : filled) {
-            technique += IngredientModifiers.server(ingredient.getItem()).mastery(); // бонус редких ингредиентов (JSON)
-        }
+        // качество строго по скрытому «усилию» повара (Effort): число нигде не показывается
+        boolean deepFried = this.kcuisine$deepFrying();
+        Technique tier = Effort.tier(new Effort.Input(filled, this.inputs, this.kcuisine$slots, this.kcuisine$liquids(),
+                this.kcuisine$seasoning, oil, deepFried, this.kcuisine$fatLayers(), false, level.getGameTime()));
+        float technique = Effort.scoreOf(tier);
         int fat = this.kcuisine$fatLayers();
-        technique += this.kcuisine$deepFrying() ? 6.0F : 3.0F * fat; // жир — лучшая замена маслу: выше качество
-        technique = Mth.clamp(technique, 0.0F, 100.0F);
-        // строгая оценка: порча тянет вниз, а простая готовка без усилий остаётся «Обычной» (только свои блюда; рецепты Kaleidoscope оцениваются по набору)
-        int burnedSlots = this.kcuisine$slots.burned(this.inputs);
-        technique = CookScoring.rebalance(technique, burnedSlots, this.kcuisine$slots.overcooked(this.inputs),
-                !this.kcuisine$custom || CookScoring.hasEffort(filled, this.kcuisine$liquids(), this.kcuisine$hasSeasoning(),
-                        this.kcuisine$redHotDish || this.kcuisine$fatLayers() > 0));
-        Technique tier = Technique.fromScore(Math.round(technique));
 
         if (this.kcuisine$custom) {
             CookMethod method = this.kcuisine$deepFrying() ? CookMethod.DEEP_FRIED : CookMethod.FRIED;
-            this.result = CustomDish.build(filled, this.kcuisine$progress, oil, technique, tier, charred,
+            this.result = CustomDish.build(filled, this.kcuisine$slots.averageForgiving(this.inputs, forgiven), oil, technique, tier, charred,
                     this.kcuisine$nutritionCap(oil), method, fat, penalty);
             boolean understirred = !this.kcuisine$deepFrying() && this.kcuisine$stirs() < CuisineConfig.MIN_STIRS.get();
             CustomDish.withTraits(this.result, DishTraits.of(filled, oil, understirred, this.kcuisine$hasWaterLiquid()));
@@ -776,14 +821,8 @@ public abstract class PotBlockEntityMixin implements PotData, SeasoningVessel {
             this.carrier = Ingredient.of(Items.BOWL);
         } else {
             ItemStack dish = this.result.copy();
-            float finalScore = technique;
-            if (QualityUtils.hasQuality(dish)) {
-                // гибкий рецепт: среднее между нашим мастерством и оценкой набора ингредиентов Kaleidoscope
-                finalScore = (technique + (float) QualityUtils.getQuality(dish).getScore() * 100.0F) / 2.0F;
-            }
-            Technique recipeTier = Technique.fromScore(Math.round(finalScore)); // одна ступень и для подписи, и для качества
-            QualityUtils.setQuality(dish, CookScoring.qualityOf(recipeTier));
-            dish.set(ModComponents.TECHNIQUE.get(), recipeTier);
+            QualityUtils.setQuality(dish, CookScoring.qualityOf(tier)); // одна ступень и для подписи, и для качества
+            dish.set(ModComponents.TECHNIQUE.get(), tier);
             StuffyFuns.attach(dish, filled); // скрытый состав шуточных ингредиентов (Stuffy'n'Funs)
             this.result = dish;
         }
@@ -824,14 +863,12 @@ public abstract class PotBlockEntityMixin implements PotData, SeasoningVessel {
             // блюдо Kaleidoscope: бонусные эффекты редких ингредиентов (у наших блюд они уже внутри FOOD), не больше maxIngredientEffects
             List<MobEffectInstance> ingredientEffects = new ArrayList<>();
             Technique dishTier = dish.get(ModComponents.TECHNIQUE.get());
-            for (ItemStack ingredient : filled) {
-                if (dishTier == null || FoodEffects.allowsModEffects(dishTier)) { // эффекты ingredient_modifiers: только «Отличное» и «Шедевр»
-                    ingredientEffects.addAll(IngredientModifiers.server(ingredient.getItem()).effects());
-                }
+            for (ItemStack ingredient : filled) { // обычные эффекты ingredient_modifiers идут любому блюду, эффекты мода только «Отличному» и «Шедевру»
+                ingredientEffects.addAll(FoodEffects.allowedFor(dishTier, IngredientModifiers.server(ingredient.getItem()).effects()));
             }
             effects.addAll(FoodEffects.limit(ingredientEffects, CuisineConfig.MAX_INGREDIENT_EFFECTS.get()));
         }
-        AdditiveBudget.LiquidTotals liquidTotals = AdditiveBudget.ofLiquids(this.kcuisine$liquids());
+        AdditiveBudget.LiquidTotals liquidTotals = AdditiveBudget.ofLiquids(this.kcuisine$liquids(), dish.get(ModComponents.TECHNIQUE.get()));
         effects.addAll(liquidTotals.effects());
         int cap = this.kcuisine$custom ? -1 : this.kcuisine$nutritionCap(this.kcuisine$hasOil());
         if (!effects.isEmpty() || liquidTotals.nutrition() != 0 || liquidTotals.saturation() != 0.0F
@@ -840,6 +877,7 @@ public abstract class PotBlockEntityMixin implements PotData, SeasoningVessel {
                     liquidTotals.saturation(), cap, liquidTotals.extraSaturation(), liquidTotals.points(),
                     kcuisine$mixedCeiling(dish, liquidTotals.hasMixed())));
         }
+        DishCaps.enforce(dish); // твёрдая часть и добавки вместе не выше потолка ступени (11 / 16 / 25)
     }
 
     /** Перед выдачей блюда игроку предлагаем дать название (обе ветки выдачи вызывают ItemUtils.getItemToLivingEntity). */
@@ -993,6 +1031,23 @@ public abstract class PotBlockEntityMixin implements PotData, SeasoningVessel {
             list.add(entry.save());
         }
         tag.put("KcuLiquids", list);
+    }
+
+    /**
+     * Крышка не должна запускать анимацию переворота. Рендер Kaleidoscope подбрасывает продукты, когда seed вока меняется, а при
+     * надевании крышки блок заменяется (новая BlockEntity со свежим seed из конструктора, потом приходят сохранённые данные со старым
+     * seed): клиент видел смену seed и играл анимацию помешивания. Первая загрузка данных в новую BlockEntity теперь просто
+     * запоминает seed как уже показанный; настоящие удары лопаткой меняют seed на сервере позже и анимируются как обычно.
+     */
+    @Unique private boolean kcuisine$seedShown;
+
+    @Inject(method = "loadAdditional", at = @At("TAIL"))
+    private void kcuisine$syncSeedWithoutFlip(CompoundTag tag, HolderLookup.Provider registries, CallbackInfo ci) {
+        if (!this.kcuisine$seedShown) {
+            this.kcuisine$seedShown = true;
+            PotBlockEntity self = this.kcuisine$self();
+            self.animationData.preSeed = self.seed;
+        }
     }
 
     @Inject(method = "loadAdditional", at = @At("TAIL"))
@@ -1541,7 +1596,7 @@ public abstract class PotBlockEntityMixin implements PotData, SeasoningVessel {
             if (user instanceof ServerPlayer player) {
                 player.displayClientMessage(Component.translatable("message.kaleidoscope_cuisine.cooking.locked"), true);
             }
-            cir.setReturnValue(false); }
+            cir.setReturnValue(false);
         }
 
     /**
@@ -1549,6 +1604,7 @@ public abstract class PotBlockEntityMixin implements PotData, SeasoningVessel {
      * стадию закладки, и клик молча ничего не делал). На время вызова оригинальной логики статус становится
      * «закладка ингредиентов», потом возвращается: так сохраняются проверка тары, ожог от огня и достижения.
      */
+    }
     @Inject(method = "removeIngredient", at = @At("HEAD"), cancellable = true)
     private void kcuisine$takeBackWhileCooking(Level level, LivingEntity user, CallbackInfoReturnable<Boolean> cir) {
         if (this.status != IPot.COOKING && !this.kcuisine$sauce && !this.kcuisine$beurre || this.kcuisine$inputsEmpty()

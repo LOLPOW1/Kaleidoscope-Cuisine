@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#kaleidoscope_cuisine:vegetables",
+    "#kaleidoscope_cuisine:fruits",
+    "#kaleidoscope_cuisine:fungi",
+    "#kaleidoscope_cuisine:raw_meats"
+  ]
+}

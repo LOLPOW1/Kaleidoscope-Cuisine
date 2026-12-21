@@ -36,6 +36,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import com.github.ysbbbbbb.kaleidoscopecookery.init.tag.TagMod;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 import org.jetbrains.annotations.Nullable;
@@ -166,9 +168,16 @@ public class JuiceBasinBlockEntity extends BlockEntity {
         boolean bucket = stack.is(Items.WATER_BUCKET);
         PotionContents potion = stack.get(DataComponents.POTION_CONTENTS);
         boolean bottle = stack.is(Items.POTION) && potion != null && potion.is(Potions.WATER);
-        if ((!bucket && !bottle) || !this.ingredients.isEmpty() || !this.juices.isEmpty() || this.used() >= CAPACITY
-                || (bucket && this.used() > 0)) {
+        // целые ингредиенты не мешают воде: они промокают и становятся ингредиентами настоя (до 3, без мяса и жира)
+        int soaking = this.ingredients.size();
+        if ((!bucket && !bottle) || !this.juices.isEmpty() || this.used() - soaking >= CAPACITY || (bucket && this.used() - soaking > 0)
+                || (soaking > 0 && (!this.fats.isEmpty() || !this.meats.isEmpty() || soaking + this.infusion.size() > MixedLiquid.INGREDIENTS))) {
             return false;
+        }
+        if (soaking > 0) {
+            this.infusion.addAll(this.ingredients);
+            this.ingredients.clear();
+            this.stomps = 0;
         }
         this.water = bucket ? CAPACITY : this.water + 1;
         if (!player.getAbilities().instabuild) {
@@ -215,8 +224,28 @@ public class JuiceBasinBlockEntity extends BlockEntity {
     }
 
     /**
-     * Прыжок на таз: каждому слою нужно 2 прыжка (1 ингредиент = 2, 3 ингредиента = 6). Когда прыжков набралось на все
-     * ингредиенты, они давятся.
+     * Пустая деревянная миска (Items.BOWL) сливает весь сок из таза: слои сока и смешанной жидкости пропадают, предмет игрок не
+     * получает, миска остаётся в руке. false = сока в тазу нет (клик уходит дальше).
+     */
+    public boolean drainJuice() {
+        if (this.level == null || (this.juices.isEmpty() && this.mixed.isEmpty())) {
+            return false;
+        }
+        this.juices.clear();
+        this.mixed.clear();
+        this.level.playSound(null, this.worldPosition, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 0.8F, 1.3F);
+        this.level.playSound(null, this.worldPosition, SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 0.6F, 0.8F);
+        if (this.level instanceof ServerLevel serverLevel) {
+            serverLevel.sendParticles(ParticleTypes.SPLASH, this.worldPosition.getX() + 0.5, this.worldPosition.getY() + 0.4,
+                    this.worldPosition.getZ() + 0.5, 10, 0.25, 0.1, 0.25, 0.1);
+        }
+        this.sync();
+        return true;
+    }
+
+    /**
+     * Прыжок на таз: каждые 2 прыжка сразу давят один ингредиент в слой сока (3 ингредиента: после 2 прыжков первый слой
+     * уже сок, а два целых остаются; после 4 второй; после 6 все три).
      */
     public void stomp(Level level, @Nullable net.minecraft.world.entity.LivingEntity by) {
         if (level.isClientSide || this.ingredients.isEmpty()) {
@@ -224,14 +253,27 @@ public class JuiceBasinBlockEntity extends BlockEntity {
         }
         this.stomps++;
         level.playSound(null, this.worldPosition, SoundEvents.SLIME_BLOCK_STEP, SoundSource.BLOCKS, 0.7F, 0.8F + 0.1F * this.stomps);
-        if (this.stomps >= STOMPS_PER_LAYER * this.ingredients.size()) {
-            this.crush(level);
+        if (this.stomps >= STOMPS_PER_LAYER) {
+            this.stomps = 0;
+            this.crushOne(level);
             if (by instanceof ServerPlayer player) {
                 ModAdvancements.award(player, ModAdvancements.NO_SHOES); // раздавил сок ногами
             }
         } else {
             this.setChanged();
         }
+    }
+
+    /** Давит первый целый ингредиент в слой сока своего вида (по одному за каждые 2 прыжка). */
+    private void crushOne(Level level) {
+        ItemStack stack = this.ingredients.remove(0);
+        this.juices.add(JuiceHelper.sourceId(stack));
+        level.playSound(null, this.worldPosition, SoundEvents.SLIME_SQUISH, SoundSource.BLOCKS, 0.9F, 0.9F);
+        if (level instanceof ServerLevel serverLevel) {
+            serverLevel.sendParticles(ParticleTypes.SPLASH, this.worldPosition.getX() + 0.5, this.worldPosition.getY() + 0.4,
+                    this.worldPosition.getZ() + 0.5, 8, 0.25, 0.1, 0.25, 0.1);
+        }
+        this.sync();
     }
 
     /** Раздавливает все целые ингредиенты сразу (булава, поршень): каждый становится слоем сока своего вида. */
@@ -257,8 +299,11 @@ public class JuiceBasinBlockEntity extends BlockEntity {
     /** Огонь, огонь душ, горящий костёр, магма или лава прямо под тазом. */
     private boolean isHeated(Level level) {
         BlockState below = level.getBlockState(this.worldPosition.below());
-        return below.is(BlockTags.FIRE) || below.is(Blocks.MAGMA_BLOCK)
-                || (below.is(BlockTags.CAMPFIRES) && below.hasProperty(CampfireBlock.LIT) && below.getValue(CampfireBlock.LIT))
+        // как у вока Kaleidoscope: горящие плиты и печи (свойство lit) и блоки-источники тепла без lit, плюс огонь, лава и магма
+        if (below.hasProperty(BlockStateProperties.LIT) && below.getValue(BlockStateProperties.LIT)) {
+            return true;
+        }
+        return below.is(BlockTags.FIRE) || below.is(Blocks.MAGMA_BLOCK) || below.is(TagMod.HEAT_SOURCE_BLOCKS_WITHOUT_LIT)
                 || level.getFluidState(this.worldPosition.below()).is(FluidTags.LAVA);
     }
 
@@ -272,6 +317,11 @@ public class JuiceBasinBlockEntity extends BlockEntity {
             return;
         }
         this.heatTicks++;
+        if (this.infusion.size() == MixedLiquid.INGREDIENTS && this.heatTicks % 10 == 0) {
+            // настой томится: пузырьки над тазом показывают, что три ингредиента варятся в одну жидкость
+            serverLevel.sendParticles(ParticleTypes.BUBBLE_POP, this.worldPosition.getX() + 0.5, this.worldPosition.getY() + 0.75,
+                    this.worldPosition.getZ() + 0.5, 3, 0.2, 0.05, 0.2, 0.01);
+        }
         if (this.heatTicks % 20 == 0) {
             serverLevel.sendParticles(ParticleTypes.CLOUD, this.worldPosition.getX() + 0.5, this.worldPosition.getY() + 0.5,
                     this.worldPosition.getZ() + 0.5, 2, 0.2, 0.05, 0.2, 0.01);

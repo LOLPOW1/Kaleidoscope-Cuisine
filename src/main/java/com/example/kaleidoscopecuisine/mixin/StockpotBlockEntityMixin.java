@@ -8,7 +8,9 @@ import com.example.kaleidoscopecuisine.cook.DrinkDetector;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.tag.TagMod;
 import com.example.kaleidoscopecuisine.cook.CookMethod;
 import com.example.kaleidoscopecuisine.cook.CookScoring;
+import com.example.kaleidoscopecuisine.cook.Effort;
 import com.example.kaleidoscopecuisine.cook.CookingModel;
+import com.example.kaleidoscopecuisine.cook.DishCaps;
 import com.example.kaleidoscopecuisine.cook.SlotCooking;
 import com.example.kaleidoscopecuisine.cook.CustomDish;
 import com.example.kaleidoscopecuisine.cook.DishTraits;
@@ -170,6 +172,10 @@ public abstract class StockpotBlockEntityMixin implements StockpotData, Seasonin
     @Unique private boolean kcuisine$jam;
     /** Сколько банок уже набрано из этого горшка варенья (лимит stockpot.maxJamJarsPerPot); только сервер. */
     @Unique private int kcuisine$jars;
+    /** Сколько тиков осталось остатку варенья в горшке после выдачи первой банки (-1 = таймер не идёт); не успел забрать, и оно подгорит. */
+    @Unique private int kcuisine$jamLeftover = -1;
+    /** Время на то, чтобы забрать остаток варенья: 100 тиков (5 секунд). */
+    @Unique private static final int JAM_LEFTOVER_TICKS = 100;
     /** Стерилизация банок: 1-2 запечатанные банки кипят в воде 30 секунд. Только сервер. */
     @Unique private boolean kcuisine$sterilize;
     /** Банки уже стерилизованы и ждут, пока их заберут. */
@@ -192,7 +198,7 @@ public abstract class StockpotBlockEntityMixin implements StockpotData, Seasonin
             if (user instanceof ServerPlayer player) {
                 player.displayClientMessage(Component.translatable("message.kaleidoscope_cuisine.cooking.locked"), true);
             }
-            cir.setReturnValue(false); }
+            cir.setReturnValue(false);
         }
 
     /**
@@ -200,6 +206,7 @@ public abstract class StockpotBlockEntityMixin implements StockpotData, Seasonin
      * стадию закладки, и клик молча ничего не делал). На время вызова оригинальной логики статус становится
      * «закладка ингредиентов», потом возвращается: так сохраняются проверка тары, ожог от огня и достижения.
      */
+    }
     @Inject(method = "removeIngredient", at = @At("HEAD"), cancellable = true)
     private void kcuisine$takeBackWhileCooking(Level level, LivingEntity user, CallbackInfoReturnable<Boolean> cir) {
         if (this.status != IStockpot.COOKING && !this.kcuisine$jam || this.kcuisine$inputsEmpty()
@@ -232,8 +239,9 @@ public abstract class StockpotBlockEntityMixin implements StockpotData, Seasonin
         if (user instanceof Player player) {
             ItemHandlerHelper.giveItemToPlayer(player, stack);
         } else {
-            ItemUtils.getItemToLivingEntity(user, stack); }
+            ItemUtils.getItemToLivingEntity(user, stack);
         }
+    }
 
     @Override
     public boolean kcuisine$isJam() {
@@ -456,6 +464,17 @@ public abstract class StockpotBlockEntityMixin implements StockpotData, Seasonin
             }
             return; // дальше — оригинальная логика (старт варки под крышкой)
         }
+        if (this.status == IStockpot.FINISHED && this.kcuisine$jam && this.kcuisine$jamLeftover >= 0) {
+            // остаток варенья после первой банки: не забрали за 5 секунд, и оно подгорает (угольный остаток, дым и шипение)
+            if (this.kcuisine$jamLeftover <= 40 && this.kcuisine$jamLeftover % 8 == 0) {
+                this.kcuisine$smoke(level); // за 2 секунды до подгорания дымок предупреждает
+            }
+            if (--this.kcuisine$jamLeftover < 0) {
+                this.kcuisine$burn(level);
+                this.kcuisine$self().refresh();
+            }
+            return;
+        }
         if (this.status == IStockpot.FINISHED) {
             // сгоревшее блюдо дымит сразу и до тех пор, пока его не заберут
             if (this.kcuisine$burnt && level.getGameTime() % 4 == 0) {
@@ -573,7 +592,7 @@ public abstract class StockpotBlockEntityMixin implements StockpotData, Seasonin
             }
         }
 
-        if (!this.kcuisine$demi && this.kcuisine$slots.penaltyFor(this.inputs, false).ruined()) {
+        if (!this.kcuisine$demi && this.kcuisine$slots.penaltyFor(this.inputs, false, this.kcuisine$seasoning.burnForgiveness(SlotCooking.filled(this.inputs))).ruined()) {
             this.kcuisine$burn(level);
             return;
         }
@@ -636,6 +655,7 @@ public abstract class StockpotBlockEntityMixin implements StockpotData, Seasonin
         this.kcuisine$updateDoneness();
         this.kcuisine$custom = true;
         this.kcuisine$jam = false;
+        this.kcuisine$jamLeftover = -1;
         this.recipeId = StockpotRecipeSerializer.EMPTY_ID;
         this.visuals = StockpotVisuals.DEFAULT;
         this.takeoutCount = 1;
@@ -851,7 +871,8 @@ public abstract class StockpotBlockEntityMixin implements StockpotData, Seasonin
      */
     @Unique
     private SlotCooking.Penalty kcuisine$penalty() {
-        SlotCooking.Penalty spoiled = this.kcuisine$slots.servingPenalty(this.inputs, false);
+        int forgiven = this.kcuisine$seasoning.burnForgiveness(SlotCooking.filled(this.inputs)); // сахар прощает до 2 сгоревших
+        SlotCooking.Penalty spoiled = this.kcuisine$slots.servingPenalty(this.inputs, false, forgiven);
         if (spoiled.ruined()) {
             return spoiled;
         }
@@ -867,35 +888,22 @@ public abstract class StockpotBlockEntityMixin implements StockpotData, Seasonin
     private void kcuisine$finalize(Level level, boolean charred) {
         StockpotBlockEntity self = this.kcuisine$self();
         List<ItemStack> filled = this.kcuisine$filled();
-        float richness = Math.min(10.0F, 4.0F * LiquidFlavors.distinctCustom(this.kcuisine$liquids())); // насыщенность: разные налитые жидкости
-        float technique = CookScoring.boiled(filled, this.kcuisine$progress, this.kcuisine$scorch > 0, richness);
-        for (ItemStack ingredient : filled) {
-            technique += IngredientModifiers.server(ingredient.getItem()).mastery(); // бонус редких ингредиентов (JSON)
-        }
-        technique = Mth.clamp(technique, 0.0F, 100.0F);
-        // строгая оценка: порча тянет вниз, простая варка без усилий (только вода, без специй, соусов и редких продуктов) остаётся «Обычной»
-        technique = CookScoring.rebalance(technique, this.kcuisine$slots.burned(this.inputs),
-                this.kcuisine$slots.overcooked(this.inputs),
-                !this.kcuisine$custom || this.kcuisine$jam
-                        || CookScoring.hasEffort(filled, this.kcuisine$liquids(), this.kcuisine$hasSeasoning(), false));
-        Technique tier = Technique.fromScore(Math.round(technique));
+        // качество строго по скрытому «усилию» повара (Effort): число нигде не показывается; жир, масло и фритюр в горшке не бывают
+        Technique tier = Effort.tier(new Effort.Input(filled, this.inputs, this.kcuisine$slots, this.kcuisine$liquids(),
+                this.kcuisine$seasoning, false, false, 0, this.kcuisine$jam, level.getGameTime()));
+        float technique = Effort.scoreOf(tier);
 
         if (this.kcuisine$custom) {
             SlotCooking.Penalty penalty = this.kcuisine$penalty();
             charred |= penalty.ruined();
-            this.result = CustomDish.build(filled, this.kcuisine$progress, false, technique, tier, charred, -1,
+            this.result = CustomDish.build(filled, this.kcuisine$slots.averageForgiving(this.inputs,
+                    this.kcuisine$seasoning.burnForgiveness(SlotCooking.filled(this.inputs))), false, technique, tier, charred, -1,
                     this.kcuisine$jam ? CookMethod.JAM : CookMethod.BOILED, 0, penalty);
             CustomDish.withTraits(this.result, DishTraits.of(filled, true, false, !this.kcuisine$liquids().isEmpty()));
         } else {
             ItemStack dish = this.result.copy();
-            float finalScore = technique;
-            if (QualityUtils.hasQuality(dish)) {
-                // гибкий рецепт: среднее между нашим мастерством и оценкой набора ингредиентов Kaleidoscope
-                finalScore = (technique + (float) QualityUtils.getQuality(dish).getScore() * 100.0F) / 2.0F;
-            }
-            Technique recipeTier = Technique.fromScore(Math.round(finalScore)); // одна ступень и для подписи, и для качества
-            QualityUtils.setQuality(dish, CookScoring.qualityOf(recipeTier));
-            dish.set(ModComponents.TECHNIQUE.get(), recipeTier);
+            QualityUtils.setQuality(dish, CookScoring.qualityOf(tier)); // одна ступень и для подписи, и для качества
+            dish.set(ModComponents.TECHNIQUE.get(), tier);
             StuffyFuns.attach(dish, filled); // скрытый состав шуточных ингредиентов (Stuffy'n'Funs)
             this.result = dish;
         }
@@ -931,20 +939,19 @@ public abstract class StockpotBlockEntityMixin implements StockpotData, Seasonin
         if (!this.kcuisine$custom) {
             List<MobEffectInstance> ingredientEffects = new ArrayList<>();
             Technique dishTier = dish.get(ModComponents.TECHNIQUE.get());
-            for (ItemStack ingredient : filled) {
-                if (dishTier == null || FoodEffects.allowsModEffects(dishTier)) { // эффекты ingredient_modifiers: только «Отличное» и «Шедевр»
-                    ingredientEffects.addAll(IngredientModifiers.server(ingredient.getItem()).effects());
-                }
+            for (ItemStack ingredient : filled) { // обычные эффекты ingredient_modifiers идут любому блюду, эффекты мода только «Отличному» и «Шедевру»
+                ingredientEffects.addAll(FoodEffects.allowedFor(dishTier, IngredientModifiers.server(ingredient.getItem()).effects()));
             }
             effects.addAll(FoodEffects.limit(ingredientEffects, CuisineConfig.MAX_INGREDIENT_EFFECTS.get()));
         }
-        AdditiveBudget.LiquidTotals liquid = AdditiveBudget.ofLiquids(this.kcuisine$liquids());
+        AdditiveBudget.LiquidTotals liquid = AdditiveBudget.ofLiquids(this.kcuisine$liquids(), dish.get(ModComponents.TECHNIQUE.get()));
         effects.addAll(liquid.effects());
         if (!effects.isEmpty() || liquid.nutrition() != 0 || liquid.saturation() != 0.0F || liquid.extraSaturation() > 0.0F
                 || liquid.points() > 0) {
             dish.set(ModComponents.LIQUID_FLAVOR.get(), new LiquidFlavor(FoodEffects.merge(effects), liquid.nutrition(),
                     liquid.saturation(), -1, liquid.extraSaturation(), liquid.points(), kcuisine$mixedCeiling(dish, liquid.hasMixed())));
         }
+        DishCaps.enforce(dish); // твёрдая часть и добавки вместе не выше потолка ступени (11 / 16 / 25)
     }
 
     /** Перед выдачей блюда игроку предлагаем дать название. */
@@ -1129,6 +1136,8 @@ public abstract class StockpotBlockEntityMixin implements StockpotData, Seasonin
         this.takeoutCount--;
         if (this.takeoutCount <= 0 || this.kcuisine$jars >= CuisineConfig.STOCKPOT_MAX_JAM_JARS.get()) {
             this.kcuisine$emptyPot();
+        } else if (this.kcuisine$jamLeftover < 0) {
+            this.kcuisine$jamLeftover = JAM_LEFTOVER_TICKS; // первая банка забрана: оставшееся варенье начинает подгорать
         }
         this.kcuisine$self().refresh();
         cir.setReturnValue(true);
@@ -1295,6 +1304,7 @@ public abstract class StockpotBlockEntityMixin implements StockpotData, Seasonin
     }
 
     private void kcuisine$emptyPot() {
+        this.kcuisine$jamLeftover = -1;
         this.status = IStockpot.PUT_SOUP_BASE;
         this.inputs.clear();
         this.recipeId = StockpotRecipeSerializer.EMPTY_ID;
@@ -1382,6 +1392,7 @@ public abstract class StockpotBlockEntityMixin implements StockpotData, Seasonin
         tag.putBoolean("KcuBurnt", this.kcuisine$burnt);
         tag.putBoolean("KcuJam", this.kcuisine$jam);
         tag.putInt("KcuJars", this.kcuisine$jars);
+        tag.putInt("KcuJamLeftover", this.kcuisine$jamLeftover);
         tag.putBoolean("KcuSteril", this.kcuisine$sterilize);
         tag.putBoolean("KcuSterilDone", this.kcuisine$sterilized);
         tag.putBoolean("KcuDemi", this.kcuisine$demi);
@@ -1414,6 +1425,7 @@ public abstract class StockpotBlockEntityMixin implements StockpotData, Seasonin
         this.kcuisine$burnt = tag.getBoolean("KcuBurnt");
         this.kcuisine$jam = tag.getBoolean("KcuJam");
         this.kcuisine$jars = tag.getInt("KcuJars");
+        this.kcuisine$jamLeftover = tag.contains("KcuJamLeftover") ? tag.getInt("KcuJamLeftover") : -1;
         this.kcuisine$sterilize = tag.getBoolean("KcuSteril");
         this.kcuisine$sterilized = tag.getBoolean("KcuSterilDone");
         this.kcuisine$demi = tag.getBoolean("KcuDemi");
@@ -1472,6 +1484,7 @@ public abstract class StockpotBlockEntityMixin implements StockpotData, Seasonin
         this.kcuisine$burnt = false;
         this.kcuisine$jam = false;
         this.kcuisine$jars = 0;
+        this.kcuisine$jamLeftover = -1;
         this.kcuisine$sterilize = false;
         this.kcuisine$sterilized = false;
         this.kcuisine$demi = false;

@@ -8,6 +8,7 @@
     "kaleidoscope_cuisine:ground_chili",
     "kaleidoscope_cuisine:khmeli_suneli",
     "kaleidoscope_cuisine:cinnamon",
+    "minecraft:sugar",
     {
       "id": "#c:spices",
       "required": false

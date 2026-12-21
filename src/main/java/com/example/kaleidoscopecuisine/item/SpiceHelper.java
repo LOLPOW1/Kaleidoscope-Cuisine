@@ -12,7 +12,9 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.BundleContents;
 import org.jetbrains.annotations.Nullable;
 
@@ -45,10 +47,23 @@ public final class SpiceHelper {
         return SauceBottleItem.canSauce(dish) && spicesOf(dish).size() < MAX_SPICES;
     }
 
-    /** Вид специи по id предмета или null, если это не специя. */
+    /** Вид специи по id предмета или null, если это не специя (ванильный сахар minecraft:sugar это специя SUGAR). */
     @Nullable
-    private static SpiceType typeOf(ResourceLocation id) {
-        return BuiltInRegistries.ITEM.containsKey(id) && BuiltInRegistries.ITEM.get(id) instanceof SpiceItem spice ? spice.getType() : null;
+    public static SpiceType typeOf(ResourceLocation id) {
+        if (id == null || !BuiltInRegistries.ITEM.containsKey(id)) {
+            return null;
+        }
+        Item item = BuiltInRegistries.ITEM.get(id);
+        return item instanceof SpiceItem spice ? spice.getType() : item == Items.SUGAR ? SpiceType.SUGAR : null;
+    }
+
+    /** Вид специи по предмету (свои специи мода и ванильный сахар) или null. */
+    @Nullable
+    public static SpiceType typeOf(ItemStack stack) {
+        if (stack.isEmpty()) {
+            return null;
+        }
+        return stack.getItem() instanceof SpiceItem spice ? spice.getType() : stack.is(Items.SUGAR) ? SpiceType.SUGAR : null;
     }
 
     /**
@@ -64,9 +79,10 @@ public final class SpiceHelper {
         if (spices.size() >= MAX_SPICES) {
             return "message.kaleidoscope_cuisine.spice.limit";
         }
-        if (!topSpice.isEmpty() && topSpice.getItem() instanceof SpiceItem spice) {
+        SpiceType topType = typeOf(topSpice);
+        if (topType != null) {
             for (ResourceLocation id : spices) {
-                if (typeOf(id) == spice.getType()) {
+                if (typeOf(id) == topType) {
                     return "message.kaleidoscope_cuisine.spice.duplicate";
                 }
             }
@@ -90,10 +106,11 @@ public final class SpiceHelper {
      */
     public static boolean sprinkle(ItemStack mill, ItemStack dish) {
         ItemStack top = topSpice(mill);
-        if (top.isEmpty() || !(top.getItem() instanceof SpiceItem spice) || problem(dish, top) != null) {
+        SpiceType type = typeOf(top);
+        if (top.isEmpty() || type == null || problem(dish, top) != null) {
             return false;
         }
-        apply(dish, spice.getType(), BuiltInRegistries.ITEM.getKey(top.getItem()));
+        apply(dish, type, BuiltInRegistries.ITEM.getKey(top.getItem()));
         consumeTop(mill, top);
         return true;
     }

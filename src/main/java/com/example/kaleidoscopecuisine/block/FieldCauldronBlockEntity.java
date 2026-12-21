@@ -2,12 +2,14 @@ package com.example.kaleidoscopecuisine.block;
 
 import com.example.kaleidoscopecuisine.advancement.ModAdvancements;
 import com.example.kaleidoscopecuisine.cook.CookMethod;
-import com.example.kaleidoscopecuisine.cook.CookScoring;
+import com.example.kaleidoscopecuisine.cook.Effort;
 import com.example.kaleidoscopecuisine.cook.FoodEffects;
 import com.example.kaleidoscopecuisine.cook.Seasoning;
 import com.example.kaleidoscopecuisine.cook.CookingModel;
 import com.example.kaleidoscopecuisine.cook.CustomDish;
+import com.example.kaleidoscopecuisine.cook.DishCaps;
 import com.example.kaleidoscopecuisine.cook.DishTraits;
+import com.example.kaleidoscopecuisine.cook.SimmeringLogic;
 import com.example.kaleidoscopecuisine.cook.SlotCooking;
 import com.example.kaleidoscopecuisine.data.DishInfo;
 import com.example.kaleidoscopecuisine.data.Technique;
@@ -77,6 +79,7 @@ import java.util.List;
  * Пока блюдо раздают, вода в котле убывает вместе с порциями.
  */
 public class FieldCauldronBlockEntity extends BlockEntity implements SeasoningVessel {
+    /** SIMMER устарел: томление теперь не режим, а состояние (SimmeringLogic: 1 слой воды и крышка); старые сохранения читаются как BOIL. */
     public enum Mode { NONE, STIR_FRY, BOIL, SIMMER }
 
     public static final int PORTIONS = 6;
@@ -93,11 +96,18 @@ public class FieldCauldronBlockEntity extends BlockEntity implements SeasoningVe
     private static final float DRY_HEAT_FACTOR = 3.0F;
     /** Тяжёлый штраф насыщения варки (во сколько раз меньше). */
     private static final float BOIL_SATURATION_FACTOR = 0.4F;
-    /** Томление: 4 минуты и ещё 20 секунд. */
-    private static final int SIMMER_TICKS = 4 * 60 * 20 + 20 * 20;
-    /** Без крышки варка идёт вдвое дольше. */
+    /** Без крышки варка идёт вдвое дольше (штраф открытого котла, действует в любой момент начатой готовки). */
     private static final float UNCOVERED_FACTOR = 2.0F;
-    /** Как часто выкипает слой воды. */
+    /** Закрытая крышкой готовка (варка и томление) идёт вдвое быстрее обычной: множитель скорости 2.0x. */
+    private static final float LID_SPEED_FACTOR = 2.0F;
+    /** Открытая готовка (варка и томление) без крышки: на одну ступень медленнее обычной, то есть скорость делится на UNCOVERED_FACTOR. */
+    private static final float UNCOVERED_SPEED_FACTOR = 1.0F / UNCOVERED_FACTOR;
+    /** Высота появления пара над блоком котла: над открытым котлом и над крышкой (в долях блока от нижней грани). */
+    private static final double STEAM_OPEN_Y = 1.08D;
+    private static final double STEAM_LID_Y = 1.16D;
+    /** Скорость подъёма пара (блоков в тик, без разброса). */
+    private static final double STEAM_RISE_SPEED = 0.03D;
+    /** Как часто выкипает слой воды: открытая варка, варка под крышкой (томление, см. SimmeringLogic, выкипает ещё медленнее). */
     private static final int BOIL_LAYER_TICKS = 25 * 20;
     private static final int SIMMER_LAYER_TICKS = 1700;
     private static final int LAST_LAYER_TICKS = 20 * 20;
@@ -216,30 +226,31 @@ public class FieldCauldronBlockEntity extends BlockEntity implements SeasoningVe
         return below.is(TagMod.HEAT_SOURCE_BLOCKS_WITHOUT_LIT);
     }
 
-    /** Режим по содержимому: жарка, варка, томление или ничего подходящего. */
+    /**
+     * Режим по содержимому: жарка (масло и ровно один слой), варка (без масла, хотя бы один слой воды, с крышкой или без) или
+     * ничего подходящего. Томление это не режим: оно включается поверх жарки или варки, когда в котле ровно один слой воды
+     * и надета крышка (см. {@link SimmeringLogic#cauldronSimmers}), и выключается, когда это перестаёт выполняться.
+     */
     private Mode mode() {
         int water = this.water();
-        if (this.hasLid()) {
-            return water == 2 ? Mode.SIMMER : Mode.NONE;
+        if (this.oil) {
+            return water == 1 ? Mode.STIR_FRY : Mode.NONE;
         }
-        if (this.oil && water == 1) {
-            return Mode.STIR_FRY;
-        }
-        return !this.oil && water == 3 ? Mode.BOIL : Mode.NONE;
+        return water >= 1 ? Mode.BOIL : Mode.NONE;
+    }
+
+    /** Томит ли котёл сейчас: ровно один слой воды и крышка. */
+    private boolean simmering() {
+        return SimmeringLogic.cauldronSimmers(this.water(), this.hasLid());
     }
 
     /**
-     * Режим идущей готовки. Состав для старта проверяет mode(), а начатая варка или томление продолжаются при любом уровне
-     * воды (2, 1 и 0 слоёв): иначе первое же выкипание слоя останавливало бы готовку, не давая ни доварить, ни подгореть.
+     * Режим идущей готовки. Состав для старта проверяет mode(), а начатая варка продолжается при любом уровне воды (2, 1 и 0
+     * слоёв) и с крышкой, и без неё: иначе первое же выкипание слоя или смена крышки останавливали бы готовку.
      */
     private Mode activeMode() {
-        if (this.status == COOKING) {
-            if (this.cookMode == Mode.BOIL && !this.hasLid() && !this.oil) {
-                return Mode.BOIL;
-            }
-            if (this.cookMode == Mode.SIMMER && this.hasLid()) {
-                return Mode.SIMMER;
-            }
+        if (this.status == COOKING && !this.oil && this.cookMode == Mode.BOIL) {
+            return Mode.BOIL;
         }
         return this.mode();
     }
@@ -505,8 +516,8 @@ public class FieldCauldronBlockEntity extends BlockEntity implements SeasoningVe
         }
         if (this.status == IDLE && !this.empty() && this.hasHeat(level)) {
             Mode mode = this.mode();
-            if (mode == Mode.BOIL || mode == Mode.SIMMER || (mode == Mode.STIR_FRY && CuisineConfig.INSTANT_COOK_START.get())) {
-                this.start(mode); // варка и томление начинаются сами, жарку запускает лопатка (или instantCookStart)
+            if (mode == Mode.BOIL || (mode == Mode.STIR_FRY && (CuisineConfig.INSTANT_COOK_START.get() || this.simmering()))) {
+                this.start(mode); // варка и томление (крышка + 1 слой воды) начинаются сами, жарку запускает лопатка (или instantCookStart)
             }
         }
         if (this.status != COOKING || !this.hasHeat(level)) {
@@ -518,32 +529,44 @@ public class FieldCauldronBlockEntity extends BlockEntity implements SeasoningVe
         }
         this.ticks++;
         this.sinceStir++;
+        boolean simmering = this.simmering();
         float base = this.baseTicks(mode);
         float rate = 100.0F / base;
-        if (mode == Mode.STIR_FRY && this.sinceStir > STIR_WINDOW_TICKS) {
-            rate *= 1.5F; // жарка без помешивания пригорает
+        if (mode == Mode.STIR_FRY && !simmering && this.sinceStir > STIR_WINDOW_TICKS) {
+            rate *= 1.5F; // жарка без помешивания пригорает (под крышкой в томлении помешивать не нужно)
+        }
+        if (simmering) {
+            rate = SimmeringLogic.slow(rate); // томление: в 2.5 раза медленнее обычной готовки с жидкостью, без лишних поправок крышки
+        } else if (mode != Mode.STIR_FRY) {
+            rate *= this.lidSpeed(); // начатую варку крышка ускоряет вдвое, без неё она идёт медленнее обычной
         }
         boolean dry = mode != Mode.STIR_FRY && this.water() == 0;
         if (dry) {
             rate *= DRY_HEAT_FACTOR; // воды не осталось: еда в пустом котле быстро пригорает
         }
-        this.slots.advance(this.inputs, rate);
-        if (this.evaporate(level, mode)) {
+        // в томлении каждый ингредиент доходит до «готово» не быстрее 640 тиков (32 секунды) при любой нарезке и любом продукте
+        this.slots.advance(this.inputs, rate, 0, simmering, false, SimmeringLogic.minTicksToDone(true, simmering));
+        if (this.evaporate(level, mode, simmering)) {
             return; // блок котла заменён: эта BlockEntity больше не действует
         }
-        if (this.slots.penaltyFor(this.inputs, mode == Mode.STIR_FRY).ruined()) {
+        if (this.slots.penaltyFor(this.inputs, mode == Mode.STIR_FRY, this.seasoning.burnForgiveness(SlotCooking.filled(this.inputs))).ruined()) {
             this.burnOut(level);
             return;
         }
         this.ambience((ServerLevel) level, mode, dry);
     }
 
-    /** За сколько тиков самый медленный ингредиент доходит до «готово». */
+    /** Множитель скорости варки и томления: с крышкой 2.0x, без неё медленнее обычной (штраф открытого котла). */
+    private float lidSpeed() {
+        return this.hasLid() ? LID_SPEED_FACTOR : UNCOVERED_SPEED_FACTOR;
+    }
+
+    /** За сколько тиков самый медленный ингредиент доходит до «готово» при обычной скорости (без крышки и штрафа). */
     private float baseTicks(Mode mode) {
         return switch (mode) {
             case STIR_FRY -> (CuisineConfig.COOK_SECONDS.get() + CookingModel.extraSeconds(true)) * 20.0F;
-            case BOIL -> (CuisineConfig.STOCKPOT_COOK_SECONDS.get() + CookingModel.extraSeconds(true)) * 20.0F * UNCOVERED_FACTOR;
-            default -> SIMMER_TICKS + CookingModel.extraSeconds(true) * 20.0F;
+            case BOIL -> (CuisineConfig.STOCKPOT_COOK_SECONDS.get() + CookingModel.extraSeconds(true)) * 20.0F;
+            default -> (CuisineConfig.STOCKPOT_COOK_SECONDS.get() + CookingModel.extraSeconds(true)) * 20.0F;
         };
     }
 
@@ -551,7 +574,7 @@ public class FieldCauldronBlockEntity extends BlockEntity implements SeasoningVe
      * Варка и томление выкипают по слою до пустого котла; с 0 слоёв воды готовка не прекращается, еда подгорает (см.
      * DRY_HEAT_FACTOR). true = блок котла заменён (слой выкипел до пустого котла), эту BlockEntity дальше использовать нельзя.
      */
-    private boolean evaporate(Level level, Mode mode) {
+    private boolean evaporate(Level level, Mode mode, boolean simmering) {
         if (mode == Mode.STIR_FRY) {
             return false;
         }
@@ -559,7 +582,9 @@ public class FieldCauldronBlockEntity extends BlockEntity implements SeasoningVe
         if (water <= 0) {
             return false;
         }
-        int layer = water == 1 ? LAST_LAYER_TICKS : (mode == Mode.BOIL ? BOIL_LAYER_TICKS : SIMMER_LAYER_TICKS);
+        // томление живёт долго (единственный слой под крышкой выкипает за 3 минуты), закрытая варка выкипает медленнее открытой
+        int layer = simmering ? SimmeringLogic.CAULDRON_EVAPORATION_TICKS
+                : water == 1 ? LAST_LAYER_TICKS : (this.hasLid() ? SIMMER_LAYER_TICKS : BOIL_LAYER_TICKS);
         if (++this.evaporation < layer) {
             return false;
         }
@@ -578,8 +603,13 @@ public class FieldCauldronBlockEntity extends BlockEntity implements SeasoningVe
             level.playSound(null, this.worldPosition, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.3F, 1.6F);
         }
         if (time % 10 == 0) {
-            level.sendParticles(ParticleTypes.CLOUD, this.worldPosition.getX() + 0.5, this.worldPosition.getY() + 1.0,
-                    this.worldPosition.getZ() + 0.5, 0, 0.0, 1.0, 0.0, 0.04);
+            // Пар: count = 0 означает «одна частица со скоростью (dx, dy, dz) * speed», то есть строго вверх и всегда одинаково.
+            // Рождается над кромкой котла (под крышкой над её верхом), с небольшим разбросом вокруг центра, а не в плоскости
+            // грани блока (y + 1.0): там частица упиралась в коллизию и дёргалась вниз, когда игрок смотрел на котёл вплотную.
+            double x = this.worldPosition.getX() + 0.5 + (level.random.nextDouble() - 0.5) * 0.3;
+            double z = this.worldPosition.getZ() + 0.5 + (level.random.nextDouble() - 0.5) * 0.3;
+            double y = this.worldPosition.getY() + (this.hasLid() ? STEAM_LID_Y : STEAM_OPEN_Y);
+            level.sendParticles(ParticleTypes.CLOUD, x, y, z, 0, 0.0, 1.0, 0.0, STEAM_RISE_SPEED);
             this.sync();
         }
         if (time % 100 == 0) {
@@ -611,16 +641,19 @@ public class FieldCauldronBlockEntity extends BlockEntity implements SeasoningVe
                 filled.add(CutFoodItem.resolve(stack));
             }
         }
-        float progress = this.slots.average(this.inputs);
-        // строгая оценка: порча тянет вниз, простая готовка без усилий в котле остаётся «Обычной»
-        float technique = Mth.clamp(CookScoring.technique(filled, progress, 0, fry), 0.0F, 100.0F);
-        technique = CookScoring.rebalance(technique, this.slots.burned(this.inputs), this.slots.overcooked(this.inputs),
-                CookScoring.hasEffort(filled, List.of(), this.hasSeasoning(), false));
-        float graceProgress = OVERCOOK_AFTER_TICKS * 100.0F / this.baseTicks(this.cookMode);
-        SlotCooking.Penalty penalty = this.slots.servingPenalty(this.inputs, fry)
+        int forgiven = this.seasoning.burnForgiveness(SlotCooking.filled(this.inputs)); // сахар прощает до 2 сгоревших при составе меньше 5
+        float progress = this.slots.averageForgiving(this.inputs, forgiven);
+        // качество строго по скрытому «усилию» повара (Effort): число нигде не показывается; готовка на масле (fry) даёт бонус масла
+        Technique tier = Effort.tier(new Effort.Input(filled, this.inputs, this.slots, List.of(), this.seasoning, fry, false, 0, false,
+                this.level == null ? -1L : this.level.getGameTime()));
+        float technique = Effort.scoreOf(tier);
+        // льгота пережарки считается от скорости открытой варки, как и раньше (базовое время варки теперь без штрафа открытого котла)
+        float graceProgress = OVERCOOK_AFTER_TICKS * 100.0F
+                / (this.baseTicks(this.cookMode) * (this.cookMode == Mode.BOIL ? UNCOVERED_FACTOR : 1.0F));
+        SlotCooking.Penalty penalty = this.slots.servingPenalty(this.inputs, fry, forgiven)
                 .plusLoss(OVERCOOK_HUNGER_LOSS * this.slots.above(this.inputs, 100.0F + graceProgress));
         boolean gruel = filled.size() < GRUEL_BELOW_INGREDIENTS;
-        ItemStack dish = CustomDish.build(filled, progress, fry, technique, Technique.fromScore(Math.round(technique)),
+        ItemStack dish = CustomDish.build(filled, progress, fry, technique, tier,
                 penalty.ruined(), gruel ? GRUEL_CAP_POINTS : DISH_CAP_POINTS,
                 fry ? CookMethod.FRIED : CookMethod.BOILED, 0, penalty);
         FoodProperties food = dish.get(DataComponents.FOOD);
@@ -639,6 +672,7 @@ public class FieldCauldronBlockEntity extends BlockEntity implements SeasoningVe
         if (this.level != null) {
             this.seasoning.applyTo(dish, this.level.getGameTime()); // соусы, специи и зелень, добавленные во время готовки
         }
+        DishCaps.enforce(dish); // питательность и насыщение не выше потолка ступени (11 / 16 / 25)
         FoodEffects.rewardMasterBudget(dish); // «Шедевр» с полным бюджетом добавок: «Сытый щит»
         this.result = dish;
         this.portions = PORTIONS;
@@ -739,6 +773,9 @@ public class FieldCauldronBlockEntity extends BlockEntity implements SeasoningVe
         this.status = tag.getInt("Status");
         try {
             this.cookMode = Mode.valueOf(tag.getString("Mode"));
+            if (this.cookMode == Mode.SIMMER) {
+                this.cookMode = Mode.BOIL; // устаревший режим: томление теперь состояние поверх варки
+            }
         } catch (IllegalArgumentException e) {
             this.cookMode = Mode.NONE;
         }

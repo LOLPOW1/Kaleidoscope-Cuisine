@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:sugar",
+    {
+      "id": "#c:sugars",
+      "required": false
+    },
+    {
+      "id": "#c:foods/sugar",
+      "required": false
+    }
+  ]
+}

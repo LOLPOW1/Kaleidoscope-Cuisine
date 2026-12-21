@@ -1,6 +1,7 @@
 package com.example.kaleidoscopecuisine.cook;
 
 import com.example.kaleidoscopecuisine.data.CutForm;
+import com.example.kaleidoscopecuisine.data.IngredientCategory;
 import com.example.kaleidoscopecuisine.init.ModComponents;
 import com.example.kaleidoscopecuisine.item.CutFoodItem;
 import com.example.kaleidoscopecuisine.util.IngredientRules;
@@ -28,8 +29,13 @@ public final class CookingModel {
     public static final float BURN_AT = 140.0F;
     /** До какой готовности быстро подгорает несваренная с обеих сторон еда (полусгоревшая: красная, но ещё не чёрная). */
     public static final float HALF_BURN = 122.0F;
-    /** Во сколько раз быстрее греется еда, не помешанная минимальное число раз, после «готово» и до HALF_BURN. */
+    /** Во сколько раз быстрее греется нарезка, не помешанная минимальное число раз, после «готово» и до HALF_BURN. */
     public static final float UNSTIRRED_BOOST = 6.0F;
+    /**
+     * То же для ЦЕЛОГО (ненарезанного) продукта: крупный кусок не подгорает рывком, у него обычная скорость нагрева и после «готово»
+     * (множитель 1.0 = без ускорения). Раньше цельные продукты получали тот же x6 и после 90 сгорали почти мгновенно.
+     */
+    public static final float UNSTIRRED_BOOST_WHOLE = 1.0F;
     public static final float RAW_BELOW = 30.0F;
     /** С такого числа слоёв жира в воке готовка переходит во фритюр. */
     public static final int DEEP_FRY_LAYERS = 4;
@@ -76,36 +82,14 @@ public final class CookingModel {
         };
     }
 
-    /** Скорость нагрева ингредиента: мельче нарезка — быстрее готовится (и подгорает), крупнее — медленнее. */
-    /** Нарезка всегда греется быстрее целого продукта (мелкие кусочки прогреваются быстрее), и тем быстрее, чем мельче форма. */
-    public static float cutRate(@Nullable CutForm cut) {
-        if (cut == null) return 0.6F;
-        return switch (cut) {
-            case CHUNKS -> 1.1F;
-            case STRIPS -> 1.2F;
-            case SLICES -> 1.3F;
-            case JULIENNE -> 1.45F;
-            case DICED -> 1.6F;
-            case MINCED -> 1.8F;
-        };
+    /** Скорость нагрева целого продукта, который режется (тег choppable): крупные куски прогреваются медленнее прочих. */
+    public static final float WHOLE_CHOPPABLE_RATE = 0.6F;
+
+    /** Скорость нагрева ЦЕЛОГО исходного продукта (основа для времени нарезки: она всегда готовится быстрее целого). */
+    public static float wholeRate(ItemStack stack) {
+        return IngredientRules.isChoppable(CutFoodItem.resolve(stack)) ? WHOLE_CHOPPABLE_RATE : 1.0F;
     }
 
-    /** Средняя скорость нагрева по формам нарезки, взвешенная сытностью продукта (крупные продукты влияют сильнее). */
-    public static float weightedCutRate(List<ItemStack> inputs) {
-        float sum = 0.0F;
-        float weights = 0.0F;
-        for (ItemStack stack : inputs) {
-            if (stack.isEmpty()) {
-                continue;
-            }
-            FoodProperties food = CutFoodItem.resolve(stack).getItem().getDefaultInstance().get(DataComponents.FOOD);
-            float weight = Math.max(1.0F, food == null ? 1.0F : food.nutrition());
-            CutForm cut = stack.get(ModComponents.CUT_FORM.get());
-            sum += weight * ((cut != null || IngredientRules.isChoppable(stack)) ? cutRate(cut) : 1.0F);
-            weights += weight;
-        }
-        return weights == 0.0F ? 1.0F : sum / weights;
-    }
 
     /** Насколько форма подходит для жарки (0..100). */
     public static float cutFit(@Nullable CutForm cut) {
@@ -147,8 +131,39 @@ public final class CookingModel {
     /** Готовность слота (половина пути от сырого до «готово»), с которой ингредиент уже нельзя достать из вока, горшка и котла. */
     public static final float HALF_COOKED = PERFECT_MIN / 2.0F;
 
-    /** Мясо на этом множителе скорости проходит зону пережарки (нарезка греется быстро, ей даётся запас до подгорания). */
-    public static final float CUT_OVERCOOK_RATE = 0.8F;
+    /** Самая крупная нарезка (chunks) доходит до «готово» (90) за 80% времени, за которое до него доходит целый продукт. */
+    public static final float COARSEST_CUT_TIME_FRACTION = 0.8F;
+    /** Каждая следующая, более мелкая форма доходит до «готово» ровно на 50 тиков (2.5 секунды) быстрее предыдущей. */
+    public static final float CUT_STEP_TICKS = 50.0F;
+    /** Быстрее этого времени (5 секунд) до «готово» не доходит даже фарш: при очень быстрой базовой готовке шаги равномерно сожмутся. */
+    public static final float MIN_COOK_TICKS = 100.0F;
+    /** Щит после «готово»: 55 тиков (2.75 секунды) ингредиент стоит ровно на 90 и не идёт к пережарке (90 -> 140). */
+    public static final int BURN_SHIELD_TICKS = 55;
+    /** Овощи и фрукты (и их нарезка) доходят до «готово» на 2 секунды (40 тиков) дольше. */
+    public static final int PRODUCE_EXTRA_TICKS = 40;
+    /** Мясо (и его нарезка) доходит до «готово» на 3.5 секунды (70 тиков) быстрее: 2 секунды плюс ещё 1.5 секунды. */
+    public static final int MEAT_FASTER_TICKS = 70;
+    /**
+     * Справедливый темп после «готово»: путь от 90 до 140 занимает не меньше 10 секунд (200 тиков) у любого ингредиента, в том числе
+     * у мелкой нарезки (раньше она проходила его за доли секунды и сгорала мгновенно). Это потолок скорости после щита.
+     */
+    public static final float MIN_BURN_TICKS = 200.0F;
+    public static final float MAX_BURN_RATE = (BURN_AT - PERFECT_MIN) / MIN_BURN_TICKS;
+    /** Потолок скорости «подгорания с одной стороны» (до полусгоревшего 122): не быстрее 4 секунд (80 тиков) на путь 90 -> 122. */
+    public static final float MIN_SCORCH_TICKS = 80.0F;
+    public static final float MAX_SCORCH_RATE = (HALF_BURN - PERFECT_MIN) / MIN_SCORCH_TICKS;
+
+    /** Прибавка ко времени до «готово» для категории продукта (в тиках): овощи и фрукты +40, мясо -40, остальное 0. */
+    public static int doneOffsetTicks(IngredientCategory category) {
+        return switch (category) {
+            case VEGETABLE, FRUIT -> PRODUCE_EXTRA_TICKS;
+            case MEAT -> -MEAT_FASTER_TICKS;
+            default -> 0;
+        };
+    }
+
+    /** Число шагов нарезки от самой крупной формы (chunks) до самой мелкой (minced): 5 переходов между 6 формами. */
+    public static final int CUT_STEPS = 5;
 
     /** Томление в воке: мясо подгорает на столько секунд позже, чтобы успеть долить воду. */
     public static final int SIMMER_MEAT_GRACE_SECONDS = 4;

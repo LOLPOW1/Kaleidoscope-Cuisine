@@ -1,0 +1,15 @@
+{
+  "items": [
+    "kaleidoscope_cuisine:cinnamon_stick"
+  ],
+  "raw_color": "#A9622B",
+  "cooked_color": "#7A4018",
+  "priority": 5,
+  "effects": [
+    {
+      "id": "minecraft:regeneration",
+      "duration": 80,
+      "amplifier": 0
+    }
+  ]
+}

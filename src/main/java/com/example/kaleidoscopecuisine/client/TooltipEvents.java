@@ -38,6 +38,11 @@ public final class TooltipEvents {
                     && contents.getKey().startsWith(KALEIDOSCOPE_QUALITY_KEY));
             event.getToolTip().add(Component.translatable("technique.kaleidoscope_cuisine." + technique.getSerializedName())
                     .withStyle(technique.color()));
+            if (technique == Technique.MASTERPIECE) {
+                // намёк на скупку: комиссар берёт шедевры в сделках начального уровня (без каких-либо числовых подробностей)
+                event.getToolTip().add(Component.translatable("tooltip.kaleidoscope_cuisine.commissioner_buys")
+                        .withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
+            }
         }
     }
 

@@ -1,0 +1,21 @@
+{
+  "items": [
+    "minecraft:enchanted_golden_apple"
+  ],
+  "raw_color": "#F2D13A",
+  "cooked_color": "#C79A1E",
+  "mastery": 15.0,
+  "priority": 10,
+  "effects": [
+    {
+      "id": "minecraft:regeneration",
+      "duration": 400,
+      "amplifier": 1
+    },
+    {
+      "id": "minecraft:absorption",
+      "duration": 1200,
+      "amplifier": 1
+    }
+  ]
+}

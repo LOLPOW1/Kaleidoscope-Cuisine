@@ -1,0 +1,9 @@
+{
+  "type": "kaleidoscope_cookery:millstone",
+  "ingredient": {
+    "item": "kaleidoscope_cuisine:cinnamon_stick"
+  },
+  "result": {
+    "id": "kaleidoscope_cuisine:cinnamon"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "items": [
+    "minecraft:heart_of_the_sea"
+  ],
+  "raw_color": "#3FB6C9",
+  "cooked_color": "#2B7F96",
+  "mastery": 20.0,
+  "priority": 10,
+  "effects": [
+    {
+      "id": "minecraft:conduit_power",
+      "duration": 600,
+      "amplifier": 0
+    }
+  ]
+}

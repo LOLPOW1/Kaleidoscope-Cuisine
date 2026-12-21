@@ -1,0 +1,2887 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "dish": "oil_splashed_fish",
+    "bites": "0",
+    "facing": "south",
+    "position": "0"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/oil_splashed_fish/oil_splashed_fish_left_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "oil_splashed_fish",
+    "bites": "0",
+    "facing": "west",
+    "position": "0"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/oil_splashed_fish/oil_splashed_fish_left_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "oil_splashed_fish",
+    "bites": "0",
+    "facing": "north",
+    "position": "0"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/oil_splashed_fish/oil_splashed_fish_left_0"
+   }
+  },
+  {
+   "when": {
+    "dish": "oil_splashed_fish",
+    "bites": "0",
+    "facing": "east",
+    "position": "0"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/oil_splashed_fish/oil_splashed_fish_left_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "oil_splashed_fish",
+    "bites": "0",
+    "facing": "south",
+    "position": "1"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/oil_splashed_fish/oil_splashed_fish_right_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "oil_splashed_fish",
+    "bites": "0",
+    "facing": "west",
+    "position": "1"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/oil_splashed_fish/oil_splashed_fish_right_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "oil_splashed_fish",
+    "bites": "0",
+    "facing": "north",
+    "position": "1"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/oil_splashed_fish/oil_splashed_fish_right_0"
+   }
+  },
+  {
+   "when": {
+    "dish": "oil_splashed_fish",
+    "bites": "0",
+    "facing": "east",
+    "position": "1"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/oil_splashed_fish/oil_splashed_fish_right_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "oil_splashed_fish",
+    "bites": "1",
+    "facing": "south",
+    "position": "0"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/oil_splashed_fish/oil_splashed_fish_left_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "oil_splashed_fish",
+    "bites": "1",
+    "facing": "west",
+    "position": "0"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/oil_splashed_fish/oil_splashed_fish_left_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "oil_splashed_fish",
+    "bites": "1",
+    "facing": "north",
+    "position": "0"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/oil_splashed_fish/oil_splashed_fish_left_1"
+   }
+  },
+  {
+   "when": {
+    "dish": "oil_splashed_fish",
+    "bites": "1",
+    "facing": "east",
+    "position": "0"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/oil_splashed_fish/oil_splashed_fish_left_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "oil_splashed_fish",
+    "bites": "1",
+    "facing": "south",
+    "position": "1"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/oil_splashed_fish/oil_splashed_fish_right_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "oil_splashed_fish",
+    "bites": "1",
+    "facing": "west",
+    "position": "1"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/oil_splashed_fish/oil_splashed_fish_right_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "oil_splashed_fish",
+    "bites": "1",
+    "facing": "north",
+    "position": "1"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/oil_splashed_fish/oil_splashed_fish_right_1"
+   }
+  },
+  {
+   "when": {
+    "dish": "oil_splashed_fish",
+    "bites": "1",
+    "facing": "east",
+    "position": "1"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/oil_splashed_fish/oil_splashed_fish_right_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "oil_splashed_fish",
+    "bites": "2",
+    "facing": "south",
+    "position": "0"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/oil_splashed_fish/oil_splashed_fish_left_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "oil_splashed_fish",
+    "bites": "2",
+    "facing": "west",
+    "position": "0"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/oil_splashed_fish/oil_splashed_fish_left_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "oil_splashed_fish",
+    "bites": "2",
+    "facing": "north",
+    "position": "0"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/oil_splashed_fish/oil_splashed_fish_left_2"
+   }
+  },
+  {
+   "when": {
+    "dish": "oil_splashed_fish",
+    "bites": "2",
+    "facing": "east",
+    "position": "0"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/oil_splashed_fish/oil_splashed_fish_left_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "oil_splashed_fish",
+    "bites": "2",
+    "facing": "south",
+    "position": "1"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/oil_splashed_fish/oil_splashed_fish_right_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "oil_splashed_fish",
+    "bites": "2",
+    "facing": "west",
+    "position": "1"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/oil_splashed_fish/oil_splashed_fish_right_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "oil_splashed_fish",
+    "bites": "2",
+    "facing": "north",
+    "position": "1"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/oil_splashed_fish/oil_splashed_fish_right_2"
+   }
+  },
+  {
+   "when": {
+    "dish": "oil_splashed_fish",
+    "bites": "2",
+    "facing": "east",
+    "position": "1"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/oil_splashed_fish/oil_splashed_fish_right_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "oil_splashed_fish",
+    "bites": "3",
+    "facing": "south",
+    "position": "0"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/oil_splashed_fish/oil_splashed_fish_left_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "oil_splashed_fish",
+    "bites": "3",
+    "facing": "west",
+    "position": "0"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/oil_splashed_fish/oil_splashed_fish_left_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "oil_splashed_fish",
+    "bites": "3",
+    "facing": "north",
+    "position": "0"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/oil_splashed_fish/oil_splashed_fish_left_3"
+   }
+  },
+  {
+   "when": {
+    "dish": "oil_splashed_fish",
+    "bites": "3",
+    "facing": "east",
+    "position": "0"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/oil_splashed_fish/oil_splashed_fish_left_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "oil_splashed_fish",
+    "bites": "3",
+    "facing": "south",
+    "position": "1"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/oil_splashed_fish/oil_splashed_fish_right_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "oil_splashed_fish",
+    "bites": "3",
+    "facing": "west",
+    "position": "1"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/oil_splashed_fish/oil_splashed_fish_right_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "oil_splashed_fish",
+    "bites": "3",
+    "facing": "north",
+    "position": "1"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/oil_splashed_fish/oil_splashed_fish_right_3"
+   }
+  },
+  {
+   "when": {
+    "dish": "oil_splashed_fish",
+    "bites": "3",
+    "facing": "east",
+    "position": "1"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/oil_splashed_fish/oil_splashed_fish_right_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "oil_splashed_fish",
+    "bites": "4",
+    "facing": "south",
+    "position": "0"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/oil_splashed_fish/oil_splashed_fish_left_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "oil_splashed_fish",
+    "bites": "4",
+    "facing": "west",
+    "position": "0"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/oil_splashed_fish/oil_splashed_fish_left_4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "oil_splashed_fish",
+    "bites": "4",
+    "facing": "north",
+    "position": "0"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/oil_splashed_fish/oil_splashed_fish_left_4"
+   }
+  },
+  {
+   "when": {
+    "dish": "oil_splashed_fish",
+    "bites": "4",
+    "facing": "east",
+    "position": "0"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/oil_splashed_fish/oil_splashed_fish_left_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "oil_splashed_fish",
+    "bites": "4",
+    "facing": "south",
+    "position": "1"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/oil_splashed_fish/oil_splashed_fish_right_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "oil_splashed_fish",
+    "bites": "4",
+    "facing": "west",
+    "position": "1"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/oil_splashed_fish/oil_splashed_fish_right_4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "oil_splashed_fish",
+    "bites": "4",
+    "facing": "north",
+    "position": "1"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/oil_splashed_fish/oil_splashed_fish_right_4"
+   }
+  },
+  {
+   "when": {
+    "dish": "oil_splashed_fish",
+    "bites": "4",
+    "facing": "east",
+    "position": "1"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/oil_splashed_fish/oil_splashed_fish_right_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "oil_splashed_fish",
+    "bites": "5",
+    "facing": "south",
+    "position": "0"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/oil_splashed_fish/oil_splashed_fish_left_5",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "oil_splashed_fish",
+    "bites": "5",
+    "facing": "west",
+    "position": "0"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/oil_splashed_fish/oil_splashed_fish_left_5",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "oil_splashed_fish",
+    "bites": "5",
+    "facing": "north",
+    "position": "0"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/oil_splashed_fish/oil_splashed_fish_left_5"
+   }
+  },
+  {
+   "when": {
+    "dish": "oil_splashed_fish",
+    "bites": "5",
+    "facing": "east",
+    "position": "0"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/oil_splashed_fish/oil_splashed_fish_left_5",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "oil_splashed_fish",
+    "bites": "5",
+    "facing": "south",
+    "position": "1"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/oil_splashed_fish/oil_splashed_fish_right_5",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "oil_splashed_fish",
+    "bites": "5",
+    "facing": "west",
+    "position": "1"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/oil_splashed_fish/oil_splashed_fish_right_5",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "oil_splashed_fish",
+    "bites": "5",
+    "facing": "north",
+    "position": "1"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/oil_splashed_fish/oil_splashed_fish_right_5"
+   }
+  },
+  {
+   "when": {
+    "dish": "oil_splashed_fish",
+    "bites": "5",
+    "facing": "east",
+    "position": "1"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/oil_splashed_fish/oil_splashed_fish_right_5",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "braised_pork_ribs",
+    "bites": "0",
+    "facing": "south",
+    "position": "0"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/braised_pork_ribs/braised_pork_ribs_left_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "braised_pork_ribs",
+    "bites": "0",
+    "facing": "west",
+    "position": "0"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/braised_pork_ribs/braised_pork_ribs_left_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "braised_pork_ribs",
+    "bites": "0",
+    "facing": "north",
+    "position": "0"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/braised_pork_ribs/braised_pork_ribs_left_0"
+   }
+  },
+  {
+   "when": {
+    "dish": "braised_pork_ribs",
+    "bites": "0",
+    "facing": "east",
+    "position": "0"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/braised_pork_ribs/braised_pork_ribs_left_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "braised_pork_ribs",
+    "bites": "0",
+    "facing": "south",
+    "position": "1"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/braised_pork_ribs/braised_pork_ribs_right_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "braised_pork_ribs",
+    "bites": "0",
+    "facing": "west",
+    "position": "1"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/braised_pork_ribs/braised_pork_ribs_right_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "braised_pork_ribs",
+    "bites": "0",
+    "facing": "north",
+    "position": "1"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/braised_pork_ribs/braised_pork_ribs_right_0"
+   }
+  },
+  {
+   "when": {
+    "dish": "braised_pork_ribs",
+    "bites": "0",
+    "facing": "east",
+    "position": "1"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/braised_pork_ribs/braised_pork_ribs_right_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "braised_pork_ribs",
+    "bites": "1",
+    "facing": "south",
+    "position": "0"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/braised_pork_ribs/braised_pork_ribs_left_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "braised_pork_ribs",
+    "bites": "1",
+    "facing": "west",
+    "position": "0"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/braised_pork_ribs/braised_pork_ribs_left_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "braised_pork_ribs",
+    "bites": "1",
+    "facing": "north",
+    "position": "0"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/braised_pork_ribs/braised_pork_ribs_left_1"
+   }
+  },
+  {
+   "when": {
+    "dish": "braised_pork_ribs",
+    "bites": "1",
+    "facing": "east",
+    "position": "0"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/braised_pork_ribs/braised_pork_ribs_left_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "braised_pork_ribs",
+    "bites": "1",
+    "facing": "south",
+    "position": "1"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/braised_pork_ribs/braised_pork_ribs_right_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "braised_pork_ribs",
+    "bites": "1",
+    "facing": "west",
+    "position": "1"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/braised_pork_ribs/braised_pork_ribs_right_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "braised_pork_ribs",
+    "bites": "1",
+    "facing": "north",
+    "position": "1"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/braised_pork_ribs/braised_pork_ribs_right_1"
+   }
+  },
+  {
+   "when": {
+    "dish": "braised_pork_ribs",
+    "bites": "1",
+    "facing": "east",
+    "position": "1"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/braised_pork_ribs/braised_pork_ribs_right_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "braised_pork_ribs",
+    "bites": "2",
+    "facing": "south",
+    "position": "0"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/braised_pork_ribs/braised_pork_ribs_left_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "braised_pork_ribs",
+    "bites": "2",
+    "facing": "west",
+    "position": "0"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/braised_pork_ribs/braised_pork_ribs_left_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "braised_pork_ribs",
+    "bites": "2",
+    "facing": "north",
+    "position": "0"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/braised_pork_ribs/braised_pork_ribs_left_2"
+   }
+  },
+  {
+   "when": {
+    "dish": "braised_pork_ribs",
+    "bites": "2",
+    "facing": "east",
+    "position": "0"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/braised_pork_ribs/braised_pork_ribs_left_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "braised_pork_ribs",
+    "bites": "2",
+    "facing": "south",
+    "position": "1"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/braised_pork_ribs/braised_pork_ribs_right_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "braised_pork_ribs",
+    "bites": "2",
+    "facing": "west",
+    "position": "1"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/braised_pork_ribs/braised_pork_ribs_right_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "braised_pork_ribs",
+    "bites": "2",
+    "facing": "north",
+    "position": "1"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/braised_pork_ribs/braised_pork_ribs_right_2"
+   }
+  },
+  {
+   "when": {
+    "dish": "braised_pork_ribs",
+    "bites": "2",
+    "facing": "east",
+    "position": "1"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/braised_pork_ribs/braised_pork_ribs_right_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "braised_pork_ribs",
+    "bites": "3",
+    "facing": "south",
+    "position": "0"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/braised_pork_ribs/braised_pork_ribs_left_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "braised_pork_ribs",
+    "bites": "3",
+    "facing": "west",
+    "position": "0"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/braised_pork_ribs/braised_pork_ribs_left_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "braised_pork_ribs",
+    "bites": "3",
+    "facing": "north",
+    "position": "0"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/braised_pork_ribs/braised_pork_ribs_left_3"
+   }
+  },
+  {
+   "when": {
+    "dish": "braised_pork_ribs",
+    "bites": "3",
+    "facing": "east",
+    "position": "0"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/braised_pork_ribs/braised_pork_ribs_left_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "braised_pork_ribs",
+    "bites": "3",
+    "facing": "south",
+    "position": "1"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/braised_pork_ribs/braised_pork_ribs_right_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "braised_pork_ribs",
+    "bites": "3",
+    "facing": "west",
+    "position": "1"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/braised_pork_ribs/braised_pork_ribs_right_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "braised_pork_ribs",
+    "bites": "3",
+    "facing": "north",
+    "position": "1"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/braised_pork_ribs/braised_pork_ribs_right_3"
+   }
+  },
+  {
+   "when": {
+    "dish": "braised_pork_ribs",
+    "bites": "3",
+    "facing": "east",
+    "position": "1"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/braised_pork_ribs/braised_pork_ribs_right_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "braised_pork_ribs",
+    "bites": "4",
+    "facing": "south",
+    "position": "0"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/braised_pork_ribs/braised_pork_ribs_left_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "braised_pork_ribs",
+    "bites": "4",
+    "facing": "west",
+    "position": "0"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/braised_pork_ribs/braised_pork_ribs_left_4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "braised_pork_ribs",
+    "bites": "4",
+    "facing": "north",
+    "position": "0"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/braised_pork_ribs/braised_pork_ribs_left_4"
+   }
+  },
+  {
+   "when": {
+    "dish": "braised_pork_ribs",
+    "bites": "4",
+    "facing": "east",
+    "position": "0"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/braised_pork_ribs/braised_pork_ribs_left_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "braised_pork_ribs",
+    "bites": "4",
+    "facing": "south",
+    "position": "1"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/braised_pork_ribs/braised_pork_ribs_right_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "braised_pork_ribs",
+    "bites": "4",
+    "facing": "west",
+    "position": "1"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/braised_pork_ribs/braised_pork_ribs_right_4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "braised_pork_ribs",
+    "bites": "4",
+    "facing": "north",
+    "position": "1"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/braised_pork_ribs/braised_pork_ribs_right_4"
+   }
+  },
+  {
+   "when": {
+    "dish": "braised_pork_ribs",
+    "bites": "4",
+    "facing": "east",
+    "position": "1"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/braised_pork_ribs/braised_pork_ribs_right_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "dongpo_pork",
+    "bites": "0",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/dongpo_pork/dongpo_pork_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "dongpo_pork",
+    "bites": "0",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/dongpo_pork/dongpo_pork_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "dongpo_pork",
+    "bites": "0",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/dongpo_pork/dongpo_pork_0"
+   }
+  },
+  {
+   "when": {
+    "dish": "dongpo_pork",
+    "bites": "0",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/dongpo_pork/dongpo_pork_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "dongpo_pork",
+    "bites": "1",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/dongpo_pork/dongpo_pork_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "dongpo_pork",
+    "bites": "1",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/dongpo_pork/dongpo_pork_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "dongpo_pork",
+    "bites": "1",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/dongpo_pork/dongpo_pork_1"
+   }
+  },
+  {
+   "when": {
+    "dish": "dongpo_pork",
+    "bites": "1",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/dongpo_pork/dongpo_pork_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "dongpo_pork",
+    "bites": "2",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/dongpo_pork/dongpo_pork_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "dongpo_pork",
+    "bites": "2",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/dongpo_pork/dongpo_pork_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "dongpo_pork",
+    "bites": "2",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/dongpo_pork/dongpo_pork_2"
+   }
+  },
+  {
+   "when": {
+    "dish": "dongpo_pork",
+    "bites": "2",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/dongpo_pork/dongpo_pork_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "dongpo_pork",
+    "bites": "3",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/dongpo_pork/dongpo_pork_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "dongpo_pork",
+    "bites": "3",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/dongpo_pork/dongpo_pork_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "dongpo_pork",
+    "bites": "3",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/dongpo_pork/dongpo_pork_3"
+   }
+  },
+  {
+   "when": {
+    "dish": "dongpo_pork",
+    "bites": "3",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/dongpo_pork/dongpo_pork_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "spicy_chicken",
+    "bites": "0",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/spicy_chicken/spicy_chicken_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "spicy_chicken",
+    "bites": "0",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/spicy_chicken/spicy_chicken_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "spicy_chicken",
+    "bites": "0",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/spicy_chicken/spicy_chicken_0"
+   }
+  },
+  {
+   "when": {
+    "dish": "spicy_chicken",
+    "bites": "0",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/spicy_chicken/spicy_chicken_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "spicy_chicken",
+    "bites": "1",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/spicy_chicken/spicy_chicken_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "spicy_chicken",
+    "bites": "1",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/spicy_chicken/spicy_chicken_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "spicy_chicken",
+    "bites": "1",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/spicy_chicken/spicy_chicken_1"
+   }
+  },
+  {
+   "when": {
+    "dish": "spicy_chicken",
+    "bites": "1",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/spicy_chicken/spicy_chicken_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "spicy_chicken",
+    "bites": "2",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/spicy_chicken/spicy_chicken_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "spicy_chicken",
+    "bites": "2",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/spicy_chicken/spicy_chicken_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "spicy_chicken",
+    "bites": "2",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/spicy_chicken/spicy_chicken_2"
+   }
+  },
+  {
+   "when": {
+    "dish": "spicy_chicken",
+    "bites": "2",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/spicy_chicken/spicy_chicken_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "spicy_chicken",
+    "bites": "3",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/spicy_chicken/spicy_chicken_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "spicy_chicken",
+    "bites": "3",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/spicy_chicken/spicy_chicken_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "spicy_chicken",
+    "bites": "3",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/spicy_chicken/spicy_chicken_3"
+   }
+  },
+  {
+   "when": {
+    "dish": "spicy_chicken",
+    "bites": "3",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/spicy_chicken/spicy_chicken_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "spicy_chicken",
+    "bites": "4",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/spicy_chicken/spicy_chicken_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "spicy_chicken",
+    "bites": "4",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/spicy_chicken/spicy_chicken_4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "spicy_chicken",
+    "bites": "4",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/spicy_chicken/spicy_chicken_4"
+   }
+  },
+  {
+   "when": {
+    "dish": "spicy_chicken",
+    "bites": "4",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/spicy_chicken/spicy_chicken_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "numbing_spicy_chicken",
+    "bites": "0",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/numbing_spicy_chicken/numbing_spicy_chicken_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "numbing_spicy_chicken",
+    "bites": "0",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/numbing_spicy_chicken/numbing_spicy_chicken_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "numbing_spicy_chicken",
+    "bites": "0",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/numbing_spicy_chicken/numbing_spicy_chicken_0"
+   }
+  },
+  {
+   "when": {
+    "dish": "numbing_spicy_chicken",
+    "bites": "0",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/numbing_spicy_chicken/numbing_spicy_chicken_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "numbing_spicy_chicken",
+    "bites": "1",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/numbing_spicy_chicken/numbing_spicy_chicken_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "numbing_spicy_chicken",
+    "bites": "1",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/numbing_spicy_chicken/numbing_spicy_chicken_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "numbing_spicy_chicken",
+    "bites": "1",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/numbing_spicy_chicken/numbing_spicy_chicken_1"
+   }
+  },
+  {
+   "when": {
+    "dish": "numbing_spicy_chicken",
+    "bites": "1",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/numbing_spicy_chicken/numbing_spicy_chicken_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "numbing_spicy_chicken",
+    "bites": "2",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/numbing_spicy_chicken/numbing_spicy_chicken_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "numbing_spicy_chicken",
+    "bites": "2",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/numbing_spicy_chicken/numbing_spicy_chicken_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "numbing_spicy_chicken",
+    "bites": "2",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/numbing_spicy_chicken/numbing_spicy_chicken_2"
+   }
+  },
+  {
+   "when": {
+    "dish": "numbing_spicy_chicken",
+    "bites": "2",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/numbing_spicy_chicken/numbing_spicy_chicken_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "numbing_spicy_chicken",
+    "bites": "3",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/numbing_spicy_chicken/numbing_spicy_chicken_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "numbing_spicy_chicken",
+    "bites": "3",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/numbing_spicy_chicken/numbing_spicy_chicken_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "numbing_spicy_chicken",
+    "bites": "3",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/numbing_spicy_chicken/numbing_spicy_chicken_3"
+   }
+  },
+  {
+   "when": {
+    "dish": "numbing_spicy_chicken",
+    "bites": "3",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/numbing_spicy_chicken/numbing_spicy_chicken_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "golden_salad",
+    "bites": "0",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/golden_salad/golden_salad_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "golden_salad",
+    "bites": "0",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/golden_salad/golden_salad_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "golden_salad",
+    "bites": "0",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/golden_salad/golden_salad_0"
+   }
+  },
+  {
+   "when": {
+    "dish": "golden_salad",
+    "bites": "0",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/golden_salad/golden_salad_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "golden_salad",
+    "bites": "1",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/golden_salad/golden_salad_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "golden_salad",
+    "bites": "1",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/golden_salad/golden_salad_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "golden_salad",
+    "bites": "1",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/golden_salad/golden_salad_1"
+   }
+  },
+  {
+   "when": {
+    "dish": "golden_salad",
+    "bites": "1",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/golden_salad/golden_salad_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "golden_salad",
+    "bites": "2",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/golden_salad/golden_salad_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "golden_salad",
+    "bites": "2",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/golden_salad/golden_salad_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "golden_salad",
+    "bites": "2",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/golden_salad/golden_salad_2"
+   }
+  },
+  {
+   "when": {
+    "dish": "golden_salad",
+    "bites": "2",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/golden_salad/golden_salad_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "golden_salad",
+    "bites": "3",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/golden_salad/golden_salad_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "golden_salad",
+    "bites": "3",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/golden_salad/golden_salad_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "golden_salad",
+    "bites": "3",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/golden_salad/golden_salad_3"
+   }
+  },
+  {
+   "when": {
+    "dish": "golden_salad",
+    "bites": "3",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/golden_salad/golden_salad_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "golden_salad",
+    "bites": "4",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/golden_salad/golden_salad_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "golden_salad",
+    "bites": "4",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/golden_salad/golden_salad_4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "golden_salad",
+    "bites": "4",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/golden_salad/golden_salad_4"
+   }
+  },
+  {
+   "when": {
+    "dish": "golden_salad",
+    "bites": "4",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/golden_salad/golden_salad_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "golden_salad",
+    "bites": "5",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/golden_salad/golden_salad_5",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "golden_salad",
+    "bites": "5",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/golden_salad/golden_salad_5",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "golden_salad",
+    "bites": "5",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/golden_salad/golden_salad_5"
+   }
+  },
+  {
+   "when": {
+    "dish": "golden_salad",
+    "bites": "5",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/golden_salad/golden_salad_5",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "golden_salad",
+    "bites": "6",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/golden_salad/golden_salad_6",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "golden_salad",
+    "bites": "6",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/golden_salad/golden_salad_6",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "golden_salad",
+    "bites": "6",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/golden_salad/golden_salad_6"
+   }
+  },
+  {
+   "when": {
+    "dish": "golden_salad",
+    "bites": "6",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/golden_salad/golden_salad_6",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "candied_potato",
+    "bites": "0",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/candied_potato/candied_potato_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "candied_potato",
+    "bites": "0",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/candied_potato/candied_potato_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "candied_potato",
+    "bites": "0",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/candied_potato/candied_potato_0"
+   }
+  },
+  {
+   "when": {
+    "dish": "candied_potato",
+    "bites": "0",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/candied_potato/candied_potato_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "candied_potato",
+    "bites": "1",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/candied_potato/candied_potato_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "candied_potato",
+    "bites": "1",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/candied_potato/candied_potato_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "candied_potato",
+    "bites": "1",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/candied_potato/candied_potato_1"
+   }
+  },
+  {
+   "when": {
+    "dish": "candied_potato",
+    "bites": "1",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/candied_potato/candied_potato_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "candied_potato",
+    "bites": "2",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/candied_potato/candied_potato_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "candied_potato",
+    "bites": "2",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/candied_potato/candied_potato_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "candied_potato",
+    "bites": "2",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/candied_potato/candied_potato_2"
+   }
+  },
+  {
+   "when": {
+    "dish": "candied_potato",
+    "bites": "2",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/candied_potato/candied_potato_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "candied_potato",
+    "bites": "3",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/candied_potato/candied_potato_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "candied_potato",
+    "bites": "3",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/candied_potato/candied_potato_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "candied_potato",
+    "bites": "3",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/candied_potato/candied_potato_3"
+   }
+  },
+  {
+   "when": {
+    "dish": "candied_potato",
+    "bites": "3",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/candied_potato/candied_potato_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "brown_mushroom_pot_soup",
+    "bites": "0",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/brown_mushroom_pot_soup/brown_mushroom_pot_soup_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "brown_mushroom_pot_soup",
+    "bites": "0",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/brown_mushroom_pot_soup/brown_mushroom_pot_soup_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "brown_mushroom_pot_soup",
+    "bites": "0",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/brown_mushroom_pot_soup/brown_mushroom_pot_soup_0"
+   }
+  },
+  {
+   "when": {
+    "dish": "brown_mushroom_pot_soup",
+    "bites": "0",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/brown_mushroom_pot_soup/brown_mushroom_pot_soup_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "brown_mushroom_pot_soup",
+    "bites": "1",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/brown_mushroom_pot_soup/brown_mushroom_pot_soup_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "brown_mushroom_pot_soup",
+    "bites": "1",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/brown_mushroom_pot_soup/brown_mushroom_pot_soup_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "brown_mushroom_pot_soup",
+    "bites": "1",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/brown_mushroom_pot_soup/brown_mushroom_pot_soup_1"
+   }
+  },
+  {
+   "when": {
+    "dish": "brown_mushroom_pot_soup",
+    "bites": "1",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/brown_mushroom_pot_soup/brown_mushroom_pot_soup_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "brown_mushroom_pot_soup",
+    "bites": "2",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/brown_mushroom_pot_soup/brown_mushroom_pot_soup_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "brown_mushroom_pot_soup",
+    "bites": "2",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/brown_mushroom_pot_soup/brown_mushroom_pot_soup_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "brown_mushroom_pot_soup",
+    "bites": "2",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/brown_mushroom_pot_soup/brown_mushroom_pot_soup_2"
+   }
+  },
+  {
+   "when": {
+    "dish": "brown_mushroom_pot_soup",
+    "bites": "2",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/brown_mushroom_pot_soup/brown_mushroom_pot_soup_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "red_mushroom_pot_soup",
+    "bites": "0",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/red_mushroom_pot_soup/red_mushroom_pot_soup_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "red_mushroom_pot_soup",
+    "bites": "0",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/red_mushroom_pot_soup/red_mushroom_pot_soup_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "red_mushroom_pot_soup",
+    "bites": "0",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/red_mushroom_pot_soup/red_mushroom_pot_soup_0"
+   }
+  },
+  {
+   "when": {
+    "dish": "red_mushroom_pot_soup",
+    "bites": "0",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/red_mushroom_pot_soup/red_mushroom_pot_soup_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "red_mushroom_pot_soup",
+    "bites": "1",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/red_mushroom_pot_soup/red_mushroom_pot_soup_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "red_mushroom_pot_soup",
+    "bites": "1",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/red_mushroom_pot_soup/red_mushroom_pot_soup_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "red_mushroom_pot_soup",
+    "bites": "1",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/red_mushroom_pot_soup/red_mushroom_pot_soup_1"
+   }
+  },
+  {
+   "when": {
+    "dish": "red_mushroom_pot_soup",
+    "bites": "1",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/red_mushroom_pot_soup/red_mushroom_pot_soup_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "red_mushroom_pot_soup",
+    "bites": "2",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/red_mushroom_pot_soup/red_mushroom_pot_soup_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "red_mushroom_pot_soup",
+    "bites": "2",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/red_mushroom_pot_soup/red_mushroom_pot_soup_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "red_mushroom_pot_soup",
+    "bites": "2",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/red_mushroom_pot_soup/red_mushroom_pot_soup_2"
+   }
+  },
+  {
+   "when": {
+    "dish": "red_mushroom_pot_soup",
+    "bites": "2",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/red_mushroom_pot_soup/red_mushroom_pot_soup_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "dough_drop_soup",
+    "bites": "0",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/dough_drop_soup/dough_drop_soup_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "dough_drop_soup",
+    "bites": "0",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/dough_drop_soup/dough_drop_soup_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "dough_drop_soup",
+    "bites": "0",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/dough_drop_soup/dough_drop_soup_0"
+   }
+  },
+  {
+   "when": {
+    "dish": "dough_drop_soup",
+    "bites": "0",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/dough_drop_soup/dough_drop_soup_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "dough_drop_soup",
+    "bites": "1",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/dough_drop_soup/dough_drop_soup_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "dough_drop_soup",
+    "bites": "1",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/dough_drop_soup/dough_drop_soup_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "dough_drop_soup",
+    "bites": "1",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/dough_drop_soup/dough_drop_soup_1"
+   }
+  },
+  {
+   "when": {
+    "dish": "dough_drop_soup",
+    "bites": "1",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/dough_drop_soup/dough_drop_soup_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "dough_drop_soup",
+    "bites": "2",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/dough_drop_soup/dough_drop_soup_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "dough_drop_soup",
+    "bites": "2",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/dough_drop_soup/dough_drop_soup_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "dough_drop_soup",
+    "bites": "2",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/dough_drop_soup/dough_drop_soup_2"
+   }
+  },
+  {
+   "when": {
+    "dish": "dough_drop_soup",
+    "bites": "2",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/dough_drop_soup/dough_drop_soup_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "dough_drop_soup",
+    "bites": "3",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/dough_drop_soup/dough_drop_soup_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "dough_drop_soup",
+    "bites": "3",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/dough_drop_soup/dough_drop_soup_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "dough_drop_soup",
+    "bites": "3",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/dough_drop_soup/dough_drop_soup_3"
+   }
+  },
+  {
+   "when": {
+    "dish": "dough_drop_soup",
+    "bites": "3",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/dough_drop_soup/dough_drop_soup_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "four_joy_meatball_soup",
+    "bites": "0",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/four_joy_meatball_soup/four_joy_meatball_soup_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "four_joy_meatball_soup",
+    "bites": "0",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/four_joy_meatball_soup/four_joy_meatball_soup_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "four_joy_meatball_soup",
+    "bites": "0",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/four_joy_meatball_soup/four_joy_meatball_soup_0"
+   }
+  },
+  {
+   "when": {
+    "dish": "four_joy_meatball_soup",
+    "bites": "0",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/four_joy_meatball_soup/four_joy_meatball_soup_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "four_joy_meatball_soup",
+    "bites": "1",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/four_joy_meatball_soup/four_joy_meatball_soup_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "four_joy_meatball_soup",
+    "bites": "1",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/four_joy_meatball_soup/four_joy_meatball_soup_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "four_joy_meatball_soup",
+    "bites": "1",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/four_joy_meatball_soup/four_joy_meatball_soup_1"
+   }
+  },
+  {
+   "when": {
+    "dish": "four_joy_meatball_soup",
+    "bites": "1",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/four_joy_meatball_soup/four_joy_meatball_soup_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "four_joy_meatball_soup",
+    "bites": "2",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/four_joy_meatball_soup/four_joy_meatball_soup_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "four_joy_meatball_soup",
+    "bites": "2",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/four_joy_meatball_soup/four_joy_meatball_soup_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "four_joy_meatball_soup",
+    "bites": "2",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/four_joy_meatball_soup/four_joy_meatball_soup_2"
+   }
+  },
+  {
+   "when": {
+    "dish": "four_joy_meatball_soup",
+    "bites": "2",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/four_joy_meatball_soup/four_joy_meatball_soup_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "four_joy_meatball_soup",
+    "bites": "3",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/four_joy_meatball_soup/four_joy_meatball_soup_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "four_joy_meatball_soup",
+    "bites": "3",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/four_joy_meatball_soup/four_joy_meatball_soup_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "four_joy_meatball_soup",
+    "bites": "3",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/four_joy_meatball_soup/four_joy_meatball_soup_3"
+   }
+  },
+  {
+   "when": {
+    "dish": "four_joy_meatball_soup",
+    "bites": "3",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/four_joy_meatball_soup/four_joy_meatball_soup_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "four_joy_meatball_soup",
+    "bites": "4",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/four_joy_meatball_soup/four_joy_meatball_soup_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "four_joy_meatball_soup",
+    "bites": "4",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/four_joy_meatball_soup/four_joy_meatball_soup_4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "four_joy_meatball_soup",
+    "bites": "4",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/four_joy_meatball_soup/four_joy_meatball_soup_4"
+   }
+  },
+  {
+   "when": {
+    "dish": "four_joy_meatball_soup",
+    "bites": "4",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/four_joy_meatball_soup/four_joy_meatball_soup_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "spicy_blood_stew",
+    "bites": "0",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/spicy_blood_stew/spicy_blood_stew_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "spicy_blood_stew",
+    "bites": "0",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/spicy_blood_stew/spicy_blood_stew_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "spicy_blood_stew",
+    "bites": "0",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/spicy_blood_stew/spicy_blood_stew_0"
+   }
+  },
+  {
+   "when": {
+    "dish": "spicy_blood_stew",
+    "bites": "0",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/spicy_blood_stew/spicy_blood_stew_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "spicy_blood_stew",
+    "bites": "1",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/spicy_blood_stew/spicy_blood_stew_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "spicy_blood_stew",
+    "bites": "1",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/spicy_blood_stew/spicy_blood_stew_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "spicy_blood_stew",
+    "bites": "1",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/spicy_blood_stew/spicy_blood_stew_1"
+   }
+  },
+  {
+   "when": {
+    "dish": "spicy_blood_stew",
+    "bites": "1",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/spicy_blood_stew/spicy_blood_stew_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "spicy_blood_stew",
+    "bites": "2",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/spicy_blood_stew/spicy_blood_stew_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "spicy_blood_stew",
+    "bites": "2",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/spicy_blood_stew/spicy_blood_stew_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "spicy_blood_stew",
+    "bites": "2",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/spicy_blood_stew/spicy_blood_stew_2"
+   }
+  },
+  {
+   "when": {
+    "dish": "spicy_blood_stew",
+    "bites": "2",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/spicy_blood_stew/spicy_blood_stew_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "dish": "spicy_blood_stew",
+    "bites": "3",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/spicy_blood_stew/spicy_blood_stew_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "dish": "spicy_blood_stew",
+    "bites": "3",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/spicy_blood_stew/spicy_blood_stew_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "dish": "spicy_blood_stew",
+    "bites": "3",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/spicy_blood_stew/spicy_blood_stew_3"
+   }
+  },
+  {
+   "when": {
+    "dish": "spicy_blood_stew",
+    "bites": "3",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "kaleidoscope_cookery:block/food/spicy_blood_stew/spicy_blood_stew_3",
+    "y": 90
+   }
+  }
+ ]
+}

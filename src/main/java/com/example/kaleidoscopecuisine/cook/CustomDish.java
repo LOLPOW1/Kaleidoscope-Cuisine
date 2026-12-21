@@ -96,14 +96,15 @@ public final class CustomDish {
             float factor = (raw && !properlyCooked) ? 1.0F : category.nutritionFactor();
             float duration = durationFactor(stack.get(ModComponents.CUT_FORM.get()));
             if (food != null) {
-                nutrition += food.nutrition() * 0.75F * factor;
-                saturation += food.saturation() * 0.75F * factor;
+                nutrition += food.nutrition() * factor; // полная питательность продукта: потолок даёт ступень блюда (DishCaps), а не множитель
+                saturation += food.saturation() * factor;
                 ingredientEffects.addAll(FoodEffects.fromFood(food, duration, properlyCooked)); // уровень 1: сырые риски только у сырого
             }
-            if (FoodEffects.allowsModEffects(dishTier) || method == CookMethod.JAM) { // ingredient_modifiers: только «Отличное» и «Шедевр»; варенье наследует всегда
-                for (MobEffectInstance effect : IngredientModifiers.server(stack.getItem()).effects()) { // уровень 2
-                    ingredientEffects.add(FoodEffects.scale(effect, duration));
-                }
+            // уровень 2: ingredient_modifiers; обычные эффекты получает блюдо любого качества (длительность ограничивает ступень: у
+            // «Обычного» 6 с), эффекты мода (kaleidoscope_cuisine:*) только «Отличное» и «Шедевр»; варенье наследует всё всегда
+            List<MobEffectInstance> modifierEffects = IngredientModifiers.server(stack.getItem()).effects();
+            for (MobEffectInstance effect : method == CookMethod.JAM ? modifierEffects : FoodEffects.allowedFor(dishTier, modifierEffects)) {
+                ingredientEffects.add(FoodEffects.scale(effect, duration));
             }
             if (raw && !properlyCooked) {
                 undercookedMeat = true;
@@ -146,8 +147,10 @@ public final class CustomDish {
             effects.add(new MobEffectInstance(MobEffects.CONFUSION, 120, 0)); // недолгая тошнота (56-70% порчи)
         }
         nutrition = penalty.apply(nutrition);
-        int finalNutrition = Mth.clamp(Math.round(nutrition), 1, 20);
-        float finalSaturation = Math.max(0.1F, saturation);
+        // сумма ингредиентов целиком (с небольшой прибавкой ступени), потолок питательности и насыщения задаёт ступень блюда
+        float boost = DishCaps.tierBoost(dishTier);
+        int finalNutrition = Mth.clamp(Math.round(nutrition * boost), 1, DishCaps.maxNutrition(dishTier));
+        float finalSaturation = Mth.clamp(saturation * boost, 0.1F, DishCaps.maxSaturation(dishTier));
         List<FoodProperties.PossibleEffect> possible = new ArrayList<>();
         for (MobEffectInstance effect : FoodEffects.merge(effects)) {
             possible.add(new FoodProperties.PossibleEffect(() -> effect, 1.0F));
@@ -156,8 +159,12 @@ public final class CustomDish {
                 Optional.of(new ItemStack(Items.BOWL)), possible);
 
         Quality quality = CookScoring.qualityOf(dishTier); // качество строго по ступени мастерства (сгоревшее блюдо уже POOR)
-        FoodProperties scaled = QualityUtils.modifyFoodProperties(raw, quality);
-        // эффекты всегда срабатывают, длительность ограничена ступенью (6/10/10/14 с), эффекты мода только от «Отличного»
+        // множитель качества Kaleidoscope (0.3 / 0.6 / 0.9 / 1.2) считает только длительность эффектов: питательность и насыщение
+        // он больше не режет, их ограничивают потолки ступени (DishCaps)
+        FoodProperties byQuality = QualityUtils.modifyFoodProperties(raw, quality);
+        FoodProperties scaled = new FoodProperties(raw.nutrition(), raw.saturation(), byQuality.canAlwaysEat(), byQuality.eatSeconds(),
+                byQuality.usingConvertsTo(), byQuality.effects());
+        // эффекты всегда срабатывают у любой ступени, длительность ограничена ступенью (6/10/10/14 с)
         scaled = new FoodProperties(scaled.nutrition(), scaled.saturation(), scaled.canAlwaysEat(), scaled.eatSeconds(),
                 scaled.usingConvertsTo(), method == CookMethod.JAM ? FoodEffects.forTier(scaled.effects(), dishTier, Math.min(FoodEffects.maxTicksFor(dishTier), FoodEffects.SWEET_MAX_TICKS), true)
                         : FoodEffects.forTier(scaled.effects(), dishTier));

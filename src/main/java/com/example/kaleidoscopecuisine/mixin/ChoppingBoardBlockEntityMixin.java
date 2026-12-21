@@ -10,6 +10,7 @@ import com.example.kaleidoscopecuisine.init.ModItems;
 import com.example.kaleidoscopecuisine.init.ModTags;
 import com.example.kaleidoscopecuisine.item.CutFoodItem;
 import com.example.kaleidoscopecuisine.item.WaffleJam;
+import com.example.kaleidoscopecuisine.modifier.ChopModifiers;
 import com.example.kaleidoscopecuisine.util.CutBoardData;
 import com.example.kaleidoscopecuisine.util.IngredientRules;
 import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.kitchen.ChoppingBoardBlockEntity;
@@ -81,6 +82,11 @@ public abstract class ChoppingBoardBlockEntityMixin implements CutBoardData {
     @Unique private static final int CUT_FOOD_FROM_CUT = 5;
     /** true = на доске наша нарезка (нет рецепта доски или он отключён в пользу нашей). */
     @Unique private boolean kcuisine$ours;
+    /**
+     * Принудительная форма нарезки из chop_modifier.json (кость: minced) для предмета на доске или null. Пока она задана, предмет
+     * режется только нашей системой и всегда выдаёт cut_food этой формы, независимо от числа ударов.
+     */
+    @Unique @Nullable private CutForm kcuisine$forced;
     /** true = на доске вафля (можно намазать вареньем); рисуется плоским значком, как наша нарезка. */
     @Unique private boolean kcuisine$waffle;
 
@@ -159,7 +165,9 @@ public abstract class ChoppingBoardBlockEntityMixin implements CutBoardData {
             cir.setReturnValue(true);
             return;
         }
-        if (!kcuisine$isCuttable(level, putOnItem)) {
+        // предмет из chop_modifier.json режется всегда, даже если это не еда, и только заданной формой
+        CutForm forcedShape = ChopModifiers.forcedShape(putOnItem);
+        if (forcedShape == null && !kcuisine$isCuttable(level, putOnItem)) {
             return; // не продукт — обычная логика
         }
 
@@ -181,6 +189,11 @@ public abstract class ChoppingBoardBlockEntityMixin implements CutBoardData {
             }
         }
 
+        if (forcedShape != null) {
+            // принудительная форма: родные рецепты доски (3D-стадии) обходим, режет только наша система
+            kaleidoscope = null;
+            hasAddonRecipe = false;
+        }
         // сначала родная нарезка Kaleidoscope, в том числе у рыбы (около 6 надрезов до сашими). Наша нарезка начинается
         // только дальше: сашими и всё, что режут после базовых надрезов, превращается в наши кусочки (kcuisine$nextStage)
         if (kaleidoscope != null) {
@@ -205,10 +218,25 @@ public abstract class ChoppingBoardBlockEntityMixin implements CutBoardData {
         this.currentCutStack = putOnItem.split(take);
         this.results = Lists.newArrayList(new ItemStack(ModItems.CUT_FOOD.get())); // заглушка: настоящая нарезка собирается при выдаче
         this.kcuisine$extraCuts = 0;
+        this.kcuisine$forced = forcedShape;
         this.kcuisine$ours = true;
         this.kcuisine$changed(level);
         this.kcuisine$placeSound(level);
         cir.setReturnValue(true);
+    }
+
+    /**
+     * Рецепт доски приняла родная логика Kaleidoscope (рецепт выигрывает сам или это рецепт аддона): число её ударов берётся из
+     * maxCutCount. Без этого kcuisine$nativeCuts оставалось нулём (или числом прошлого блюда), смещение стадий считалось неверно, а
+     * нарезка 3D-продукта застревала на ранних формах.
+     */
+    @Inject(method = "onPutItem", at = @At("RETURN"))
+    private void kcuisine$rememberNativeCuts(Level level, @Nullable LivingEntity user, ItemStack putOnItem,
+                                             CallbackInfoReturnable<Boolean> cir) {
+        if (cir.getReturnValueZ() && !this.kcuisine$ours && !this.kcuisine$waffle && this.modelId != null) {
+            this.kcuisine$nativeCuts = this.maxCutCount;
+            this.kcuisine$extraCuts = 0;
+        }
     }
 
     @Unique
@@ -245,7 +273,11 @@ public abstract class ChoppingBoardBlockEntityMixin implements CutBoardData {
         if (!cutterItem.is(TagMod.KITCHEN_KNIFE) || !this.kcuisine$hasTaggableResult()) {
             return; // не нож или нечего помечать — Kaleidoscope выдаст результат
         }
-        if (this.kcuisine$extraCuts >= CutForm.values().length - 1) {
+        if (this.kcuisine$forced != null) {
+            cir.setReturnValue(false); // форма задана chop_modifier.json: следующие удары ничего не меняют, результат забирается рукой
+            return;
+        }
+        if (this.kcuisine$extraCuts - this.kcuisine$formOffset() >= CutForm.values().length - 1) {
             cir.setReturnValue(false); // minced — последняя форма: дальнейшие удары ничего не делают
             return;
         }
@@ -307,6 +339,8 @@ public abstract class ChoppingBoardBlockEntityMixin implements CutBoardData {
     @Inject(method = "resetBoardData", at = @At("HEAD"))
     private void kcuisine$reset(CallbackInfo ci) {
         this.kcuisine$extraCuts = 0;
+        this.kcuisine$nativeCuts = 0;
+        this.kcuisine$forced = null;
         this.kcuisine$ours = false;
         this.kcuisine$waffle = false;
     }
@@ -317,6 +351,9 @@ public abstract class ChoppingBoardBlockEntityMixin implements CutBoardData {
         tag.putInt("KcuisineNativeCuts", this.kcuisine$nativeCuts);
         tag.putBoolean("KcuisineOurs", this.kcuisine$ours);
         tag.putBoolean("KcuisineWaffle", this.kcuisine$waffle);
+        if (this.kcuisine$forced != null) {
+            tag.putString("KcuisineForced", this.kcuisine$forced.getSerializedName());
+        }
     }
 
     @Inject(method = "loadAdditional", at = @At("TAIL"))
@@ -325,6 +362,12 @@ public abstract class ChoppingBoardBlockEntityMixin implements CutBoardData {
         this.kcuisine$nativeCuts = tag.getInt("KcuisineNativeCuts");
         this.kcuisine$ours = tag.getBoolean("KcuisineOurs");
         this.kcuisine$waffle = tag.getBoolean("KcuisineWaffle");
+        this.kcuisine$forced = null;
+        if (tag.contains("KcuisineForced")) {
+            CutForm.CODEC.parse(net.minecraft.nbt.NbtOps.INSTANCE, tag.get("KcuisineForced"))
+                    .resultOrPartial(error -> { })
+                    .ifPresent(form -> this.kcuisine$forced = form);
+        }
     }
 
     // ---------- helpers ----------
@@ -359,11 +402,23 @@ public abstract class ChoppingBoardBlockEntityMixin implements CutBoardData {
         return (ChoppingBoardBlockEntity) (Object) this;
     }
 
+    /**
+     * Сколько лишних ударов уходит на сам переход от родного результата к нашему cut_food: у своей нарезки 0, у родной стадии
+     * Kaleidoscope (3D-модель) столько, сколько не хватает родным ударам до CUT_FOOD_FROM_CUT (минимум 1). Первой формой (chunks)
+     * считается удар с номером offset, а minced достигается на offset + 5 лишнем ударе: лимит ударов зависит от смещения.
+     */
+    @Unique
+    private int kcuisine$formOffset() {
+        return this.kcuisine$ours ? 0 : Math.max(1, CUT_FOOD_FROM_CUT - this.kcuisine$nativeCuts);
+    }
+
     @Unique
     private CutForm kcuisine$currentType() {
+        if (this.kcuisine$forced != null) {
+            return this.kcuisine$forced; // chop_modifier.json: форма задана предметом, а не числом ударов
+        }
         // своя нарезка начинается с chunks; у родной стадии Kaleidoscope первым наш cut_food даёт удар-порог (тоже chunks)
-        int offset = this.kcuisine$ours ? 0 : Math.max(1, CUT_FOOD_FROM_CUT - this.kcuisine$nativeCuts);
-        return CutForm.values()[Mth.clamp(this.kcuisine$extraCuts - offset, 0, CutForm.values().length - 1)];
+        return CutForm.values()[Mth.clamp(this.kcuisine$extraCuts - this.kcuisine$formOffset(), 0, CutForm.values().length - 1)];
     }
 
     @Unique

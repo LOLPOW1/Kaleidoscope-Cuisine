@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "ingredient": [
+    {
+      "tag": "c:foods/berry"
+    },
+    {
+      "tag": "minecraft:fox_food"
+    }
+  ],
+  "result": {
+    "id": "kaleidoscope_cuisine:dried_berries"
+  },
+  "experience": 0.1,
+  "cookingtime": 100
+}

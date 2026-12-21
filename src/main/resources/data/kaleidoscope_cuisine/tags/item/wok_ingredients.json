@@ -3,6 +3,8 @@
   "values": [
     "minecraft:egg",
     "minecraft:sugar",
+    "minecraft:glow_ink_sac",
+    "minecraft:ink_sac",
     {
       "id": "#c:foods",
       "required": false

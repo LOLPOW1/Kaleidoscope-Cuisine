@@ -11,7 +11,6 @@ import com.example.kaleidoscopecuisine.init.ModItems;
 import com.example.kaleidoscopecuisine.init.ModSounds;
 import com.example.kaleidoscopecuisine.item.SauceBottleItem;
 import com.example.kaleidoscopecuisine.item.SpiceHelper;
-import com.example.kaleidoscopecuisine.item.SpiceItem;
 import com.example.kaleidoscopecuisine.item.SpicemillItem;
 import com.example.kaleidoscopecuisine.network.SeasoningAnimationPayload;
 import com.example.kaleidoscopecuisine.util.SeasoningVessel;
@@ -120,11 +119,11 @@ public final class SeasoningEvents {
     private static boolean seasonSpice(ServerPlayer player, ItemStack mill, SeasoningVessel vessel, ServerLevel level, BlockPos pos,
                                        InteractionHand hand) {
         ItemStack top = SpiceHelper.topSpice(mill);
-        if (top.isEmpty() || !(top.getItem() instanceof SpiceItem spice)) {
+        SpiceType type = SpiceHelper.typeOf(top);
+        if (top.isEmpty() || type == null) {
             message(player, "message.kaleidoscope_cuisine.spicemill.empty");
             return false;
         }
-        SpiceType type = spice.getType();
         Seasoning seasoning = vessel.kcuisine$seasoning();
         String problem = seasoning.spiceProblem(type);
         if (problem != null) {

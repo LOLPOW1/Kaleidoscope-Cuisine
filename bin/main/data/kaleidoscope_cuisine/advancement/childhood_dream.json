@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "kaleidoscope_cuisine:ice_cream"
+    },
+    "title": {
+      "translate": "advancements.kaleidoscope_cuisine.childhood_dream.title"
+    },
+    "description": {
+      "translate": "advancements.kaleidoscope_cuisine.childhood_dream.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "parent": "kaleidoscope_cuisine:root"
+}

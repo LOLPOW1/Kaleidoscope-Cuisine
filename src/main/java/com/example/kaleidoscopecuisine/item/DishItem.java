@@ -86,7 +86,7 @@ public class DishItem extends Item {
                 tooltip.add(Component.literal("• ").append(BuiltInRegistries.ITEM.get(id).getDescription())
                         .withStyle(ChatFormatting.DARK_GRAY));
             }
-            tooltip.addAll(CookingLore.describe(info)); // одна фраза о состоянии блюда и по одной об ингредиентах
+            tooltip.addAll(CookingLore.describe(info, stack)); // одна фраза о состоянии блюда и по одной об ингредиентах
         }
     }
 }

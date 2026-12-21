@@ -1,0 +1,57 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "kaleidoscope_cuisine:block/juice_bowl"
+      }
+    },
+    {
+      "when": {
+        "layers": "1"
+      },
+      "apply": {
+        "model": "kaleidoscope_cuisine:block/juice_basin_liquid_1"
+      }
+    },
+    {
+      "when": {
+        "salt": "1"
+      },
+      "apply": {
+        "model": "kaleidoscope_cuisine:block/juice_basin_salt_1"
+      }
+    },
+    {
+      "when": {
+        "layers": "2"
+      },
+      "apply": {
+        "model": "kaleidoscope_cuisine:block/juice_basin_liquid_2"
+      }
+    },
+    {
+      "when": {
+        "salt": "2"
+      },
+      "apply": {
+        "model": "kaleidoscope_cuisine:block/juice_basin_salt_2"
+      }
+    },
+    {
+      "when": {
+        "layers": "3"
+      },
+      "apply": {
+        "model": "kaleidoscope_cuisine:block/juice_basin_liquid_3"
+      }
+    },
+    {
+      "when": {
+        "salt": "3"
+      },
+      "apply": {
+        "model": "kaleidoscope_cuisine:block/juice_basin_salt_3"
+      }
+    }
+  ]
+}

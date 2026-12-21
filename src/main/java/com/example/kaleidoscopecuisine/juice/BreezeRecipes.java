@@ -221,7 +221,7 @@ public final class BreezeRecipes {
         return null;
     }
 
-    /**
+       /**
      * Молоко + лёд или снежок + сахар на вафельном рожке или на рожке с мороженым (новый шарик ложится сверху, до 3 шариков).
      * Фрукт или ягода в слоте начинки красят шарик и передают имя и эффекты; питательность и эффекты шариков суммируются.
      */
@@ -238,11 +238,13 @@ public final class BreezeRecipes {
         List<Integer> scoops = new ArrayList<>();
         List<MobEffectInstance> effects = new ArrayList<>();
         int nutrition = 0;
-               if (previousFood != null) {
+        if (previous != null) {
+            sources.addAll(previous.sources());
+            scoops.addAll(previous.scoops().isEmpty() ? List.of(previous.color()) : previous.scoops());
+        }
+        if (previousFood != null) {
             nutrition += previousFood.nutrition();
-            for (var effect : previousFood.effects()) {
-                effects.add(new MobEffectInstance(effect.effect()));
-            }
+            previousFood.effects().forEach(effect -> effects.add(new MobEffectInstance(effect.effect())));
         }
         if (topping.isEmpty()) {
             scoops.add(ICE_CREAM_COLOR);
@@ -255,9 +257,9 @@ public final class BreezeRecipes {
             effects.addAll(effectsOf(List.of(source)));
         }
         effects.add(0, new MobEffectInstance(ModEffects.REFRESHMENT, BASE_EFFECT_TICKS)); // базовый эффект мороженого: «Свежак» (первым, чтобы не вытесниться лимитом)
-        effects = new ArrayList<>(FoodEffects.limit(effects, MAX_ICE_CREAM_EFFECTS)); // у мороженого не больше 3 эффектов
+        List<MobEffectInstance> limitedEffects = new ArrayList<>(FoodEffects.limit(effects, MAX_ICE_CREAM_EFFECTS)); // у мороженого не больше 3 эффектов
         int count = scoops.size();
-        ItemStack stack = treat(Kind.ICE_CREAM, sources, 0, nutrition, 0.5F, 1.6F + 0.4F * (count - 1), effects, null);
+        ItemStack stack = treat(Kind.ICE_CREAM, sources, 0, nutrition, 0.5F, 1.6F + 0.4F * (count - 1), limitedEffects, null);
         stack.set(ModComponents.BREEZE_INFO.get(), new BreezeInfo(Kind.ICE_CREAM, List.copyOf(sources), 0, List.copyOf(scoops)));
         if (count > 1) {
             stack.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(count)); // модель с 2 или 3 шариками
@@ -274,7 +276,8 @@ public final class BreezeRecipes {
             nutrition += nutritionOf(fruit) * 0.8F;
         }
         List<MobEffectInstance> effects = new ArrayList<>(effectsOf(sources));
-        // базовый эффект смузи: «Сытый щит» Kaleidoscope Cookery (если его нет в этой версии, смузи остаётся без него)
+        effects.removeIf(effect -> effect.getEffect().value() == ModEffects.COZY_HEARTH.get()); // «Уют» смузи не даёт (его эффект у милкшейка)
+        // единственный базовый эффект смузи: «Щит сытости» Kaleidoscope Cookery (если его нет в этой версии, смузи остаётся без него)
         BuiltInRegistries.MOB_EFFECT.getHolder(ResourceLocation.fromNamespaceAndPath("kaleidoscope_cookery", "satiated_shield"))
                 .ifPresent(shield -> effects.add(0, new MobEffectInstance(shield, FoodEffects.SWEET_MAX_TICKS, 0)));
         return treat(Kind.SMOOTHIE, sources, 0, Math.min(9, 3 + Math.round(nutrition)), 0.6F, 1.6F, effects, Items.GLASS_BOTTLE);

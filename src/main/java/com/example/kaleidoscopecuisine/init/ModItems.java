@@ -125,12 +125,15 @@ public final class ModItems {
             () -> new SpicemillItem(ModBlocks.SPICEMILL.get(), new Item.Properties().stacksTo(1)
                     .component(DataComponents.BUNDLE_CONTENTS, BundleContents.EMPTY)));
 
-    /** Семь специй Спецмола (рецептов пока нет). */
+    /** Шесть своих специй Спецмола (рецептов пока нет); седьмая специя, сахар, это ванильный minecraft:sugar без своего предмета. */
     public static final Map<SpiceType, DeferredItem<SpiceItem>> SPICES = registerSpices();
 
     private static Map<SpiceType, DeferredItem<SpiceItem>> registerSpices() {
         Map<SpiceType, DeferredItem<SpiceItem>> spices = new EnumMap<>(SpiceType.class);
         for (SpiceType type : SpiceType.values()) {
+            if (!type.hasOwnItem()) {
+                continue; // сахар это ванильный предмет, своего у него нет
+            }
             spices.put(type, ITEMS.register(type.id(), () -> new SpiceItem(new Item.Properties(), type)));
         }
         return spices;

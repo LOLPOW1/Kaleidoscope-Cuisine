@@ -1,6 +1,8 @@
 package com.example.kaleidoscopecuisine.client;
 
+import com.example.kaleidoscopecuisine.modifier.ChopModifiers;
 import com.example.kaleidoscopecuisine.modifier.IngredientModifiers;
+import com.example.kaleidoscopecuisine.network.ChopModifiersPayload;
 import com.example.kaleidoscopecuisine.network.IngredientModifiersPayload;
 import com.example.kaleidoscopecuisine.network.BrandSyncPayload;
 import com.example.kaleidoscopecuisine.network.OpenNameScreenPayload;
@@ -17,6 +19,11 @@ public final class ClientPayloadHandler {
     public static void handleModifiers(IngredientModifiersPayload payload, IPayloadContext context) {
         IngredientModifiers.setClient(payload.entries());
         IngredientColors.clear();
+    }
+
+    /** Принудительные формы нарезки доски (chop_modifier.json) нужны и клиенту: доска считает нарезку на обеих сторонах. */
+    public static void handleChopModifiers(ChopModifiersPayload payload, IPayloadContext context) {
+        ChopModifiers.set(payload.entries());
     }
 
     /** Результат действия в окне комиссии: показывается внутри самого окна. */

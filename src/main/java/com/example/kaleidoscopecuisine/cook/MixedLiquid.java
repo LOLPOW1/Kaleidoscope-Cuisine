@@ -76,6 +76,11 @@ public record MixedLiquid(List<ResourceLocation> sources, int color, List<MobEff
                 Math.min(4.0F, saturation * 0.5F));
     }
 
+    /** Слой из данных жидкости в воке (при забирании бутылкой): источники и эффекты те же, питательность восстанавливается. */
+    public static MixedLiquid fromData(com.example.kaleidoscopecuisine.data.LiquidData data, int color) {
+        return new MixedLiquid(data.sources(), color == 0 ? 0 : color, data.effects(), Math.max(1, data.nutrition() * 2), data.saturation() * 2);
+    }
+
     /** Зерно выбора эффектов: состав и позиция таза. */
     public static long seedOf(List<ItemStack> ingredients, long pos) {
         long seed = pos;

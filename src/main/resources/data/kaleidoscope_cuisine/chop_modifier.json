@@ -1,0 +1,6 @@
+{
+  "entries": [
+    { "items": ["minecraft:bone"], "shape": "minced" },
+    { "tags": ["c:bones"], "shape": "minced" }
+  ]
+}

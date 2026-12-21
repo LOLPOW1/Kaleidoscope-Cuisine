@@ -2,6 +2,11 @@ package com.example.kaleidoscopecuisine.cook;
 
 import com.example.kaleidoscopecuisine.data.CookStatus;
 import com.example.kaleidoscopecuisine.data.DishInfo;
+import com.example.kaleidoscopecuisine.data.Technique;
+import com.example.kaleidoscopecuisine.init.ModComponents;
+import com.github.ysbbbbbb.kaleidoscopecookery.item.quality.Quality;
+import com.github.ysbbbbbb.kaleidoscopecookery.item.quality.QualityUtils;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.ChatFormatting;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
@@ -123,8 +128,35 @@ public final class CookingLore {
 
     private CookingLore() {}
 
-    /** Строки справочника для тултипа блюда или банки. */
+    /**
+     * Строки справочника для тултипа блюда или банки. Строка состояния (готовность блюда) показывается всегда, а описания ингредиентов (поэтическое
+     * «лоре») только у блюд ступени «Хорошее» и выше, которые не сгорели и не пережарены. У сгоревшего, пережаренного и
+     * «Обычного» блюда остаются одни строки состояния.
+     */
+    public static List<Component> describe(DishInfo info, ItemStack stack) {
+        return describe(info, ingredientLoreAllowed(info, stack));
+    }
+
+    /** Можно ли показывать описания ингредиентов: «Хорошее» и выше, не сгорело и не пережарено. */
+    public static boolean ingredientLoreAllowed(DishInfo info, ItemStack stack) {
+        CookStatus status = CookStatus.byOrdinal(info.status());
+        if (info.charred() || status == CookStatus.BURNT || status == CookStatus.OVERCOOKED) {
+            return false;
+        }
+        Technique technique = stack.get(ModComponents.TECHNIQUE.get());
+        if (technique != null) {
+            return technique.ordinal() >= Technique.GOOD.ordinal();
+        }
+        // блюдо без мастерства (старое сохранение, банка): судим по качеству Kaleidoscope, без него считаем «Обычным»
+        return QualityUtils.hasQuality(stack) && QualityUtils.getQuality(stack) != Quality.POOR;
+    }
+
+    /** Все строки справочника: состояние и описания ингредиентов (для кода, которому не нужны подсказки по ступени). */
     public static List<Component> describe(DishInfo info) {
+        return describe(info, true);
+    }
+
+    private static List<Component> describe(DishInfo info, boolean withIngredients) {
         List<Component> lines = new ArrayList<>();
         int seed = Objects.hash(info.ingredients(), info.status(), info.method(), info.traits());
         String stateKey = stateKey(info);
@@ -133,6 +165,9 @@ public final class CookingLore {
             if (line != null) {
                 lines.add(line);
             }
+        }
+        if (!withIngredients) {
+            return lines; // «Обычное», сгоревшее и пережаренное блюдо: только состояние, без описаний ингредиентов
         }
         Set<String> slugs = new LinkedHashSet<>();
         for (ResourceLocation id : info.ingredients()) {

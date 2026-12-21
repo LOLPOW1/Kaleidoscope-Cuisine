@@ -1,6 +1,7 @@
 package com.example.kaleidoscopecuisine.client;
 
 import com.example.kaleidoscopecuisine.KaleidoscopeCuisine;
+import com.example.kaleidoscopecuisine.block.CellarJarBlock;
 import com.example.kaleidoscopecuisine.block.CellarJarBlockEntity;
 import com.example.kaleidoscopecuisine.data.CookStatus;
 import com.example.kaleidoscopecuisine.data.CutForm;
@@ -220,11 +221,12 @@ public final class ClientSetup {
     @SubscribeEvent
     public static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
         event.register((state, level, pos, tintIndex) -> {
-            if (tintIndex != 0 || level == null || pos == null) {
+            if (tintIndex < 0 || tintIndex >= CellarJarBlock.MAX_JARS || level == null || pos == null) {
                 return -1;
             }
-            int rgb = level.getBlockEntity(pos) instanceof CellarJarBlockEntity jar
-                    ? jarContentColor(jar.getJar()) : JAR_DEFAULT_COLOR;
+            // tintindex = номер банки в блоке: каждая красится цветом своего содержимого
+            int rgb = level.getBlockEntity(pos) instanceof CellarJarBlockEntity jar && !jar.getJar(tintIndex).isEmpty()
+                    ? jarContentColor(jar.getJar(tintIndex)) : JAR_DEFAULT_COLOR;
             return 0xFF000000 | (rgb & 0xFFFFFF);
         }, ModBlocks.CELLAR_JAR.get());
 

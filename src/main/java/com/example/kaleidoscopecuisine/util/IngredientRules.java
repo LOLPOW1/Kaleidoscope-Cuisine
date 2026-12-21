@@ -25,6 +25,17 @@ public final class IngredientRules {
         return !stack.isEmpty() && stack.is(ModTags.STUFFY) && !stack.is(net.minecraft.world.item.Items.CHORUS_FRUIT);
     }
 
+    /**
+     * Мука (в том числе create:wheat_flour и любая из #c:flours): сама по себе не даёт эффектов и не поднимает качество, она
+     * лишь основа теста. Опознаётся по тегу flour или по слову flour в id предмета.
+     */
+    public static boolean isFlour(ItemStack stack) {
+        if (stack.isEmpty()) {
+            return false;
+        }
+        return stack.is(ModTags.FLOUR) || net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath().contains("flour");
+    }
+
     /** Сладкое блюдо: есть сахар, мёд или основа варенья (рубленая зелень в десерты не кладётся). */
     public static boolean isSweet(java.util.List<ItemStack> ingredients) {
         for (ItemStack stack : ingredients) {

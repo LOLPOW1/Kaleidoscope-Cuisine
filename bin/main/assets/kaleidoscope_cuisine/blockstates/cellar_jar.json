@@ -1,0 +1,44 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "jars": "1"
+      },
+      "apply": {
+        "model": "kaleidoscope_cuisine:block/glass_jar"
+      }
+    },
+    {
+      "when": {
+        "jars": "2|3|4"
+      },
+      "apply": {
+        "model": "kaleidoscope_cuisine:block/glass_jar_slot0"
+      }
+    },
+    {
+      "when": {
+        "jars": "2|3|4"
+      },
+      "apply": {
+        "model": "kaleidoscope_cuisine:block/glass_jar_slot1"
+      }
+    },
+    {
+      "when": {
+        "jars": "3|4"
+      },
+      "apply": {
+        "model": "kaleidoscope_cuisine:block/glass_jar_slot2"
+      }
+    },
+    {
+      "when": {
+        "jars": "4"
+      },
+      "apply": {
+        "model": "kaleidoscope_cuisine:block/glass_jar_slot3"
+      }
+    }
+  ]
+}

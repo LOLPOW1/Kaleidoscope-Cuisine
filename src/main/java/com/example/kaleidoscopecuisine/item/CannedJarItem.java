@@ -13,6 +13,7 @@ import com.example.kaleidoscopecuisine.init.ModComponents;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.quality.QualityUtils;
 import com.example.kaleidoscopecuisine.init.ModItems;
 import com.example.kaleidoscopecuisine.util.IngredientRules;
+import com.example.kaleidoscopecuisine.block.CellarJarBlock;
 import com.example.kaleidoscopecuisine.block.CellarJarBlockEntity;
 import com.example.kaleidoscopecuisine.init.ModBlocks;
 import net.minecraft.core.BlockPos;
@@ -84,7 +85,7 @@ public class CannedJarItem extends Item {
                 tooltip.add(Component.literal("• ").append(BuiltInRegistries.ITEM.get(id).getDescription())
                         .withStyle(ChatFormatting.DARK_GRAY));
             }
-            tooltip.addAll(CookingLore.describe(info)); // одна фраза о состоянии блюда и по одной об ингредиентах
+            tooltip.addAll(CookingLore.describe(info, stack)); // одна фраза о состоянии блюда и по одной об ингредиентах
         }
         Long matureAt = stack.get(ModComponents.MATURE_AT.get());
         Level level = context.level();
@@ -113,9 +114,13 @@ public class CannedJarItem extends Item {
         if (player == null || !player.isShiftKeyDown()) {
             return InteractionResult.PASS;
         }
+        Level level = context.getLevel();
+        // Shift + ПКМ по уже стоящей банке добавляет ещё одну в тот же блок (до 4, как свечи)
+        if (CellarJarBlock.tryStack(level, context.getClickedPos(), player, context.getItemInHand())) {
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
         BlockPlaceContext place = new BlockPlaceContext(context);
         BlockPos pos = place.getClickedPos();
-        Level level = context.getLevel();
         BlockState state = ModBlocks.CELLAR_JAR.get().defaultBlockState();
         if (!place.canPlace() || !state.canSurvive(level, pos)) {
             return InteractionResult.PASS;

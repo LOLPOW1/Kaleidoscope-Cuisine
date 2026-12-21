@@ -1,6 +1,7 @@
 package com.example.kaleidoscopecuisine.modifier;
 
 import com.example.kaleidoscopecuisine.init.CuisineConfig;
+import com.example.kaleidoscopecuisine.util.IngredientRules;
 import com.example.kaleidoscopecuisine.init.ModTags;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -24,10 +25,10 @@ import java.util.concurrent.ConcurrentHashMap;
  * описание по приоритету, мастерство суммируется, эффекты берутся с высшей ступени.
  */
 public final class IngredientModifiers {
-    public static final Resolved NONE = new Resolved(OptionalInt.empty(), OptionalInt.empty(), List.of(), 0.0F);
+    public static final Resolved NONE = new Resolved(OptionalInt.empty(), OptionalInt.empty(), List.of(), 0.0F, false);
 
-    /** Итог для одного предмета. */
-    public record Resolved(OptionalInt rawColor, OptionalInt cookedColor, List<MobEffectInstance> effects, float mastery) {}
+    /** Итог для одного предмета. elegant: хотя бы одно подошедшее описание (предмет, тег или ключевое слово) помечено "elegant": true. */
+    public record Resolved(OptionalInt rawColor, OptionalInt cookedColor, List<MobEffectInstance> effects, float mastery, boolean elegant) {}
 
     private static volatile List<IngredientModifier> serverList = List.of();
     private static volatile List<IngredientModifier> clientList = List.of();
@@ -58,7 +59,7 @@ public final class IngredientModifiers {
     public static Resolved server(Item item) {
         Resolved resolved = SERVER_CACHE.computeIfAbsent(item, i -> resolve(serverList, i));
         if (!CuisineConfig.ENABLE_INGREDIENT_MODIFIERS.get() && !resolved.effects().isEmpty()) {
-            return new Resolved(resolved.rawColor(), resolved.cookedColor(), List.of(), resolved.mastery());
+            return new Resolved(resolved.rawColor(), resolved.cookedColor(), List.of(), resolved.mastery(), resolved.elegant());
         }
         return resolved;
     }
@@ -88,6 +89,7 @@ public final class IngredientModifiers {
         OptionalInt cooked = OptionalInt.empty();
         float mastery = 0.0F;
         boolean any = false;
+        boolean elegant = false;
         List<MobEffectInstance> itemEffects = new ArrayList<>();
         List<MobEffectInstance> tagEffects = new ArrayList<>();
         IngredientModifier keywordBest = null;
@@ -99,6 +101,7 @@ public final class IngredientModifiers {
                 continue;
             }
             any = true;
+            elegant |= modifier.elegant(); // флаг действует с любой ступени подбора: предметы, теги и ключевые слова
             if (raw.isEmpty() && modifier.rawColor().isPresent()) {
                 raw = OptionalInt.of(modifier.rawColor().get());
             }
@@ -121,7 +124,15 @@ public final class IngredientModifiers {
         List<MobEffectInstance> effects = !itemEffects.isEmpty() ? itemEffects
                 : !tagEffects.isEmpty() ? tagEffects
                 : keywordBest != null ? new ArrayList<>(keywordBest.effects()) : List.of();
-        return any ? new Resolved(raw, cooked, List.copyOf(effects), mastery) : NONE;
+        if (!any) {
+            return NONE;
+        }
+        if (IngredientRules.isFlour(new net.minecraft.world.item.ItemStack(item))) {
+            // мука (create:wheat_flour, #c:flours...): ключевое слово flour не должно давать ей эффекты и бонус мастерства
+            effects = List.of();
+            mastery = 0.0F;
+        }
+        return new Resolved(raw, cooked, List.copyOf(effects), mastery, elegant);
     }
 
     private static int tierOf(IngredientModifier modifier, Item item, boolean foodLike) {
