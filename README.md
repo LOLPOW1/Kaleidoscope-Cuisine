@@ -65,6 +65,40 @@ To prevent specific items from being cut on the cutting board or cooked in vesse
   ]
 }
 ```
+### 3. Ingredient Modifiers & Built-in Keyword Database (`default_keywords.json`)
+
+Out of the box, **Kaleidoscope Cuisine** ships with `default_keywords.json`—a built-in database covering **320+ ingredient categories** across vanilla and popular food/creature mods. Instead of requiring manual patches for every mod, the system scans an item's Registry ID for matching keywords and automatically assigns deterministic buffs:
+- **Primary & Secondary Effects:** The first listed effect acts as the ingredient's primary buff, while the second serves as its secondary synergy buff.
+- **Delicacy Flag (`"elegant": true`):** An optional boolean used to mark rare delicacies, aged cheeses, exotic spices, or trophy meats. Elegant ingredients subtly boost dish quality potential without affecting standard items when omitted.
+- **Override Priority (`items` → `tags` → `keywords`):** Modpack authors can override or expand any built-in keyword entry by placing a custom JSON file at `data/<your_namespace>/ingredient_modifiers/<file_name>.json` targeting exact item IDs or item tags.
+
+```json
+{
+  "modifiers": [
+    {
+      "keywords": ["venison", "truffle", "wagyu"],
+      "elegant": true,
+      "effects": [
+        { "effect": "minecraft:luck", "duration": 180, "amplifier": 0 },
+        { "effect": "minecraft:speed", "duration": 180, "amplifier": 0 }
+      ]
+    }
+  ]
+}
+```
+
+### 4. Forced Cutting Rules (`chop_modifier.json`)
+
+To prevent odd slicing results (such as cutting bones into "slices"), you can force specific items or item tags to always yield a set cut shape (`chunks`, `strips`, `slices`, `julienne`, `diced`, or `minced`) on the Cutting Board via `data/<your_namespace>/chop_modifier.json`:
+
+```json
+{
+  "entries": [
+    { "items": ["minecraft:bone"], "shape": "minced" },
+    { "tags": ["c:bones"], "shape": "minced" }
+  ]
+}
+```
 
 ---
 
