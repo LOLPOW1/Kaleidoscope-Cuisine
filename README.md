@@ -2,7 +2,7 @@
 
 An immersive culinary addon for **Kaleidoscope Cookery** (Minecraft **1.21.1**, **NeoForge**) inspired by *Cuisine* and *Dungeon Meshi*.
 
-- **CurseForge:** *Soon*
+- **CurseForge:** https://www.curseforge.com/minecraft/mc-mods/kaleidoscope-cuisine
 - **Modrinth:** *Maybe one day..*
 - **Required Dependency:** [Kaleidoscope Cookery](https://www.curseforge.com/minecraft/mc-mods/kaleidoscope-cookery)
 - **Recommended:** [JEI (Just Enough Items)](https://curseforge.com)
