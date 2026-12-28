@@ -24,6 +24,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomModelData;
 import org.jetbrains.annotations.Nullable;
+import com.example.kaleidoscopecuisine.util.CookeryQualityHelper;
 
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
@@ -161,7 +162,7 @@ public final class CustomDish {
         Quality quality = CookScoring.qualityOf(dishTier); // качество строго по ступени мастерства (сгоревшее блюдо уже POOR)
         // множитель качества Kaleidoscope (0.3 / 0.6 / 0.9 / 1.2) считает только длительность эффектов: питательность и насыщение
         // он больше не режет, их ограничивают потолки ступени (DishCaps)
-        FoodProperties byQuality = QualityUtils.modifyFoodProperties(raw, quality);
+        FoodProperties byQuality = CookeryQualityHelper.modifyFoodProperties(raw, quality);
         FoodProperties scaled = new FoodProperties(raw.nutrition(), raw.saturation(), byQuality.canAlwaysEat(), byQuality.eatSeconds(),
                 byQuality.usingConvertsTo(), byQuality.effects());
         // эффекты всегда срабатывают у любой ступени, длительность ограничена ступенью (6/10/10/14 с)
@@ -184,7 +185,7 @@ public final class CustomDish {
         dish.set(ModComponents.TECHNIQUE.get(), dishTier);
         StuffyFuns.attach(dish, inputs); // скрытый состав шуточных ингредиентов (Stuffy'n'Funs)
         dish.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(DishCategory.modelData(inputs, hash, method)));
-        QualityUtils.setQuality(dish, quality);
+        CookeryQualityHelper.setQuality(dish, quality);
         return dish;
     }
 

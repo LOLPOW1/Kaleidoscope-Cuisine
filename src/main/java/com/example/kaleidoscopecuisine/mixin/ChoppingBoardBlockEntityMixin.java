@@ -13,6 +13,7 @@ import com.example.kaleidoscopecuisine.item.WaffleJam;
 import com.example.kaleidoscopecuisine.modifier.ChopModifiers;
 import com.example.kaleidoscopecuisine.util.CutBoardData;
 import com.example.kaleidoscopecuisine.util.IngredientRules;
+import com.github.ysbbbbbb.kaleidoscopecookery.api.event.ChoppingBoardCutEvent;
 import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.kitchen.ChoppingBoardBlockEntity;
 import com.github.ysbbbbbb.kaleidoscopecookery.crafting.recipe.ChoppingBoardRecipe;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModRecipes;
@@ -37,6 +38,7 @@ import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.common.NeoForge;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -281,6 +283,13 @@ public abstract class ChoppingBoardBlockEntityMixin implements CutBoardData {
             cir.setReturnValue(false); // minced — последняя форма: дальнейшие удары ничего не делают
             return;
         }
+        // Kaleidoscope Cookery 1.8.0 сообщает о каждом надрезе событиями: наши дополнительные удары тоже проходят через них,
+        // чтобы чужие моды могли отменить удар (Pre) или отреагировать на него (Post)
+        ChoppingBoardCutEvent.Pre preEvent = new ChoppingBoardCutEvent.Pre(level, user, cutterItem, this.kcuisine$self());
+        if (NeoForge.EVENT_BUS.post(preEvent).isCanceled()) {
+            cir.setReturnValue(false);
+            return;
+        }
         this.kcuisine$extraCuts++;
         if (user instanceof ServerPlayer chefPlayer) {
             ChefSkill.addXp(chefPlayer, this.currentCutStack.getCount());
@@ -291,6 +300,7 @@ public abstract class ChoppingBoardBlockEntityMixin implements CutBoardData {
             player.displayClientMessage(Component.translatable("message.kaleidoscope_cuisine.chopping.progress",
                     this.kcuisine$typeName()), true);
         }
+        NeoForge.EVENT_BUS.post(new ChoppingBoardCutEvent.Post(level, user, cutterItem, this.kcuisine$self()));
         cir.setReturnValue(true);
     }
 

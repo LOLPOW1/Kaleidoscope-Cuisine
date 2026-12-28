@@ -39,6 +39,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
+import com.example.kaleidoscopecuisine.util.CookeryQualityHelper;
 
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
@@ -254,7 +255,7 @@ public class CannedJarItem extends Item {
                 ids.add(BuiltInRegistries.ITEM.getKey(content.getItem()));
                 status = Math.max(status, CookStatus.COOKED.ordinal());
             }
-            if (qualitySource.isEmpty() && QualityUtils.hasQuality(content)) {
+            if (qualitySource.isEmpty() && CookeryQualityHelper.hasQuality(content)) {
                 qualitySource = content;
             }
         }
@@ -272,7 +273,7 @@ public class CannedJarItem extends Item {
         jar.set(ModComponents.AGED_FOOD.get(), new AgedFood(List.copyOf(effects),
                 Math.max(1, Math.round(baseNutrition * AGED_BONUS)), baseSaturation * AGED_BONUS));
         if (!qualitySource.isEmpty()) {
-            QualityUtils.setQuality(jar, QualityUtils.getQuality(qualitySource));
+            CookeryQualityHelper.setQuality(jar, CookeryQualityHelper.getQuality(qualitySource));
             copy(qualitySource, jar, ModComponents.TECHNIQUE.get());
         }
         if (sterilized) {

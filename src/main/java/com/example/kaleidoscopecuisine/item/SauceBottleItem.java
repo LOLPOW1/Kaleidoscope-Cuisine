@@ -20,6 +20,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
+import com.example.kaleidoscopecuisine.util.CookeryQualityHelper;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -127,7 +128,7 @@ public class SauceBottleItem extends Item {
     /** Что можно приправить: готовое блюдо (наше или Kaleidoscope с качеством). */
     public static boolean canSauce(ItemStack dish) {
         return !dish.isEmpty() && dish.has(DataComponents.FOOD)
-                && (dish.has(ModComponents.DISH_INFO.get()) || QualityUtils.hasQuality(dish));
+                && (dish.has(ModComponents.DISH_INFO.get()) || CookeryQualityHelper.hasQuality(dish));
     }
 
     @Override

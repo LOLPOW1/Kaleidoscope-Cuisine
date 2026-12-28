@@ -6,7 +6,8 @@ import com.example.kaleidoscopecuisine.init.CuisineConfig;
 import com.example.kaleidoscopecuisine.init.ModComponents;
 import com.example.kaleidoscopecuisine.init.ModItems;
 import com.example.kaleidoscopecuisine.init.ModTags;
-import com.github.ysbbbbbb.kaleidoscopecookery.item.quality.QualityUtils;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.item.ItemStack;
 
@@ -58,7 +59,7 @@ public final class IngredientRules {
      * кроме готовых блюд (наши блюда и блюда с качеством Kaleidoscope). Нарезка принимается всегда и безусловно,
      * независимо от тегов и компонентов исходного продукта (лапша, золотая морковь и т.п.).
      */
-    public static boolean isIngredient(Level level, ItemStack stack) {
+        public static boolean isIngredient(Level level, ItemStack stack) {
         if (stack.is(ModTags.INGREDIENT_BLACKLIST)) {
             return false;
         }
@@ -75,12 +76,16 @@ public final class IngredientRules {
             return false; // напитки не режутся и не выжимаются: их наливают как жидкость
         }
         if (stack.isEmpty() || stack.is(ModItems.DISH.get()) || stack.has(ModComponents.DISH_INFO.get())
-                || QualityUtils.hasQuality(stack)) {
+                || hasCookeryQuality(stack)) {
             return false;
         }
         return com.example.kaleidoscopecuisine.util.WokFilter.isAllowed(level, stack);
     }
-
+ private static boolean hasCookeryQuality(ItemStack stack) {
+     var type = BuiltInRegistries.DATA_COMPONENT_TYPE.get(
+             ResourceLocation.fromNamespaceAndPath("kaleidoscope_cookery", "quality"));
+     return type != null && stack.has(type);
+ }
     public static IngredientCategory categoryOf(ItemStack stack) {
         stack = com.example.kaleidoscopecuisine.item.CutFoodItem.resolve(stack); // нарезка наследует категорию (и время готовки) исходного продукта
         if (stack.isEmpty()) {

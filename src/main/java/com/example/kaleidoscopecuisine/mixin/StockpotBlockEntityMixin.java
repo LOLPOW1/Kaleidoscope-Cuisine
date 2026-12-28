@@ -51,7 +51,6 @@ import com.github.ysbbbbbb.kaleidoscopecookery.crafting.soupbase.SoupBaseManager
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModSoupBases;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModSounds;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.registry.FoodBiteRegistry;
-import com.github.ysbbbbbb.kaleidoscopecookery.item.quality.QualityUtils;
 import com.github.ysbbbbbb.kaleidoscopecookery.util.ItemUtils;
 import com.mojang.datafixers.util.Either;
 import net.minecraft.core.BlockPos;
@@ -869,6 +868,18 @@ public abstract class StockpotBlockEntityMixin implements StockpotData, Seasonin
      * Штраф домашнего горшка: -2.5 голода за каждый пережаренный ингредиент; полный горшок воды при выдаче даёт 2 порции,
      * но разбавляет каждую на 2.5 голода. Варенье и стерилизация не штрафуются.
      */
+    /**
+     * Автоматизация Kaleidoscope 1.8.0 (воронка, раздатчик) кладёт ингредиенты в обход addIngredient с нашим строгим фильтром:
+     * тот же фильтр действует и для неё. require = 0: если в сборке метода нет, миксин молча пропускается.
+     */
+    @Inject(method = "canInsertIngredient", at = @At("RETURN"), cancellable = true, require = 0)
+    private void kcuisine$filterAutomation(ItemStack stack, CallbackInfoReturnable<Boolean> cir) {
+        Level level = this.kcuisine$self().getLevel();
+        if (cir.getReturnValueZ() && CuisineConfig.WOK_ENABLED.get() && level != null && !WokFilter.isAllowed(level, stack)) {
+            cir.setReturnValue(false);
+        }
+    }
+
     @Unique
     private SlotCooking.Penalty kcuisine$penalty() {
         int forgiven = this.kcuisine$seasoning.burnForgiveness(SlotCooking.filled(this.inputs)); // сахар прощает до 2 сгоревших
@@ -902,7 +913,6 @@ public abstract class StockpotBlockEntityMixin implements StockpotData, Seasonin
             CustomDish.withTraits(this.result, DishTraits.of(filled, true, false, !this.kcuisine$liquids().isEmpty()));
         } else {
             ItemStack dish = this.result.copy();
-            QualityUtils.setQuality(dish, CookScoring.qualityOf(tier)); // одна ступень и для подписи, и для качества
             dish.set(ModComponents.TECHNIQUE.get(), tier);
             StuffyFuns.attach(dish, filled); // скрытый состав шуточных ингредиентов (Stuffy'n'Funs)
             this.result = dish;

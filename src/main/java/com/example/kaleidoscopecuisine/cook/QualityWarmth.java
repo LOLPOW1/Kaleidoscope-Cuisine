@@ -7,6 +7,7 @@ import com.github.ysbbbbbb.kaleidoscopecookery.item.quality.Quality;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.quality.QualityUtils;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.item.ItemStack;
+import com.example.kaleidoscopecuisine.util.CookeryQualityHelper;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -31,10 +32,10 @@ public final class QualityWarmth {
 
     /** Добавляет «Тепло» к готовому блюду, если его качество входит в два высших. */
     public static void apply(ItemStack dish) {
-        if (!QualityUtils.hasQuality(dish)) {
+        if (!CookeryQualityHelper.hasQuality(dish)) {
             return;
         }
-        int ticks = ticksFor(QualityUtils.getQuality(dish));
+        int ticks = ticksFor(CookeryQualityHelper.getQuality(dish));
         if (ticks <= 0) {
             return;
         }

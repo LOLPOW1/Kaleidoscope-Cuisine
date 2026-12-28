@@ -11,6 +11,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import com.example.kaleidoscopecuisine.util.CookeryQualityHelper;
 
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
@@ -148,7 +149,7 @@ public final class CookingLore {
             return technique.ordinal() >= Technique.GOOD.ordinal();
         }
         // блюдо без мастерства (старое сохранение, банка): судим по качеству Kaleidoscope, без него считаем «Обычным»
-        return QualityUtils.hasQuality(stack) && QualityUtils.getQuality(stack) != Quality.POOR;
+        return CookeryQualityHelper.hasQuality(stack) && CookeryQualityHelper.getQuality(stack) != Quality.POOR;
     }
 
     /** Все строки справочника: состояние и описания ингредиентов (для кода, которому не нужны подсказки по ступени). */

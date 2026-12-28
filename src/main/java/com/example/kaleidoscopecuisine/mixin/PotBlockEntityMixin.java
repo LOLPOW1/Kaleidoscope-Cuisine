@@ -47,13 +47,13 @@ import com.example.kaleidoscopecuisine.util.SafeNbt;
 import com.example.kaleidoscopecuisine.util.SeasoningVessel;
 import com.example.kaleidoscopecuisine.util.SauceHud;
 import com.example.kaleidoscopecuisine.util.WokFilter;
+import org.jetbrains.annotations.Nullable;
 import com.github.ysbbbbbb.kaleidoscopecookery.api.blockentity.IPot;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.kitchen.PotBlock;
 import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.kitchen.PotBlockEntity;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModParticles;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.registry.FoodBiteRegistry;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.tag.TagMod;
-import com.github.ysbbbbbb.kaleidoscopecookery.item.quality.QualityUtils;
 import com.github.ysbbbbbb.kaleidoscopecookery.util.ItemUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -680,8 +680,47 @@ public abstract class PotBlockEntityMixin implements PotData, SeasoningVessel {
 
     // ------------------------------------------------------------ переворот лопаткой
 
+    /** seed вока на входе в onShovelHit: Kaleidoscope 1.8.0 меняет его при каждом удачном ударе и не меняет, если удар отменён событием. */
+    @Unique private long kcuisine$seedBeforeHit;
+
+    @Inject(method = "onShovelHit", at = @At("HEAD"))
+    private void kcuisine$rememberSeed(Level level, LivingEntity user, ItemStack shovel, CallbackInfo ci) {
+        this.kcuisine$seedBeforeHit = this.kcuisine$self().seed;
+    }
+
     @Inject(method = "onShovelHit", at = @At("RETURN"))
     private void kcuisine$countFlip(Level level, LivingEntity user, ItemStack shovel, CallbackInfo ci) {
+        if (!level.isClientSide && this.kcuisine$self().seed == this.kcuisine$seedBeforeHit) {
+            return; // удар отменён PotShovelHitEvent.Pre (чужой мод): переворота не было, не считаем
+        }
+        this.kcuisine$registerFlip(level, user);
+    }
+
+    /**
+     * Переворот от редстоуна (Kaleidoscope 1.8.0: stirFryByRedstone, воронки и поршни без игрока) считается так же, как удар
+     * лопаткой: помешивания идут в зачёт готовки, соусы и бёр-монте реагируют на них.
+     */
+    @Inject(method = "stirFryByRedstone", at = @At("RETURN"))
+    private void kcuisine$countRedstoneFlip(Level level, CallbackInfoReturnable<Boolean> cir) {
+        if (cir.getReturnValueZ()) {
+            this.kcuisine$registerFlip(level, null);
+        }
+    }
+
+    /**
+     * Автоматизация Kaleidoscope 1.8.0 (воронка, раздатчик: canInsertIngredient / absorbIngredient / insertIngredient) кладёт
+     * ингредиенты в обход addIngredient, где стоит наш строгий фильтр: тот же фильтр действует и для неё.
+     */
+    @Inject(method = "canInsertIngredient", at = @At("RETURN"), cancellable = true, require = 0)
+    private void kcuisine$filterAutomation(ItemStack stack, CallbackInfoReturnable<Boolean> cir) {
+        Level level = this.kcuisine$self().getLevel();
+        if (cir.getReturnValueZ() && CuisineConfig.WOK_ENABLED.get() && level != null && !WokFilter.isAllowed(level, stack)) {
+            cir.setReturnValue(false);
+        }
+    }
+
+    @Unique
+    private void kcuisine$registerFlip(Level level, @Nullable LivingEntity user) {
         if (!CuisineConfig.WOK_ENABLED.get() || this.status != IPot.COOKING) {
             return;
         }
@@ -821,7 +860,6 @@ public abstract class PotBlockEntityMixin implements PotData, SeasoningVessel {
             this.carrier = Ingredient.of(Items.BOWL);
         } else {
             ItemStack dish = this.result.copy();
-            QualityUtils.setQuality(dish, CookScoring.qualityOf(tier)); // одна ступень и для подписи, и для качества
             dish.set(ModComponents.TECHNIQUE.get(), tier);
             StuffyFuns.attach(dish, filled); // скрытый состав шуточных ингредиентов (Stuffy'n'Funs)
             this.result = dish;
